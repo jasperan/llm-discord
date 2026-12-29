@@ -38,16 +38,33 @@ _CUSTOM_EMOJI = re.compile(r"<a?:(\w+):\d+>")
 _USER_MENTION = re.compile(r"<@!?(\d+)>")
 _OTHER_MARKUP = re.compile(r"<@&\d+>|<#\d+>|<t:-?\d+(?::\w)?>|</[\w -]+:\d+>|<id:\w+>")
 _BOT_COMMAND = re.compile(r"^[!/$.][a-zA-Z]+(\s|$)")
+
+
+def _mask_email(match: re.Match[str]) -> str:
+    return "[email]" if match[1] else match[0]
+
+
+_EMAIL = re.compile(r"[\w.+-]++(@[\w-]++\.[\w.-]*\w)?")
+_EMAIL_DOMAIN = re.compile(r"@[\w-]++\.[\w.-]*\w")
+_TOKEN = re.compile(r"\b[MNO][\w-]{22,27}\.[\w-]{6}\.[\w-]{27,}")
+_JWT = re.compile(r"\beyJ[\w-]{10,}+\.[\w-]++\.[\w-]*+")
+_KEY = re.compile(r"\b(?:sk|pk|ghp|gho|xox[abp]|hf|AKIA)[-_]?[A-Za-z0-9_-]{16,}")
+_KEY_PREFIX = re.compile(r"sk|pk|ghp|gho|xox|hf|AKIA")
+_ACCOUNT = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
+_NUMBER = re.compile(r"\b(?:\d[ -]?){13,19}\b")
+_IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+_PHONE = re.compile(r"(?<!\w)\+?\d(?:[\s().-]*\d){8,12}(?!\w)")
+_DIGIT = re.compile(r"\d")
 # Things a model must not learn by heart. Order matters: tokens before phone numbers.
 _PRIVATE = [
-    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]*\w"), "[email]"),
-    (re.compile(r"\b[MNO][\w-]{22,27}\.[\w-]{6}\.[\w-]{27,}"), "[token]"),
-    (re.compile(r"\beyJ[\w-]{10,}\.[\w-]+\.[\w-]*"), "[token]"),
-    (re.compile(r"\b(?:sk|pk|ghp|gho|xox[abp]|hf|AKIA)[-_]?[A-Za-z0-9_-]{16,}"), "[token]"),
-    (re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b"), "[account]"),
-    (re.compile(r"\b(?:\d[ -]?){13,19}\b"), "[number]"),
-    (re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b"), "[ip]"),
-    (re.compile(r"(?<!\w)\+?\d(?:[\s().-]*\d){8,12}(?!\w)"), "[phone]"),
+    (_EMAIL, _mask_email),
+    (_TOKEN, "[token]"),
+    (_JWT, "[token]"),
+    (_KEY, "[token]"),
+    (_ACCOUNT, "[account]"),
+    (_NUMBER, "[number]"),
+    (_IP, "[ip]"),
+    (_PHONE, "[phone]"),
 ]
 
 
@@ -58,10 +75,17 @@ def clean_name(name: str) -> str:
 _PHONE_NAME = re.compile(r"[~+\s]*\d[\d\s().-]{6,}")
 
 
+def _renames(names: Mapping[str, str]) -> dict[str, str]:
+    return {str(key).casefold(): value for key, value in names.items()}
+
+
+def _display_name(author_id: str, author: str, renames: Mapping[str, str]) -> str:
+    return clean_name(renames.get(author_id.casefold()) or renames.get(author.casefold()) or author)
+
+
 def display_name(author_id: str, author: str, names: Mapping[str, str]) -> str:
     """What friends call somebody. `names` maps an id, or the name in the export, to that."""
-    renames = {str(key).casefold(): value for key, value in names.items()}
-    return clean_name(renames.get(author_id.casefold()) or renames.get(author.casefold()) or author)
+    return _display_name(author_id, author, _renames(names))
 
 
 def identify(messages: Iterable[Message], names: Mapping[str, str]) -> dict[str, str]:
@@ -76,7 +100,8 @@ def identify(messages: Iterable[Message], names: Mapping[str, str]) -> dict[str,
         if m.author_id not in latest or m.sent_at >= latest[m.author_id][0]:
             latest[m.author_id] = (m.sent_at, m.author)
         first[m.author_id] = min(m.sent_at, first.get(m.author_id, m.sent_at))
-    result = {author_id: display_name(author_id, name, names) for author_id, (_, name) in latest.items()}
+    renames = _renames(names)
+    result = {author_id: _display_name(author_id, name, renames) for author_id, (_, name) in latest.items()}
     unsaved = sorted((i for i, name in result.items() if _PHONE_NAME.fullmatch(name)), key=lambda i: first[i])
     return result | {author_id: f"Person {n}" for n, author_id in enumerate(unsaved, 1)}
 
@@ -85,12 +110,32 @@ def clean(content: str, users: Mapping[str, str] | None = None) -> str:
     """Drop links and Discord markup, mask private data. Returns "" when nothing is left to learn."""
     if _BOT_COMMAND.match(content):
         return ""
-    text = _URL.sub("", content)
-    text = _CUSTOM_EMOJI.sub(r":\1:", text)
-    text = _USER_MENTION.sub(lambda m: "@" + (users or {}).get(m[1], "someone"), text)
-    text = _OTHER_MARKUP.sub("", text)
-    for pattern, mask in _PRIVATE:
-        text = pattern.sub(mask, text)
+    text = content
+    if "://" in text:
+        text = _URL.sub("", text)
+    if "<" in text:
+        text = _CUSTOM_EMOJI.sub(r":\1:", text)
+    if "<" in text:
+        text = _USER_MENTION.sub(lambda m: "@" + (users or {}).get(m[1], "someone"), text)
+    if "<" in text:
+        text = _OTHER_MARKUP.sub("", text)
+    if "@" in text and _EMAIL_DOMAIN.search(text):
+        text = _EMAIL.sub(_mask_email, text)
+    if "." in text:
+        if "M" in text or "N" in text or "O" in text:
+            text = _TOKEN.sub("[token]", text)
+        if "." in text and "eyJ" in text:
+            text = _JWT.sub("[token]", text)
+    if _KEY_PREFIX.search(text):
+        text = _KEY.sub("[token]", text)
+    if _DIGIT.search(text):
+        text = _ACCOUNT.sub("[account]", text)
+    if _DIGIT.search(text):
+        text = _NUMBER.sub("[number]", text)
+    if _DIGIT.search(text):
+        text = _IP.sub("[ip]", text)
+    if _DIGIT.search(text):
+        text = _PHONE.sub("[phone]", text)
     lines = (" ".join(line.split()) for line in text.splitlines())
     return "\n".join(line for line in lines if line)
 
