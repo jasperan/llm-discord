@@ -110,21 +110,22 @@ process may use. Other causal base models on Hugging Face should work, but only 
 ## Does it sound like them?
 
 `llm-discord eval` lets the model write replies for excerpts that were held out of training. A small classifier, trained
-on the real messages, then guesses who wrote each set of five. On the demo, with the mean and range of three training
-runs:
+on the real messages, then guesses who wrote each set of five. On the demo chat, where a random guess is right 20% of the
+time:
 
-| Author recognised | Base model | Fine-tuned | Real messages |
-|---|---:|---:|---:|
-| 4B | 33% | **68%** (65 to 70) | 76% |
-| 1.7B | 31% | 47% (43 to 52) | 76% |
-| 0.6B | 30% | 39% (36 to 43) | 76% |
+| Author recognised | Base model | Fine-tuned, mean | Lowest and highest run | Runs | Real messages |
+|---|---:|---:|---:|---:|---:|
+| 4B | 33% | **64%** | 50% to 75% | 7 | 76% |
+| 1.7B | 31% | 47% | 43% to 52% | 3 | 76% |
+| 0.6B | 30% | 39% | 36% to 43% | 3 | 76% |
 
-A random guess is right 20% of the time. The default model gets most of the way to the real thing, the small ones
-do not. No more than 1% of the replies were copied from the training data.
+So the default model picks up most of the difference between people, and the small ones much less. At most 1% of the
+replies were copied from the training data. Runs differ a lot, and training on a GPU is not exactly repeatable: the same
+command with the same seed gave 65% once and 57% another time. If a run disappoints, try another `--seed`.
 
-Do not read too much into it. The demo is a tiny chat, with 128 held-out moments by five people. The excerpts come from
-scenes whose other parts were trained on, and the base model has probably read Pygmalion before. Your chat will give other
-numbers.
+Do not read more into it than that. The demo is a tiny chat, with 128 held-out moments by five people. The excerpts come
+from scenes whose other parts were trained on, and the base model has probably read Pygmalion before. Your chat will give
+other numbers.
 
 The eval also prints loss, which can get *worse* on a small chat while the voices get better: the model becomes surer of
 itself than it should be. Read `samples.md` before you believe any number. If the replies stop making sense, train again

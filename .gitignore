@@ -14,6 +14,9 @@ messages.csv
 output.json
 runs/
 dataset/
+merged/
+*.gguf
+llama.cpp/
 
 # Files made by the hands-on/ scripts
 MedQuAD/

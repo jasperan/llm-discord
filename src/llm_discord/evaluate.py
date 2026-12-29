@@ -80,6 +80,7 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     ]
     rng = random.Random(0)
     rng.shuffle(contexts)
+    contexts = contexts[:limit]
     moments = len(contexts)
     # A few moments are answered more than once, so that there are enough replies to count.
     contexts = (contexts * math.ceil(limit / moments))[:limit]
@@ -156,7 +157,13 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     }
     loss = {"base": info["held_out_loss_before"], "tuned": info["history"][-1]["held_out"]}
     speaker = {"base": base_next, "tuned": tuned_next, "back_and_forth": back_and_forth()}
-    result = {"replies": len(contexts), "moments": moments, "loss": loss, "next_speaker": speaker, **columns}
+    result = {
+        "replies": len(contexts),
+        "moments": moments,
+        "loss": loss,
+        "next_speaker": speaker,
+        **columns,
+    }
     (run / "eval.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = ["# Held-out moments: what they said, and what the models say\n"]

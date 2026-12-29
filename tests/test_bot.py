@@ -95,7 +95,10 @@ def test_nothing_is_logged_without_the_log_flag(store, monkeypatch):
     store.opt_in("2", "500")
 
     async def go():
-        async with FakeDiscord() as server, running(server, monkeypatch, store, Script(" hm"), log=False):
+        async with (
+            FakeDiscord() as server,
+            running(server, monkeypatch, store, Script(" hm"), log=False),
+        ):
             await server.user_says(ANA, "<@1> hello", **MENTION)
             await server.wait_for(lambda: said(server))
             return [c["name"] for c in server.commands]
@@ -179,9 +182,9 @@ def test_mention_gets_an_answer_under_the_friends_name(store, monkeypatch):
 def test_reply_to_a_voice_continues_with_that_voice(store, monkeypatch):
     async def go():
         script = Script(" what do you want", "", "", "", " Garn!")
-        async with FakeDiscord() as server, running(server, monkeypatch, store, script):
+        async with FakeDiscord() as server, running(server, monkeypatch, store, script) as bot:
             await server.user_says(LEO, "<@1> liza, hello", **MENTION)
-            await server.wait_for(lambda: said(server) and len(script.prompts) == 4)
+            await server.wait_for(lambda: said(server) and len(script.prompts) >= 4 and not bot.waiting)
             voice = server.messages[-1]
             await server.user_says(
                 LEO,
@@ -202,9 +205,12 @@ def test_reply_to_a_voice_continues_with_that_voice(store, monkeypatch):
 def test_without_a_webhook_the_name_goes_in_the_text(store, monkeypatch, error):
     async def go():
         script = Script(" yes", "", "", "", " still here")
-        async with FakeDiscord(webhook_error=error) as server, running(server, monkeypatch, store, script):
+        async with (
+            FakeDiscord(webhook_error=error) as server,
+            running(server, monkeypatch, store, script) as bot,
+        ):
             await server.user_says(LEO, "<@1> liza?", **MENTION)
-            await server.wait_for(lambda: said(server) and len(script.prompts) == 4)
+            await server.wait_for(lambda: said(server) and len(script.prompts) >= 4 and not bot.waiting)
             await server.user_says(LEO, "<@1> and now", **MENTION)
             await server.wait_for(lambda: len(said(server)) == 2)
             return script.prompts[4], said(server)
@@ -217,9 +223,9 @@ def test_without_a_webhook_the_name_goes_in_the_text(store, monkeypatch, error):
 def test_a_deleted_webhook_is_replaced(store, monkeypatch):
     async def go():
         script = Script(" one", "", "", "", " two")
-        async with FakeDiscord() as server, running(server, monkeypatch, store, script):
+        async with FakeDiscord() as server, running(server, monkeypatch, store, script) as bot:
             await server.user_says(LEO, "<@1> liza?", **MENTION)
-            await server.wait_for(lambda: said(server) and len(script.prompts) == 4)
+            await server.wait_for(lambda: said(server) and len(script.prompts) >= 4 and not bot.waiting)
             server.webhook = None
             await server.user_says(LEO, "<@1> liza?", **MENTION)
             await server.wait_for(lambda: len(said(server)) == 2)
@@ -241,13 +247,13 @@ def test_answers_in_a_thread_stay_in_the_thread_and_fit_in_a_message(store, monk
 def test_ask_shows_the_question_and_later_answers_know_it(store, monkeypatch):
     async def go():
         script = Script(" Garn!", "", "", "", " more")
-        async with FakeDiscord() as server, running(server, monkeypatch, store, script):
+        async with FakeDiscord() as server, running(server, monkeypatch, store, script) as bot:
             await server.slash(LEO, "ask", message="tea?", friend="Nobody")
             await server.wait_for(lambda: server.interaction_replies)
             await server.slash(LEO, "ask", message="tea?\nor coffee?", friend="Liza")
-            await server.wait_for(lambda: len(script.prompts) == 4)
+            await server.wait_for(lambda: len(script.prompts) >= 4 and not bot.waiting)
             await server.slash(LEO, "ask", message="well?", friend="Liza")
-            await server.wait_for(lambda: len(script.prompts) == 5)
+            await server.wait_for(lambda: len(script.prompts) >= 5)
             return [r["data"]["content"] for r in server.interaction_replies], script.prompts
 
     shown, prompts = scenario(go())
