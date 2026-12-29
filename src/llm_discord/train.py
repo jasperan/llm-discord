@@ -65,8 +65,8 @@ def batches(examples: list[torch.Tensor], pad: int) -> Iterator[tuple[dict, int]
     for ids in [*sorted(examples, key=len), None]:
         if group and (ids is None or len(ids) * (len(group) + 1) > MAX_TOKENS):
             padded = torch.nn.utils.rnn.pad_sequence(group, batch_first=True, padding_value=pad)
-            sizes = torch.tensor([len(x) for x in group], device=padded.device)
-            real = torch.arange(padded.shape[1], device=padded.device) < sizes[:, None]
+            sizes = torch.tensor([len(x) for x in group])
+            real = torch.arange(padded.shape[1]) < sizes[:, None]
             inputs = {
                 "input_ids": padded,
                 "attention_mask": real.long(),
@@ -78,11 +78,20 @@ def batches(examples: list[torch.Tensor], pad: int) -> Iterator[tuple[dict, int]
             group.append(ids)
 
 
+def on_device(inputs: dict, device: torch.device | str) -> dict:
+    """Move a CPU batch to the model's device, using long ids as the embeddings expect."""
+    return {
+        "input_ids": inputs["input_ids"].to(device=device, dtype=torch.long),
+        "attention_mask": inputs["attention_mask"].to(device),
+        "labels": inputs["labels"].to(device=device, dtype=torch.long),
+    }
+
+
 @torch.no_grad()
 def mean_loss(model, held_out: list[tuple[dict, int]]) -> float:
     """Average loss per token, in nats."""
     model.eval()
-    total = sum(model(**inputs).loss.item() * size for inputs, size in held_out)
+    total = sum(model(**on_device(inputs, model.device)).loss.item() * size for inputs, size in held_out)
     return total / sum(size for _, size in held_out)
 
 
@@ -121,8 +130,18 @@ def train(
         torch.cuda.reset_peak_memory_stats()
 
     def encode(items: Iterable[Window]) -> list[tuple[dict, int]]:
-        texts = [tokenizer(render(*w), return_tensors="pt").input_ids[0, :MAX_TOKENS] for w in items]
-        return list(batches([ids.to(device) for ids in texts], tokenizer.pad_token_id))
+        texts = [render(*w) for w in items]
+        ids = [
+            torch.tensor(chunk, dtype=torch.int32)
+            for start in range(0, len(texts), 1000)
+            for chunk in tokenizer(
+                texts[start : start + 1000],
+                return_attention_mask=False,
+                truncation=True,
+                max_length=MAX_TOKENS,
+            ).input_ids
+        ]
+        return list(batches(ids, tokenizer.pad_token_id))
 
     def epoch_examples() -> list[tuple[dict, int]]:
         return encode(c for w in train_windows for c in cut(w, rng))
@@ -208,7 +227,7 @@ def train(
             rng.shuffle(examples)
             loss_sum = tokens = pending = 0
             for i, (inputs, size) in enumerate(examples):
-                loss = model(**inputs).loss
+                loss = model(**on_device(inputs, device)).loss
                 (loss * size / BATCH_TOKENS).backward()
                 loss_sum, tokens = loss_sum + loss.item() * size, tokens + size
                 seen, pending = seen + size, pending + size
