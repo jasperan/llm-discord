@@ -3168,8 +3168,8 @@
   {
    "id": "100263",
    "type": "Default",
-   "timestamp": "1912-06-02T11:18:33+00:00",
-   "content": "Very well, then, what on earth is all this fuss about? The girl doesn't belong to anybody—is no use to anybody but me. You can adopt her, Mrs.",
+   "timestamp": "1912-06-02T11:18:31+00:00",
+   "content": "Very well, then, what on earth is all this fuss about? The girl doesn't belong to anybody—is no use to anybody but me.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -3181,7 +3181,7 @@
    "id": "100264",
    "type": "Default",
    "timestamp": "1912-06-02T11:18:45+00:00",
-   "content": "Pearce: I'm sure a daughter would be a great amusement to you. Now don't make any more fuss. Take her downstairs; and—",
+   "content": "You can adopt her, Mrs. Pearce: I'm sure a daughter would be a great amusement to you. Now don't make any more fuss. Take her downstairs; and—",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -6541,7 +6541,7 @@
    "id": "100544",
    "type": "Default",
    "timestamp": "1912-06-02T12:03:47+00:00",
-   "content": "But if I'm to have fashionable clothes, I'll wait. I should like to have some. Mrs.",
+   "content": "But if I'm to have fashionable clothes, I'll wait. I should like to have some.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -6552,8 +6552,8 @@
   {
    "id": "100545",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:04+00:00",
-   "content": "Pearce says you're going to give me some to wear in bed at night different to what I wear in the daytime; but it do seem a waste of money when you could get something to show.",
+   "timestamp": "1912-06-02T12:04:05+00:00",
+   "content": "Mrs. Pearce says you're going to give me some to wear in bed at night different to what I wear in the daytime; but it do seem a waste of money when you could get something to show.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -6564,7 +6564,7 @@
   {
    "id": "100546",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:13+00:00",
+   "timestamp": "1912-06-02T12:04:14+00:00",
    "content": "Besides, I never could fancy changing into cold things on a winter night.",
    "author": {
     "id": "1000",
@@ -6576,7 +6576,7 @@
   {
    "id": "100547",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:20+00:00",
+   "timestamp": "1912-06-02T12:04:21+00:00",
    "content": "Now, Eliza. The new things have come for you to try on.",
    "author": {
     "id": "1004",
@@ -6588,7 +6588,7 @@
   {
    "id": "100548",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:24+00:00",
+   "timestamp": "1912-06-02T12:04:25+00:00",
    "content": "Ah—ow—oo—ooh!",
    "author": {
     "id": "1000",
@@ -6600,7 +6600,7 @@
   {
    "id": "100549",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:30+00:00",
+   "timestamp": "1912-06-02T12:04:31+00:00",
    "content": "Oh, don't rush about like that, girl.",
    "author": {
     "id": "1004",
@@ -6612,7 +6612,7 @@
   {
    "id": "100550",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:36+00:00",
+   "timestamp": "1912-06-02T12:04:37+00:00",
    "content": "Pickering: we have taken on a stiff job.",
    "author": {
     "id": "1001",
@@ -6624,7 +6624,7 @@
   {
    "id": "100551",
    "type": "Default",
-   "timestamp": "1912-06-02T12:04:40+00:00",
+   "timestamp": "1912-06-02T12:04:41+00:00",
    "content": "Higgins: we have.",
    "author": {
     "id": "1002",
@@ -10752,8 +10752,8 @@
   {
    "id": "100895",
    "type": "Default",
-   "timestamp": "1912-12-07T00:16:04+00:00",
-   "content": "Damn Mrs.",
+   "timestamp": "1912-12-07T00:16:19+00:00",
+   "content": "Damn Mrs. Pearce; and damn the coffee; and damn you; and damn my own folly in having lavished MY hard-earned knowledge and the treasure of my regard and intimacy on a heartless guttersnipe.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -10763,18 +10763,6 @@
   },
   {
    "id": "100896",
-   "type": "Default",
-   "timestamp": "1912-12-07T00:16:21+00:00",
-   "content": "Pearce; and damn the coffee; and damn you; and damn my own folly in having lavished MY hard-earned knowledge and the treasure of my regard and intimacy on a heartless guttersnipe.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "100897",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:04+00:00",
    "content": "Well, show them up.",
@@ -10786,7 +10774,7 @@
    }
   },
   {
-   "id": "100898",
+   "id": "100897",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:07+00:00",
    "content": "What!",
@@ -10798,7 +10786,7 @@
    }
   },
   {
-   "id": "100899",
+   "id": "100898",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:22+00:00",
    "content": "If you had told me that Mr. Henry was not in a state it would have been more surprising. Tell them to come up when they've finished with the police.",
@@ -10810,7 +10798,7 @@
    }
   },
   {
-   "id": "100900",
+   "id": "100899",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:27+00:00",
    "content": "I suppose he's lost something.",
@@ -10822,7 +10810,7 @@
    }
   },
   {
-   "id": "100901",
+   "id": "100900",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:40+00:00",
    "content": "Go upstairs and tell Miss Doolittle that Mr. Henry and the Colonel are here. Ask her not to come down till I send for her.",
@@ -10834,7 +10822,7 @@
    }
   },
   {
-   "id": "100902",
+   "id": "100901",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:46+00:00",
    "content": "Look here, mother: here's a confounded thing!",
@@ -10846,7 +10834,7 @@
    }
   },
   {
-   "id": "100903",
+   "id": "100902",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:52+00:00",
    "content": "Yes, dear. Good-morning. What is it?",
@@ -10858,7 +10846,7 @@
    }
   },
   {
-   "id": "100904",
+   "id": "100903",
    "type": "Default",
    "timestamp": "1912-12-07T11:00:56+00:00",
    "content": "Eliza's bolted.",
@@ -10870,7 +10858,7 @@
    }
   },
   {
-   "id": "100905",
+   "id": "100904",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:01+00:00",
    "content": "You must have frightened her.",
@@ -10882,7 +10870,7 @@
    }
   },
   {
-   "id": "100906",
+   "id": "100905",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:06+00:00",
    "content": "Frightened her! nonsense!",
@@ -10894,7 +10882,7 @@
    }
   },
   {
-   "id": "100907",
+   "id": "100906",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:23+00:00",
    "content": "She was left last night, as usual, to turn out the lights and all that; and instead of going to bed she changed her clothes and went right off: her bed wasn't slept in.",
@@ -10906,7 +10894,7 @@
    }
   },
   {
-   "id": "100908",
+   "id": "100907",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:39+00:00",
    "content": "She came in a cab for her things before seven this morning; and that fool Mrs. Pearce let her have them without telling me a word about it. What am I to do?",
@@ -10918,7 +10906,7 @@
    }
   },
   {
-   "id": "100909",
+   "id": "100908",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:49+00:00",
    "content": "Do without, I'm afraid, Henry. The girl has a perfect right to leave if she chooses.",
@@ -10930,7 +10918,7 @@
    }
   },
   {
-   "id": "100910",
+   "id": "100909",
    "type": "Default",
    "timestamp": "1912-12-07T11:01:58+00:00",
    "content": "But I can't find anything. I don't know what appointments I've got. I'm—",
@@ -10942,7 +10930,7 @@
    }
   },
   {
-   "id": "100911",
+   "id": "100910",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:04+00:00",
    "content": "Good-morning, Mrs. Higgins. Has Henry told you?",
@@ -10954,7 +10942,7 @@
    }
   },
   {
-   "id": "100912",
+   "id": "100911",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:12+00:00",
    "content": "What does that ass of an inspector say? Have you offered a reward?",
@@ -10966,7 +10954,7 @@
    }
   },
   {
-   "id": "100913",
+   "id": "100912",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:19+00:00",
    "content": "You don't mean to say you have set the police after Eliza?",
@@ -10978,7 +10966,7 @@
    }
   },
   {
-   "id": "100914",
+   "id": "100913",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:26+00:00",
    "content": "Of course. What are the police for? What else could we do?",
@@ -10990,7 +10978,7 @@
    }
   },
   {
-   "id": "100915",
+   "id": "100914",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:37+00:00",
    "content": "The inspector made a lot of difficulties. I really think he suspected us of some improper purpose.",
@@ -11002,7 +10990,7 @@
    }
   },
   {
-   "id": "100916",
+   "id": "100915",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:52+00:00",
    "content": "Well, of course he did. What right have you to go to the police and give the girl's name as if she were a thief, or a lost umbrella, or something? Really!",
@@ -11014,7 +11002,7 @@
    }
   },
   {
-   "id": "100917",
+   "id": "100916",
    "type": "Default",
    "timestamp": "1912-12-07T11:02:57+00:00",
    "content": "But we want to find her.",
@@ -11026,7 +11014,7 @@
    }
   },
   {
-   "id": "100918",
+   "id": "100917",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:06+00:00",
    "content": "We can't let her go like this, you know, Mrs. Higgins. What were we to do?",
@@ -11038,7 +11026,7 @@
    }
   },
   {
-   "id": "100919",
+   "id": "100918",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:14+00:00",
    "content": "You have no more sense, either of you, than two children. Why—",
@@ -11050,7 +11038,7 @@
    }
   },
   {
-   "id": "100920",
+   "id": "100919",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:20+00:00",
    "content": "Oh, bother! I can't see anyone now. Who is it?",
@@ -11062,7 +11050,7 @@
    }
   },
   {
-   "id": "100921",
+   "id": "100920",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:25+00:00",
    "content": "Doolittle! Do you mean the dustman?",
@@ -11074,7 +11062,7 @@
    }
   },
   {
-   "id": "100922",
+   "id": "100921",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:37+00:00",
    "content": "By George, Pick, it's some relative of hers that she's gone to. Somebody we know nothing about. Send him up, quick.",
@@ -11086,7 +11074,7 @@
    }
   },
   {
-   "id": "100923",
+   "id": "100922",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:43+00:00",
    "content": "Genteel relatives! now we shall hear something.",
@@ -11098,7 +11086,7 @@
    }
   },
   {
-   "id": "100924",
+   "id": "100923",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:48+00:00",
    "content": "Do you know any of her people?",
@@ -11110,7 +11098,7 @@
    }
   },
   {
-   "id": "100925",
+   "id": "100924",
    "type": "Default",
    "timestamp": "1912-12-07T11:03:54+00:00",
    "content": "Only her father: the fellow we told you about.",
@@ -11122,7 +11110,7 @@
    }
   },
   {
-   "id": "100926",
+   "id": "100925",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:00+00:00",
    "content": "See here! Do you see this? You done this.",
@@ -11134,7 +11122,7 @@
    }
   },
   {
-   "id": "100927",
+   "id": "100926",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:04+00:00",
    "content": "Done what, man?",
@@ -11146,7 +11134,7 @@
    }
   },
   {
-   "id": "100928",
+   "id": "100927",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:12+00:00",
    "content": "This, I tell you. Look at it. Look at this hat. Look at this coat.",
@@ -11158,7 +11146,7 @@
    }
   },
   {
-   "id": "100929",
+   "id": "100928",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:17+00:00",
    "content": "Has Eliza been buying you clothes?",
@@ -11170,7 +11158,7 @@
    }
   },
   {
-   "id": "100930",
+   "id": "100929",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:24+00:00",
    "content": "Eliza! not she. Not half. Why would she buy me clothes?",
@@ -11182,7 +11170,7 @@
    }
   },
   {
-   "id": "100931",
+   "id": "100930",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:31+00:00",
    "content": "Good-morning, Mr. Doolittle. Won't you sit down?",
@@ -11194,7 +11182,7 @@
    }
   },
   {
-   "id": "100932",
+   "id": "100931",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:43+00:00",
    "content": "Asking your pardon, ma'am. Thank you. I am that full of what has happened to me that I can't think of anything else.",
@@ -11206,7 +11194,7 @@
    }
   },
   {
-   "id": "100933",
+   "id": "100932",
    "type": "Default",
    "timestamp": "1912-12-07T11:04:49+00:00",
    "content": "What the dickens has happened to you?",
@@ -11218,7 +11206,7 @@
    }
   },
   {
-   "id": "100934",
+   "id": "100933",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:03+00:00",
    "content": "I shouldn't mind if it had only happened to me: anything might happen to anybody and nobody to blame but Providence, as you might say.",
@@ -11230,7 +11218,7 @@
    }
   },
   {
-   "id": "100935",
+   "id": "100934",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:11+00:00",
    "content": "But this is something that you done to me: yes, you, Henry Higgins.",
@@ -11242,7 +11230,7 @@
    }
   },
   {
-   "id": "100936",
+   "id": "100935",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:17+00:00",
    "content": "Have you found Eliza? That's the point.",
@@ -11254,7 +11242,7 @@
    }
   },
   {
-   "id": "100937",
+   "id": "100936",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:21+00:00",
    "content": "Have you lost her?",
@@ -11266,7 +11254,7 @@
    }
   },
   {
-   "id": "100938",
+   "id": "100937",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:24+00:00",
    "content": "Yes.",
@@ -11278,7 +11266,7 @@
    }
   },
   {
-   "id": "100939",
+   "id": "100938",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:36+00:00",
    "content": "You have all the luck, you have. I ain't found her; but she'll find me quick enough now after what you done to me.",
@@ -11290,7 +11278,7 @@
    }
   },
   {
-   "id": "100940",
+   "id": "100939",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:42+00:00",
    "content": "But what has my son done to you, Mr. Doolittle?",
@@ -11302,7 +11290,7 @@
    }
   },
   {
-   "id": "100941",
+   "id": "100940",
    "type": "Default",
    "timestamp": "1912-12-07T11:05:54+00:00",
    "content": "Done to me! Ruined me. Destroyed my happiness. Tied me up and delivered me into the hands of middle class morality.",
@@ -11314,7 +11302,7 @@
    }
   },
   {
-   "id": "100942",
+   "id": "100941",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:08+00:00",
    "content": "You're raving. You're drunk. You're mad. I gave you five pounds. After that I had two conversations with you, at half-a-crown an hour.",
@@ -11326,7 +11314,7 @@
    }
   },
   {
-   "id": "100943",
+   "id": "100942",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:13+00:00",
    "content": "I've never seen you since.",
@@ -11338,7 +11326,7 @@
    }
   },
   {
-   "id": "100944",
+   "id": "100943",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:19+00:00",
    "content": "Oh! Drunk! am I? Mad! am I? Tell me this.",
@@ -11350,7 +11338,7 @@
    }
   },
   {
-   "id": "100945",
+   "id": "100944",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:39+00:00",
    "content": "Did you or did you not write a letter to an old blighter in America that was giving five millions to found Moral Reform Societies all over the world, and that wanted you to invent a universal language for him?",
@@ -11362,7 +11350,7 @@
    }
   },
   {
-   "id": "100946",
+   "id": "100945",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:45+00:00",
    "content": "What! Ezra D. Wannafeller! He's dead.",
@@ -11374,7 +11362,7 @@
    }
   },
   {
-   "id": "100947",
+   "id": "100946",
    "type": "Default",
    "timestamp": "1912-12-07T11:06:50+00:00",
    "content": "Yes: he's dead; and I'm done for.",
@@ -11386,7 +11374,7 @@
    }
   },
   {
-   "id": "100948",
+   "id": "100947",
    "type": "Default",
    "timestamp": "1912-12-07T11:07:08+00:00",
    "content": "Now did you or did you not write a letter to him to say that the most original moralist at present in England, to the best of your knowledge, was Alfred Doolittle, a common dustman.",
@@ -11398,7 +11386,7 @@
    }
   },
   {
-   "id": "100949",
+   "id": "100948",
    "type": "Default",
    "timestamp": "1912-12-07T11:07:17+00:00",
    "content": "Oh, after your last visit I remember making some silly joke of the kind.",
@@ -11410,7 +11398,7 @@
    }
   },
   {
-   "id": "100950",
+   "id": "100949",
    "type": "Default",
    "timestamp": "1912-12-07T11:07:26+00:00",
    "content": "Ah! you may well call it a silly joke. It put the lid on me right enough.",
@@ -11422,7 +11410,7 @@
    }
   },
   {
-   "id": "100951",
+   "id": "100950",
    "type": "Default",
    "timestamp": "1912-12-07T11:07:41+00:00",
    "content": "Just give him the chance he wanted to show that Americans is not like us: that they recognize and respect merit in every class of life, however humble.",
@@ -11434,7 +11422,7 @@
    }
   },
   {
-   "id": "100952",
+   "id": "100951",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:08+00:00",
    "content": "Them words is in his blooming will, in which, Henry Higgins, thanks to your silly joking, he leaves me a share in his Pre-digested Cheese Trust worth three thousand a year on condition that I lecture for his Wannafeller Moral Reform World League as often as they ask me up to six times a year.",
@@ -11446,7 +11434,7 @@
    }
   },
   {
-   "id": "100953",
+   "id": "100952",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:14+00:00",
    "content": "The devil he does! Whew! What a lark!",
@@ -11458,7 +11446,7 @@
    }
   },
   {
-   "id": "100954",
+   "id": "100953",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:21+00:00",
    "content": "A safe thing for you, Doolittle. They won't ask you twice.",
@@ -11470,7 +11458,7 @@
    }
   },
   {
-   "id": "100955",
+   "id": "100954",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:35+00:00",
    "content": "It ain't the lecturing I mind. I'll lecture them blue in the face, I will, and not turn a hair. It's making a gentleman of me that I object to.",
@@ -11482,7 +11470,7 @@
    }
   },
   {
-   "id": "100956",
+   "id": "100955",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:43+00:00",
    "content": "Who asked him to make a gentleman of me? I was happy. I was free.",
@@ -11494,7 +11482,7 @@
    }
   },
   {
-   "id": "100957",
+   "id": "100956",
    "type": "Default",
    "timestamp": "1912-12-07T11:08:54+00:00",
    "content": "I touched pretty nigh everybody for money when I wanted it, same as I touched you, Henry Higgins.",
@@ -11506,7 +11494,7 @@
    }
   },
   {
-   "id": "100958",
+   "id": "100957",
    "type": "Default",
    "timestamp": "1912-12-07T11:09:08+00:00",
    "content": "Now I am worrited; tied neck and heels; and everybody touches me for money. It's a fine thing for you, says my solicitor. Is it? says I.",
@@ -11518,7 +11506,7 @@
    }
   },
   {
-   "id": "100959",
+   "id": "100958",
    "type": "Default",
    "timestamp": "1912-12-07T11:09:14+00:00",
    "content": "You mean it's a good thing for you, I says.",
@@ -11530,7 +11518,7 @@
    }
   },
   {
-   "id": "100960",
+   "id": "100959",
    "type": "Default",
    "timestamp": "1912-12-07T11:09:30+00:00",
    "content": "When I was a poor man and had a solicitor once when they found a pram in the dust cart, he got me off, and got shut of me and got me shut of him as quick as he could.",
@@ -11542,7 +11530,7 @@
    }
   },
   {
-   "id": "100961",
+   "id": "100960",
    "type": "Default",
    "timestamp": "1912-12-07T11:09:42+00:00",
    "content": "Same with the doctors: used to shove me out of the hospital before I could hardly stand on my legs, and nothing to pay.",
@@ -11554,7 +11542,7 @@
    }
   },
   {
-   "id": "100962",
+   "id": "100961",
    "type": "Default",
    "timestamp": "1912-12-07T11:09:53+00:00",
    "content": "Now they finds out that I'm not a healthy man and can't live unless they looks after me twice a day.",
@@ -11566,7 +11554,7 @@
    }
   },
   {
-   "id": "100963",
+   "id": "100962",
    "type": "Default",
    "timestamp": "1912-12-07T11:10:04+00:00",
    "content": "In the house I'm not let do a hand's turn for myself: somebody else must do it and touch me for it.",
@@ -11578,7 +11566,7 @@
    }
   },
   {
-   "id": "100964",
+   "id": "100963",
    "type": "Default",
    "timestamp": "1912-12-07T11:10:20+00:00",
    "content": "A year ago I hadn't a relative in the world except two or three that wouldn't speak to me. Now I've fifty, and not a decent week's wages among the lot of them.",
@@ -11590,7 +11578,7 @@
    }
   },
   {
-   "id": "100965",
+   "id": "100964",
    "type": "Default",
    "timestamp": "1912-12-07T11:10:31+00:00",
    "content": "I have to live for others and not for myself: that's middle class morality. You talk of losing Eliza.",
@@ -11602,7 +11590,7 @@
    }
   },
   {
-   "id": "100966",
+   "id": "100965",
    "type": "Default",
    "timestamp": "1912-12-07T11:10:45+00:00",
    "content": "Don't you be anxious: I bet she's on my doorstep by this: she that could support herself easy by selling flowers if I wasn't respectable.",
@@ -11614,7 +11602,7 @@
    }
   },
   {
-   "id": "100967",
+   "id": "100966",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:00+00:00",
    "content": "And the next one to touch me will be you, Henry Higgins. I'll have to learn to speak middle class language from you, instead of speaking proper English.",
@@ -11626,7 +11614,7 @@
    }
   },
   {
-   "id": "100968",
+   "id": "100967",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:08+00:00",
    "content": "That's where you'll come in; and I daresay that's what you done it for.",
@@ -11638,7 +11626,7 @@
    }
   },
   {
-   "id": "100969",
+   "id": "100968",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:23+00:00",
    "content": "But, my dear Mr. Doolittle, you need not suffer all this if you are really in earnest. Nobody can force you to accept this bequest. You can repudiate it.",
@@ -11650,7 +11638,7 @@
    }
   },
   {
-   "id": "100970",
+   "id": "100969",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:28+00:00",
    "content": "Isn't that so, Colonel Pickering?",
@@ -11662,7 +11650,7 @@
    }
   },
   {
-   "id": "100971",
+   "id": "100970",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:32+00:00",
    "content": "I believe so.",
@@ -11674,7 +11662,7 @@
    }
   },
   {
-   "id": "100972",
+   "id": "100971",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:45+00:00",
    "content": "That's the tragedy of it, ma'am. It's easy to say chuck it; but I haven't the nerve. Which one of us has? We're all intimidated.",
@@ -11686,7 +11674,7 @@
    }
   },
   {
-   "id": "100973",
+   "id": "100972",
    "type": "Default",
    "timestamp": "1912-12-07T11:11:56+00:00",
    "content": "Intimidated, ma'am: that's what we are. What is there for me if I chuck it but the workhouse in my old age?",
@@ -11698,7 +11686,7 @@
    }
   },
   {
-   "id": "100974",
+   "id": "100973",
    "type": "Default",
    "timestamp": "1912-12-07T11:12:03+00:00",
    "content": "I have to dye my hair already to keep my job as a dustman.",
@@ -11710,7 +11698,7 @@
    }
   },
   {
-   "id": "100975",
+   "id": "100974",
    "type": "Default",
    "timestamp": "1912-12-07T11:12:21+00:00",
    "content": "If I was one of the deserving poor, and had put by a bit, I could chuck it; but then why should I, acause the deserving poor might as well be millionaires for all the happiness they ever has.",
@@ -11722,7 +11710,7 @@
    }
   },
   {
-   "id": "100976",
+   "id": "100975",
    "type": "Default",
    "timestamp": "1912-12-07T11:12:26+00:00",
    "content": "They don't know what happiness is.",
@@ -11734,7 +11722,7 @@
    }
   },
   {
-   "id": "100977",
+   "id": "100976",
    "type": "Default",
    "timestamp": "1912-12-07T11:12:49+00:00",
    "content": "But I, as one of the undeserving poor, have nothing between me and the pauper's uniform but this here blasted three thousand a year that shoves me into the middle class. (Excuse the expression, ma'am: you'd use it yourself if you had my provocation).",
@@ -11746,7 +11734,7 @@
    }
   },
   {
-   "id": "100978",
+   "id": "100977",
    "type": "Default",
    "timestamp": "1912-12-07T11:13:06+00:00",
    "content": "They've got you every way you turn: it's a choice between the Skilly of the workhouse and the Char Bydis of the middle class; and I haven't the nerve for the workhouse.",
@@ -11758,7 +11746,7 @@
    }
   },
   {
-   "id": "100979",
+   "id": "100978",
    "type": "Default",
    "timestamp": "1912-12-07T11:13:13+00:00",
    "content": "Intimidated: that's what I am. Broke. Bought up.",
@@ -11770,7 +11758,7 @@
    }
   },
   {
-   "id": "100980",
+   "id": "100979",
    "type": "Default",
    "timestamp": "1912-12-07T11:13:29+00:00",
    "content": "Happier men than me will call for my dust, and touch me for their tip; and I'll look on helpless, and envy them. And that's what your son has brought me to.",
@@ -11782,7 +11770,7 @@
    }
   },
   {
-   "id": "100981",
+   "id": "100980",
    "type": "Default",
    "timestamp": "1912-12-07T11:13:44+00:00",
    "content": "Well, I'm very glad you're not going to do anything foolish, Mr. Doolittle. For this solves the problem of Eliza's future. You can provide for her now.",
@@ -11794,7 +11782,7 @@
    }
   },
   {
-   "id": "100982",
+   "id": "100981",
    "type": "Default",
    "timestamp": "1912-12-07T11:13:53+00:00",
    "content": "Yes, ma'am; I'm expected to provide for everyone now, out of three thousand a year.",
@@ -11806,7 +11794,7 @@
    }
   },
   {
-   "id": "100983",
+   "id": "100982",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:06+00:00",
    "content": "Nonsense! he can't provide for her. He shan't provide for her. She doesn't belong to him. I paid him five pounds for her.",
@@ -11818,7 +11806,7 @@
    }
   },
   {
-   "id": "100984",
+   "id": "100983",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:13+00:00",
    "content": "Doolittle: either you're an honest man or a rogue.",
@@ -11830,7 +11818,7 @@
    }
   },
   {
-   "id": "100985",
+   "id": "100984",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:21+00:00",
    "content": "A little of both, Henry, like the rest of us: a little of both.",
@@ -11842,7 +11830,7 @@
    }
   },
   {
-   "id": "100986",
+   "id": "100985",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:30+00:00",
    "content": "Well, you took that money for the girl; and you have no right to take her as well.",
@@ -11854,7 +11842,7 @@
    }
   },
   {
-   "id": "100987",
+   "id": "100986",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:39+00:00",
    "content": "Henry: don't be absurd. If you really want to know where Eliza is, she is upstairs.",
@@ -11866,7 +11854,7 @@
    }
   },
   {
-   "id": "100988",
+   "id": "100987",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:46+00:00",
    "content": "Upstairs!!! Then I shall jolly soon fetch her downstairs.",
@@ -11878,7 +11866,7 @@
    }
   },
   {
-   "id": "100989",
+   "id": "100988",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:51+00:00",
    "content": "Be quiet, Henry. Sit down.",
@@ -11890,7 +11878,7 @@
    }
   },
   {
-   "id": "100990",
+   "id": "100989",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:54+00:00",
    "content": "I—",
@@ -11902,7 +11890,7 @@
    }
   },
   {
-   "id": "100991",
+   "id": "100990",
    "type": "Default",
    "timestamp": "1912-12-07T11:14:59+00:00",
    "content": "Sit down, dear; and listen to me.",
@@ -11914,7 +11902,7 @@
    }
   },
   {
-   "id": "100992",
+   "id": "100991",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:09+00:00",
    "content": "Oh very well, very well, very well. But I think you might have told me this half an hour ago.",
@@ -11926,7 +11914,7 @@
    }
   },
   {
-   "id": "100993",
+   "id": "100992",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:14+00:00",
    "content": "Eliza came to me this morning.",
@@ -11938,7 +11926,7 @@
    }
   },
   {
-   "id": "100994",
+   "id": "100993",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:29+00:00",
    "content": "She passed the night partly walking about in a rage, partly trying to throw herself into the river and being afraid to, and partly in the Carlton Hotel.",
@@ -11950,7 +11938,7 @@
    }
   },
   {
-   "id": "100995",
+   "id": "100994",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:36+00:00",
    "content": "She told me of the brutal way you two treated her.",
@@ -11962,7 +11950,7 @@
    }
   },
   {
-   "id": "100996",
+   "id": "100995",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:39+00:00",
    "content": "What!",
@@ -11974,7 +11962,7 @@
    }
   },
   {
-   "id": "100997",
+   "id": "100996",
    "type": "Default",
    "timestamp": "1912-12-07T11:15:54+00:00",
    "content": "My dear Mrs. Higgins, she's been telling you stories. We didn't treat her brutally. We hardly said a word to her; and we parted on particularly good terms.",
@@ -11986,7 +11974,7 @@
    }
   },
   {
-   "id": "100998",
+   "id": "100997",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:00+00:00",
    "content": "Higgins: did you bully her after I went to bed?",
@@ -11998,7 +11986,7 @@
    }
   },
   {
-   "id": "100999",
+   "id": "100998",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:14+00:00",
    "content": "Just the other way about. She threw my slippers in my face. She behaved in the most outrageous way. I never gave her the slightest provocation.",
@@ -12010,7 +11998,7 @@
    }
   },
   {
-   "id": "101000",
+   "id": "100999",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:27+00:00",
    "content": "The slippers came bang into my face the moment I entered the room—before I had uttered a word. And used perfectly awful language.",
@@ -12022,7 +12010,7 @@
    }
   },
   {
-   "id": "101001",
+   "id": "101000",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:32+00:00",
    "content": "But why? What did we do to her?",
@@ -12034,7 +12022,7 @@
    }
   },
   {
-   "id": "101002",
+   "id": "101001",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:44+00:00",
    "content": "I think I know pretty well what you did. The girl is naturally rather affectionate, I think. Isn't she, Mr. Doolittle?",
@@ -12046,7 +12034,7 @@
    }
   },
   {
-   "id": "101003",
+   "id": "101002",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:50+00:00",
    "content": "Very tender-hearted, ma'am. Takes after me.",
@@ -12058,7 +12046,7 @@
    }
   },
   {
-   "id": "101004",
+   "id": "101003",
    "type": "Default",
    "timestamp": "1912-12-07T11:16:59+00:00",
    "content": "Just so. She had become attached to you both. She worked very hard for you, Henry!",
@@ -12070,7 +12058,7 @@
    }
   },
   {
-   "id": "101005",
+   "id": "101004",
    "type": "Default",
    "timestamp": "1912-12-07T11:17:10+00:00",
    "content": "I don't think you quite realize what anything in the nature of brain work means to a girl like that.",
@@ -12082,7 +12070,7 @@
    }
   },
   {
-   "id": "101006",
+   "id": "101005",
    "type": "Default",
    "timestamp": "1912-12-07T11:17:36+00:00",
    "content": "Well, it seems that when the great day of trial came, and she did this wonderful thing for you without making a single mistake, you two sat there and never said a word to her, but talked together of how glad you were that it was all over and how you had been bored with the whole thing.",
@@ -12094,7 +12082,7 @@
    }
   },
   {
-   "id": "101007",
+   "id": "101006",
    "type": "Default",
    "timestamp": "1912-12-07T11:17:48+00:00",
    "content": "And then you were surprised because she threw your slippers at you! I should have thrown the fire-irons at you.",
@@ -12106,7 +12094,7 @@
    }
   },
   {
-   "id": "101008",
+   "id": "101007",
    "type": "Default",
    "timestamp": "1912-12-07T11:17:57+00:00",
    "content": "We said nothing except that we were tired and wanted to go to bed. Did we, Pick?",
@@ -12118,7 +12106,7 @@
    }
   },
   {
-   "id": "101009",
+   "id": "101008",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:01+00:00",
    "content": "That was all.",
@@ -12130,7 +12118,7 @@
    }
   },
   {
-   "id": "101010",
+   "id": "101009",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:04+00:00",
    "content": "Quite sure?",
@@ -12142,7 +12130,7 @@
    }
   },
   {
-   "id": "101011",
+   "id": "101010",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:09+00:00",
    "content": "Absolutely. Really, that was all.",
@@ -12154,7 +12142,7 @@
    }
   },
   {
-   "id": "101012",
+   "id": "101011",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:19+00:00",
    "content": "You didn't thank her, or pet her, or admire her, or tell her how splendid she'd been.",
@@ -12166,7 +12154,7 @@
    }
   },
   {
-   "id": "101013",
+   "id": "101012",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:29+00:00",
    "content": "But she knew all about that. We didn't make speeches to her, if that's what you mean.",
@@ -12178,7 +12166,7 @@
    }
   },
   {
-   "id": "101014",
+   "id": "101013",
    "type": "Default",
    "timestamp": "1912-12-07T11:18:36+00:00",
    "content": "Perhaps we were a little inconsiderate. Is she very angry?",
@@ -12190,10 +12178,10 @@
    }
   },
   {
-   "id": "101015",
+   "id": "101014",
    "type": "Default",
-   "timestamp": "1912-12-07T11:18:45+00:00",
-   "content": "Well, I'm afraid she won't go back to Wimpole Street, especially now that Mr.",
+   "timestamp": "1912-12-07T11:18:58+00:00",
+   "content": "Well, I'm afraid she won't go back to Wimpole Street, especially now that Mr. Doolittle is able to keep up the position you have thrust on her; but she says she is quite willing to meet you on friendly terms and to let bygones be bygones.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -12202,10 +12190,22 @@
    }
   },
   {
+   "id": "101015",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:19:02+00:00",
+   "content": "Is she, by George? Ho!",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101016",
    "type": "Default",
-   "timestamp": "1912-12-07T11:19:01+00:00",
-   "content": "Doolittle is able to keep up the position you have thrust on her; but she says she is quite willing to meet you on friendly terms and to let bygones be bygones.",
+   "timestamp": "1912-12-07T11:19:16+00:00",
+   "content": "If you promise to behave yourself, Henry, I'll ask her to come down. If not, go home; for you have taken up quite enough of my time.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -12216,8 +12216,8 @@
   {
    "id": "101017",
    "type": "Default",
-   "timestamp": "1912-12-07T11:19:05+00:00",
-   "content": "Is she, by George? Ho!",
+   "timestamp": "1912-12-07T11:19:30+00:00",
+   "content": "Oh, all right. Very well. Pick: you behave yourself. Let us put on our best Sunday manners for this creature that we picked out of the mud.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12228,31 +12228,7 @@
   {
    "id": "101018",
    "type": "Default",
-   "timestamp": "1912-12-07T11:19:19+00:00",
-   "content": "If you promise to behave yourself, Henry, I'll ask her to come down. If not, go home; for you have taken up quite enough of my time.",
-   "author": {
-    "id": "1005",
-    "name": "mrs_higgins",
-    "nickname": "Mrs Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101019",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:19:33+00:00",
-   "content": "Oh, all right. Very well. Pick: you behave yourself. Let us put on our best Sunday manners for this creature that we picked out of the mud.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101020",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:19:43+00:00",
+   "timestamp": "1912-12-07T11:19:40+00:00",
    "content": "Now, now, Henry Higgins! have some consideration for my feelings as a middle class man.",
    "author": {
     "id": "1003",
@@ -12262,9 +12238,9 @@
    }
   },
   {
-   "id": "101021",
+   "id": "101019",
    "type": "Default",
-   "timestamp": "1912-12-07T11:19:55+00:00",
+   "timestamp": "1912-12-07T11:19:52+00:00",
    "content": "Remember your promise, Henry. Mr. Doolittle: will you be so good as to step out on the balcony for a moment.",
    "author": {
     "id": "1005",
@@ -12274,10 +12250,34 @@
    }
   },
   {
+   "id": "101020",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:20:04+00:00",
+   "content": "I don't want Eliza to have the shock of your news until she has made it up with these two gentlemen. Would you mind?",
+   "author": {
+    "id": "1005",
+    "name": "mrs_higgins",
+    "nickname": "Mrs Higgins",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101021",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:20:12+00:00",
+   "content": "As you wish, lady. Anything to help Henry to keep her off my hands.",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
    "id": "101022",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:07+00:00",
-   "content": "I don't want Eliza to have the shock of your news until she has made it up with these two gentlemen. Would you mind?",
+   "timestamp": "1912-12-07T11:20:18+00:00",
+   "content": "Ask Miss Doolittle to come down, please.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -12288,31 +12288,7 @@
   {
    "id": "101023",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:15+00:00",
-   "content": "As you wish, lady. Anything to help Henry to keep her off my hands.",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101024",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:20:21+00:00",
-   "content": "Ask Miss Doolittle to come down, please.",
-   "author": {
-    "id": "1005",
-    "name": "mrs_higgins",
-    "nickname": "Mrs Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101025",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:20:25+00:00",
+   "timestamp": "1912-12-07T11:20:22+00:00",
    "content": "Now, Henry: be good.",
    "author": {
     "id": "1005",
@@ -12322,9 +12298,9 @@
    }
   },
   {
-   "id": "101026",
+   "id": "101024",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:30+00:00",
+   "timestamp": "1912-12-07T11:20:27+00:00",
    "content": "I am behaving myself perfectly.",
    "author": {
     "id": "1001",
@@ -12334,9 +12310,9 @@
    }
   },
   {
-   "id": "101027",
+   "id": "101025",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:35+00:00",
+   "timestamp": "1912-12-07T11:20:32+00:00",
    "content": "He is doing his best, Mrs. Higgins.",
    "author": {
     "id": "1002",
@@ -12346,10 +12322,34 @@
    }
   },
   {
+   "id": "101026",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:20:40+00:00",
+   "content": "Henry, dearest, you don't look at all nice in that attitude.",
+   "author": {
+    "id": "1005",
+    "name": "mrs_higgins",
+    "nickname": "Mrs Higgins",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101027",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:20:46+00:00",
+   "content": "I was not trying to look nice, mother.",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101028",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:43+00:00",
-   "content": "Henry, dearest, you don't look at all nice in that attitude.",
+   "timestamp": "1912-12-07T11:20:53+00:00",
+   "content": "It doesn't matter, dear. I only wanted to make you speak.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -12360,8 +12360,8 @@
   {
    "id": "101029",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:49+00:00",
-   "content": "I was not trying to look nice, mother.",
+   "timestamp": "1912-12-07T11:20:56+00:00",
+   "content": "Why?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12372,8 +12372,8 @@
   {
    "id": "101030",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:56+00:00",
-   "content": "It doesn't matter, dear. I only wanted to make you speak.",
+   "timestamp": "1912-12-07T11:21:03+00:00",
+   "content": "Because you can't speak and whistle at the same time.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -12384,8 +12384,8 @@
   {
    "id": "101031",
    "type": "Default",
-   "timestamp": "1912-12-07T11:20:59+00:00",
-   "content": "Why?",
+   "timestamp": "1912-12-07T11:21:10+00:00",
+   "content": "Where the devil is that girl? Are we to wait here all day?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12396,20 +12396,20 @@
   {
    "id": "101032",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:06+00:00",
-   "content": "Because you can't speak and whistle at the same time.",
+   "timestamp": "1912-12-07T11:21:17+00:00",
+   "content": "How do you do, Professor Higgins? Are you quite well?",
    "author": {
-    "id": "1005",
-    "name": "mrs_higgins",
-    "nickname": "Mrs Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101033",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:13+00:00",
-   "content": "Where the devil is that girl? Are we to wait here all day?",
+   "timestamp": "1912-12-07T11:21:20+00:00",
+   "content": "Am I—",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12420,8 +12420,8 @@
   {
    "id": "101034",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:20+00:00",
-   "content": "How do you do, Professor Higgins? Are you quite well?",
+   "timestamp": "1912-12-07T11:21:33+00:00",
+   "content": "But of course you are: you are never ill. So glad to see you again, Colonel Pickering. Quite chilly this morning, isn't it?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12432,8 +12432,8 @@
   {
    "id": "101035",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:23+00:00",
-   "content": "Am I—",
+   "timestamp": "1912-12-07T11:21:46+00:00",
+   "content": "Don't you dare try this game on me. I taught it to you; and it doesn't take me in. Get up and come home; and don't be a fool.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12444,20 +12444,20 @@
   {
    "id": "101036",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:36+00:00",
-   "content": "But of course you are: you are never ill. So glad to see you again, Colonel Pickering. Quite chilly this morning, isn't it?",
+   "timestamp": "1912-12-07T11:21:55+00:00",
+   "content": "Very nicely put, indeed, Henry. No woman could resist such an invitation.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1005",
+    "name": "mrs_higgins",
+    "nickname": "Mrs Higgins",
     "isBot": false
    }
   },
   {
    "id": "101037",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:49+00:00",
-   "content": "Don't you dare try this game on me. I taught it to you; and it doesn't take me in. Get up and come home; and don't be a fool.",
+   "timestamp": "1912-12-07T11:22:02+00:00",
+   "content": "You let her alone, mother. Let her speak for herself.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12468,20 +12468,20 @@
   {
    "id": "101038",
    "type": "Default",
-   "timestamp": "1912-12-07T11:21:58+00:00",
-   "content": "Very nicely put, indeed, Henry. No woman could resist such an invitation.",
+   "timestamp": "1912-12-07T11:22:15+00:00",
+   "content": "You will jolly soon see whether she has an idea that I haven't put into her head or a word that I haven't put into her mouth.",
    "author": {
-    "id": "1005",
-    "name": "mrs_higgins",
-    "nickname": "Mrs Higgins",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101039",
    "type": "Default",
-   "timestamp": "1912-12-07T11:22:05+00:00",
-   "content": "You let her alone, mother. Let her speak for herself.",
+   "timestamp": "1912-12-07T11:22:29+00:00",
+   "content": "I tell you I have created this thing out of the squashed cabbage leaves of Covent Garden; and now she pretends to play the fine lady with me.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -12492,31 +12492,7 @@
   {
    "id": "101040",
    "type": "Default",
-   "timestamp": "1912-12-07T11:22:18+00:00",
-   "content": "You will jolly soon see whether she has an idea that I haven't put into her head or a word that I haven't put into her mouth.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101041",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:22:32+00:00",
-   "content": "I tell you I have created this thing out of the squashed cabbage leaves of Covent Garden; and now she pretends to play the fine lady with me.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101042",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:22:38+00:00",
+   "timestamp": "1912-12-07T11:22:35+00:00",
    "content": "Yes, dear; but you'll sit down, won't you?",
    "author": {
     "id": "1005",
@@ -12526,10 +12502,34 @@
    }
   },
   {
+   "id": "101041",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:22:44+00:00",
+   "content": "Will you drop me altogether now that the experiment is over, Colonel Pickering?",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101042",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:22:53+00:00",
+   "content": "Oh don't. You mustn't think of it as an experiment. It shocks me, somehow.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
    "id": "101043",
    "type": "Default",
-   "timestamp": "1912-12-07T11:22:47+00:00",
-   "content": "Will you drop me altogether now that the experiment is over, Colonel Pickering?",
+   "timestamp": "1912-12-07T11:22:59+00:00",
+   "content": "Oh, I'm only a squashed cabbage leaf.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12540,8 +12540,8 @@
   {
    "id": "101044",
    "type": "Default",
-   "timestamp": "1912-12-07T11:22:56+00:00",
-   "content": "Oh don't. You mustn't think of it as an experiment. It shocks me, somehow.",
+   "timestamp": "1912-12-07T11:23:02+00:00",
+   "content": "No.",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -12552,8 +12552,8 @@
   {
    "id": "101045",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:02+00:00",
-   "content": "Oh, I'm only a squashed cabbage leaf.",
+   "timestamp": "1912-12-07T11:23:11+00:00",
+   "content": "—but I owe so much to you that I should be very unhappy if you forgot me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12564,8 +12564,8 @@
   {
    "id": "101046",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:05+00:00",
-   "content": "No.",
+   "timestamp": "1912-12-07T11:23:18+00:00",
+   "content": "It's very kind of you to say so, Miss Doolittle.",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -12576,8 +12576,8 @@
   {
    "id": "101047",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:14+00:00",
-   "content": "—but I owe so much to you that I should be very unhappy if you forgot me.",
+   "timestamp": "1912-12-07T11:23:28+00:00",
+   "content": "It's not because you paid for my dresses. I know you are generous to everybody with money.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12588,20 +12588,20 @@
   {
    "id": "101048",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:21+00:00",
-   "content": "It's very kind of you to say so, Miss Doolittle.",
+   "timestamp": "1912-12-07T11:23:39+00:00",
+   "content": "But it was from you that I learnt really nice manners; and that is what makes one a lady, isn't it?",
    "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101049",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:31+00:00",
-   "content": "It's not because you paid for my dresses. I know you are generous to everybody with money.",
+   "timestamp": "1912-12-07T11:23:49+00:00",
+   "content": "You see it was so very difficult for me with the example of Professor Higgins always before me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12612,8 +12612,8 @@
   {
    "id": "101050",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:42+00:00",
-   "content": "But it was from you that I learnt really nice manners; and that is what makes one a lady, isn't it?",
+   "timestamp": "1912-12-07T11:24:01+00:00",
+   "content": "I was brought up to be just like him, unable to control myself, and using bad language on the slightest provocation.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12624,8 +12624,8 @@
   {
    "id": "101051",
    "type": "Default",
-   "timestamp": "1912-12-07T11:23:52+00:00",
-   "content": "You see it was so very difficult for me with the example of Professor Higgins always before me.",
+   "timestamp": "1912-12-07T11:24:12+00:00",
+   "content": "And I should never have known that ladies and gentlemen didn't behave like that if you hadn't been there.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12636,31 +12636,7 @@
   {
    "id": "101052",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:04+00:00",
-   "content": "I was brought up to be just like him, unable to control myself, and using bad language on the slightest provocation.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101053",
-   "type": "Default",
    "timestamp": "1912-12-07T11:24:15+00:00",
-   "content": "And I should never have known that ladies and gentlemen didn't behave like that if you hadn't been there.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101054",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:24:18+00:00",
    "content": "Well!!",
    "author": {
     "id": "1001",
@@ -12670,10 +12646,34 @@
    }
   },
   {
+   "id": "101053",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:24:22+00:00",
+   "content": "Oh, that's only his way, you know. He doesn't mean it.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101054",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:24:37+00:00",
+   "content": "Oh, I didn't mean it either, when I was a flower girl. It was only my way. But you see I did it; and that's what makes the difference after all.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101055",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:25+00:00",
-   "content": "Oh, that's only his way, you know. He doesn't mean it.",
+   "timestamp": "1912-12-07T11:24:46+00:00",
+   "content": "No doubt. Still, he taught you to speak; and I couldn't have done that, you know.",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -12684,8 +12684,8 @@
   {
    "id": "101056",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:40+00:00",
-   "content": "Oh, I didn't mean it either, when I was a flower girl. It was only my way. But you see I did it; and that's what makes the difference after all.",
+   "timestamp": "1912-12-07T11:24:51+00:00",
+   "content": "Of course: that is his profession.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12696,20 +12696,20 @@
   {
    "id": "101057",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:49+00:00",
-   "content": "No doubt. Still, he taught you to speak; and I couldn't have done that, you know.",
+   "timestamp": "1912-12-07T11:24:54+00:00",
+   "content": "Damnation!",
    "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101058",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:54+00:00",
-   "content": "Of course: that is his profession.",
+   "timestamp": "1912-12-07T11:25:09+00:00",
+   "content": "It was just like learning to dance in the fashionable way: there was nothing more than that in it. But do you know what began my real education?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12720,20 +12720,20 @@
   {
    "id": "101059",
    "type": "Default",
-   "timestamp": "1912-12-07T11:24:57+00:00",
-   "content": "Damnation!",
+   "timestamp": "1912-12-07T11:25:12+00:00",
+   "content": "What?",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
     "isBot": false
    }
   },
   {
    "id": "101060",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:12+00:00",
-   "content": "It was just like learning to dance in the fashionable way: there was nothing more than that in it. But do you know what began my real education?",
+   "timestamp": "1912-12-07T11:25:25+00:00",
+   "content": "Your calling me Miss Doolittle that day when I first came to Wimpole Street. That was the beginning of self-respect for me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12744,20 +12744,20 @@
   {
    "id": "101061",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:15+00:00",
-   "content": "What?",
+   "timestamp": "1912-12-07T11:25:35+00:00",
+   "content": "And there were a hundred little things you never noticed, because they came naturally to you.",
    "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101062",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:28+00:00",
-   "content": "Your calling me Miss Doolittle that day when I first came to Wimpole Street. That was the beginning of self-respect for me.",
+   "timestamp": "1912-12-07T11:25:43+00:00",
+   "content": "Things about standing up and taking off your hat and opening doors—",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12768,20 +12768,20 @@
   {
    "id": "101063",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:38+00:00",
-   "content": "And there were a hundred little things you never noticed, because they came naturally to you.",
+   "timestamp": "1912-12-07T11:25:47+00:00",
+   "content": "Oh, that was nothing.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
     "isBot": false
    }
   },
   {
    "id": "101064",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:46+00:00",
-   "content": "Things about standing up and taking off your hat and opening doors—",
+   "timestamp": "1912-12-07T11:26:08+00:00",
+   "content": "Yes: things that showed you thought and felt about me as if I were something better than a scullery-maid; though of course I know you would have been just the same to a scullery-maid if she had been let in the drawing-room.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12792,20 +12792,8 @@
   {
    "id": "101065",
    "type": "Default",
-   "timestamp": "1912-12-07T11:25:50+00:00",
-   "content": "Oh, that was nothing.",
-   "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101066",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:26:11+00:00",
-   "content": "Yes: things that showed you thought and felt about me as if I were something better than a scullery-maid; though of course I know you would have been just the same to a scullery-maid if she had been let in the drawing-room.",
+   "timestamp": "1912-12-07T11:26:16+00:00",
+   "content": "You never took off your boots in the dining room when I was there.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12814,10 +12802,22 @@
    }
   },
   {
+   "id": "101066",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:26:24+00:00",
+   "content": "You mustn't mind that. Higgins takes off his boots all over the place.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
    "id": "101067",
    "type": "Default",
-   "timestamp": "1912-12-07T11:26:19+00:00",
-   "content": "You never took off your boots in the dining room when I was there.",
+   "timestamp": "1912-12-07T11:26:36+00:00",
+   "content": "I know. I am not blaming him. It is his way, isn't it? But it made such a difference to me that you didn't do it.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12828,20 +12828,20 @@
   {
    "id": "101068",
    "type": "Default",
-   "timestamp": "1912-12-07T11:26:27+00:00",
-   "content": "You mustn't mind that. Higgins takes off his boots all over the place.",
+   "timestamp": "1912-12-07T11:26:57+00:00",
+   "content": "You see, really and truly, apart from the things anyone can pick up (the dressing and the proper way of speaking, and so on), the difference between a lady and a flower girl is not how she behaves, but how she's treated.",
    "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101069",
    "type": "Default",
-   "timestamp": "1912-12-07T11:26:39+00:00",
-   "content": "I know. I am not blaming him. It is his way, isn't it? But it made such a difference to me that you didn't do it.",
+   "timestamp": "1912-12-07T11:27:17+00:00",
+   "content": "I shall always be a flower girl to Professor Higgins, because he always treats me as a flower girl, and always will; but I know I can be a lady to you, because you always treat me as a lady, and always will.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12852,31 +12852,7 @@
   {
    "id": "101070",
    "type": "Default",
-   "timestamp": "1912-12-07T11:27:00+00:00",
-   "content": "You see, really and truly, apart from the things anyone can pick up (the dressing and the proper way of speaking, and so on), the difference between a lady and a flower girl is not how she behaves, but how she's treated.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101071",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:27:20+00:00",
-   "content": "I shall always be a flower girl to Professor Higgins, because he always treats me as a flower girl, and always will; but I know I can be a lady to you, because you always treat me as a lady, and always will.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101072",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:27:26+00:00",
+   "timestamp": "1912-12-07T11:27:23+00:00",
    "content": "Please don't grind your teeth, Henry.",
    "author": {
     "id": "1005",
@@ -12886,10 +12862,34 @@
    }
   },
   {
+   "id": "101071",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:27:30+00:00",
+   "content": "Well, this is really very nice of you, Miss Doolittle.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101072",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:27:37+00:00",
+   "content": "I should like you to call me Eliza, now, if you would.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101073",
    "type": "Default",
-   "timestamp": "1912-12-07T11:27:33+00:00",
-   "content": "Well, this is really very nice of you, Miss Doolittle.",
+   "timestamp": "1912-12-07T11:27:42+00:00",
+   "content": "Thank you. Eliza, of course.",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -12900,8 +12900,8 @@
   {
    "id": "101074",
    "type": "Default",
-   "timestamp": "1912-12-07T11:27:40+00:00",
-   "content": "I should like you to call me Eliza, now, if you would.",
+   "timestamp": "1912-12-07T11:27:50+00:00",
+   "content": "And I should like Professor Higgins to call me Miss Doolittle.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12912,31 +12912,7 @@
   {
    "id": "101075",
    "type": "Default",
-   "timestamp": "1912-12-07T11:27:45+00:00",
-   "content": "Thank you. Eliza, of course.",
-   "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101076",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:27:53+00:00",
-   "content": "And I should like Professor Higgins to call me Miss Doolittle.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101077",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:27:58+00:00",
+   "timestamp": "1912-12-07T11:27:55+00:00",
    "content": "I'll see you damned first.",
    "author": {
     "id": "1001",
@@ -12946,9 +12922,9 @@
    }
   },
   {
-   "id": "101078",
+   "id": "101076",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:02+00:00",
+   "timestamp": "1912-12-07T11:27:59+00:00",
    "content": "Henry! Henry!",
    "author": {
     "id": "1005",
@@ -12958,9 +12934,9 @@
    }
   },
   {
-   "id": "101079",
+   "id": "101077",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:11+00:00",
+   "timestamp": "1912-12-07T11:28:08+00:00",
    "content": "Why don't you slang back at him? Don't stand it. It would do him a lot of good.",
    "author": {
     "id": "1002",
@@ -12970,10 +12946,34 @@
    }
   },
   {
+   "id": "101078",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:28:16+00:00",
+   "content": "I can't. I could have done it once; but now I can't go back to it.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101079",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:28:29+00:00",
+   "content": "Last night, when I was wandering about, a girl spoke to me; and I tried to get back into the old way with her; but it was no use.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101080",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:19+00:00",
-   "content": "I can't. I could have done it once; but now I can't go back to it.",
+   "timestamp": "1912-12-07T11:28:43+00:00",
+   "content": "You told me, you know, that when a child is brought to a foreign country, it picks up the language in a few weeks, and forgets its own.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12984,8 +12984,8 @@
   {
    "id": "101081",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:32+00:00",
-   "content": "Last night, when I was wandering about, a girl spoke to me; and I tried to get back into the old way with her; but it was no use.",
+   "timestamp": "1912-12-07T11:28:54+00:00",
+   "content": "Well, I am a child in your country. I have forgotten my own language, and can speak nothing but yours.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -12996,8 +12996,8 @@
   {
    "id": "101082",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:46+00:00",
-   "content": "You told me, you know, that when a child is brought to a foreign country, it picks up the language in a few weeks, and forgets its own.",
+   "timestamp": "1912-12-07T11:29:05+00:00",
+   "content": "That's the real break-off with the corner of Tottenham Court Road. Leaving Wimpole Street finishes it.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13008,31 +13008,7 @@
   {
    "id": "101083",
    "type": "Default",
-   "timestamp": "1912-12-07T11:28:57+00:00",
-   "content": "Well, I am a child in your country. I have forgotten my own language, and can speak nothing but yours.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101084",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:29:08+00:00",
-   "content": "That's the real break-off with the corner of Tottenham Court Road. Leaving Wimpole Street finishes it.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101085",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:29:17+00:00",
+   "timestamp": "1912-12-07T11:29:14+00:00",
    "content": "Oh! but you're coming back to Wimpole Street, aren't you? You'll forgive Higgins?",
    "author": {
     "id": "1002",
@@ -13042,9 +13018,9 @@
    }
   },
   {
-   "id": "101086",
+   "id": "101084",
    "type": "Default",
-   "timestamp": "1912-12-07T11:29:27+00:00",
+   "timestamp": "1912-12-07T11:29:24+00:00",
    "content": "Forgive! Will she, by George! Let her go. Let her find out how she can get on without us.",
    "author": {
     "id": "1001",
@@ -13054,9 +13030,9 @@
    }
   },
   {
-   "id": "101087",
+   "id": "101085",
    "type": "Default",
-   "timestamp": "1912-12-07T11:29:36+00:00",
+   "timestamp": "1912-12-07T11:29:33+00:00",
    "content": "She will relapse into the gutter in three weeks without me at her elbow.",
    "author": {
     "id": "1001",
@@ -13066,9 +13042,9 @@
    }
   },
   {
-   "id": "101088",
+   "id": "101086",
    "type": "Default",
-   "timestamp": "1912-12-07T11:29:43+00:00",
+   "timestamp": "1912-12-07T11:29:40+00:00",
    "content": "He's incorrigible, Eliza. You won't relapse, will you?",
    "author": {
     "id": "1002",
@@ -13078,9 +13054,9 @@
    }
   },
   {
-   "id": "101089",
+   "id": "101087",
    "type": "Default",
-   "timestamp": "1912-12-07T11:29:57+00:00",
+   "timestamp": "1912-12-07T11:29:54+00:00",
    "content": "No: Not now. Never again. I have learnt my lesson. I don't believe I could utter one of the old sounds if I tried. A—a—a—a—a—ah—ow—ooh!",
    "author": {
     "id": "1000",
@@ -13090,9 +13066,9 @@
    }
   },
   {
-   "id": "101090",
+   "id": "101088",
    "type": "Default",
-   "timestamp": "1912-12-07T11:30:06+00:00",
+   "timestamp": "1912-12-07T11:30:03+00:00",
    "content": "Aha! Just so. A—a—a—a—ahowooh! A—a—a—a—ahowooh! A—a—a—a—ahowooh! Victory! Victory!",
    "author": {
     "id": "1001",
@@ -13102,10 +13078,34 @@
    }
   },
   {
+   "id": "101089",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:30:14+00:00",
+   "content": "Can you blame the girl? Don't look at me like that, Eliza. It ain't my fault. I've come into money.",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101090",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:30:21+00:00",
+   "content": "You must have touched a millionaire this time, dad.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101091",
    "type": "Default",
-   "timestamp": "1912-12-07T11:30:17+00:00",
-   "content": "Can you blame the girl? Don't look at me like that, Eliza. It ain't my fault. I've come into money.",
+   "timestamp": "1912-12-07T11:30:34+00:00",
+   "content": "I have. But I'm dressed something special today. I'm going to St. George's, Hanover Square. Your stepmother is going to marry me.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13116,8 +13116,8 @@
   {
    "id": "101092",
    "type": "Default",
-   "timestamp": "1912-12-07T11:30:24+00:00",
-   "content": "You must have touched a millionaire this time, dad.",
+   "timestamp": "1912-12-07T11:30:42+00:00",
+   "content": "You're going to let yourself down to marry that low common woman!",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13128,31 +13128,7 @@
   {
    "id": "101093",
    "type": "Default",
-   "timestamp": "1912-12-07T11:30:37+00:00",
-   "content": "I have. But I'm dressed something special today. I'm going to St. George's, Hanover Square. Your stepmother is going to marry me.",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101094",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:30:45+00:00",
-   "content": "You're going to let yourself down to marry that low common woman!",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101095",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:30:52+00:00",
+   "timestamp": "1912-12-07T11:30:49+00:00",
    "content": "He ought to, Eliza. Why has she changed her mind?",
    "author": {
     "id": "1002",
@@ -13162,10 +13138,34 @@
    }
   },
   {
+   "id": "101094",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:31:03+00:00",
+   "content": "Intimidated, Governor. Intimidated. Middle class morality claims its victim. Won't you put on your hat, Liza, and come and see me turned off?",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101095",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:31:14+00:00",
+   "content": "If the Colonel says I must, I—I'll I'll demean myself. And get insulted for my pains, like enough.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101096",
    "type": "Default",
-   "timestamp": "1912-12-07T11:31:06+00:00",
-   "content": "Intimidated, Governor. Intimidated. Middle class morality claims its victim. Won't you put on your hat, Liza, and come and see me turned off?",
+   "timestamp": "1912-12-07T11:31:27+00:00",
+   "content": "Don't be afraid: she never comes to words with anyone now, poor woman! respectability has broke all the spirit out of her.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13176,31 +13176,7 @@
   {
    "id": "101097",
    "type": "Default",
-   "timestamp": "1912-12-07T11:31:17+00:00",
-   "content": "If the Colonel says I must, I—I'll I'll demean myself. And get insulted for my pains, like enough.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101098",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:31:30+00:00",
-   "content": "Don't be afraid: she never comes to words with anyone now, poor woman! respectability has broke all the spirit out of her.",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101099",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:31:36+00:00",
+   "timestamp": "1912-12-07T11:31:33+00:00",
    "content": "Be kind to them, Eliza. Make the best of it.",
    "author": {
     "id": "1002",
@@ -13210,9 +13186,9 @@
    }
   },
   {
-   "id": "101100",
+   "id": "101098",
    "type": "Default",
-   "timestamp": "1912-12-07T11:31:44+00:00",
+   "timestamp": "1912-12-07T11:31:41+00:00",
    "content": "Oh well, just to show there's no ill feeling. I'll be back in a moment.",
    "author": {
     "id": "1000",
@@ -13222,10 +13198,34 @@
    }
   },
   {
+   "id": "101099",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:31:51+00:00",
+   "content": "I feel uncommon nervous about the ceremony, Colonel. I wish you'd come and see me through it.",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101100",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:32:00+00:00",
+   "content": "But you've been through it before, man. You were married to Eliza's mother.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
    "id": "101101",
    "type": "Default",
-   "timestamp": "1912-12-07T11:31:54+00:00",
-   "content": "I feel uncommon nervous about the ceremony, Colonel. I wish you'd come and see me through it.",
+   "timestamp": "1912-12-07T11:32:05+00:00",
+   "content": "Who told you that, Colonel?",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13236,8 +13236,8 @@
   {
    "id": "101102",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:03+00:00",
-   "content": "But you've been through it before, man. You were married to Eliza's mother.",
+   "timestamp": "1912-12-07T11:32:12+00:00",
+   "content": "Well, nobody told me. But I concluded naturally—",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -13248,8 +13248,8 @@
   {
    "id": "101103",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:08+00:00",
-   "content": "Who told you that, Colonel?",
+   "timestamp": "1912-12-07T11:32:26+00:00",
+   "content": "No: that ain't the natural way, Colonel: it's only the middle class way. My way was always the undeserving way. But don't say nothing to Eliza.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13260,20 +13260,8 @@
   {
    "id": "101104",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:15+00:00",
-   "content": "Well, nobody told me. But I concluded naturally—",
-   "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101105",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:32:29+00:00",
-   "content": "No: that ain't the natural way, Colonel: it's only the middle class way. My way was always the undeserving way. But don't say nothing to Eliza.",
+   "timestamp": "1912-12-07T11:32:33+00:00",
+   "content": "She don't know: I always had a delicacy about telling her.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13282,10 +13270,22 @@
    }
   },
   {
+   "id": "101105",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:32:40+00:00",
+   "content": "Quite right. We'll leave it so, if you don't mind.",
+   "author": {
+    "id": "1002",
+    "name": "pickering",
+    "nickname": "Pickering",
+    "isBot": false
+   }
+  },
+  {
    "id": "101106",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:36+00:00",
-   "content": "She don't know: I always had a delicacy about telling her.",
+   "timestamp": "1912-12-07T11:32:48+00:00",
+   "content": "And you'll come to the church, Colonel, and put me through straight?",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13296,8 +13296,8 @@
   {
    "id": "101107",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:43+00:00",
-   "content": "Quite right. We'll leave it so, if you don't mind.",
+   "timestamp": "1912-12-07T11:32:54+00:00",
+   "content": "With pleasure. As far as a bachelor can.",
    "author": {
     "id": "1002",
     "name": "pickering",
@@ -13308,31 +13308,7 @@
   {
    "id": "101108",
    "type": "Default",
-   "timestamp": "1912-12-07T11:32:51+00:00",
-   "content": "And you'll come to the church, Colonel, and put me through straight?",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101109",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:32:57+00:00",
-   "content": "With pleasure. As far as a bachelor can.",
-   "author": {
-    "id": "1002",
-    "name": "pickering",
-    "nickname": "Pickering",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101110",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:33:05+00:00",
+   "timestamp": "1912-12-07T11:33:02+00:00",
    "content": "May I come, Mr. Doolittle? I should be very sorry to miss your wedding.",
    "author": {
     "id": "1005",
@@ -13342,9 +13318,9 @@
    }
   },
   {
-   "id": "101111",
+   "id": "101109",
    "type": "Default",
-   "timestamp": "1912-12-07T11:33:18+00:00",
+   "timestamp": "1912-12-07T11:33:15+00:00",
    "content": "I should indeed be honored by your condescension, ma'am; and my poor old woman would take it as a tremenjous compliment.",
    "author": {
     "id": "1003",
@@ -13354,9 +13330,9 @@
    }
   },
   {
-   "id": "101112",
+   "id": "101110",
    "type": "Default",
-   "timestamp": "1912-12-07T11:33:26+00:00",
+   "timestamp": "1912-12-07T11:33:23+00:00",
    "content": "She's been very low, thinking of the happy days that are no more.",
    "author": {
     "id": "1003",
@@ -13366,9 +13342,9 @@
    }
   },
   {
-   "id": "101113",
+   "id": "101111",
    "type": "Default",
-   "timestamp": "1912-12-07T11:33:40+00:00",
+   "timestamp": "1912-12-07T11:33:37+00:00",
    "content": "I'll order the carriage and get ready. I shan't be more than fifteen minutes. I'm going to the church to see your father married, Eliza.",
    "author": {
     "id": "1005",
@@ -13378,9 +13354,9 @@
    }
   },
   {
-   "id": "101114",
+   "id": "101112",
    "type": "Default",
-   "timestamp": "1912-12-07T11:33:50+00:00",
+   "timestamp": "1912-12-07T11:33:47+00:00",
    "content": "You had better come in the brougham with me. Colonel Pickering can go on with the bridegroom.",
    "author": {
     "id": "1005",
@@ -13390,9 +13366,9 @@
    }
   },
   {
-   "id": "101115",
+   "id": "101113",
    "type": "Default",
-   "timestamp": "1912-12-07T11:33:58+00:00",
+   "timestamp": "1912-12-07T11:33:55+00:00",
    "content": "Bridegroom! What a word! It makes a man realize his position, somehow.",
    "author": {
     "id": "1003",
@@ -13402,9 +13378,9 @@
    }
   },
   {
-   "id": "101116",
+   "id": "101114",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:05+00:00",
+   "timestamp": "1912-12-07T11:34:02+00:00",
    "content": "Before I go, Eliza, do forgive him and come back to us.",
    "author": {
     "id": "1002",
@@ -13414,9 +13390,9 @@
    }
   },
   {
-   "id": "101117",
+   "id": "101115",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:12+00:00",
+   "timestamp": "1912-12-07T11:34:09+00:00",
    "content": "I don't think papa would allow me. Would you, dad?",
    "author": {
     "id": "1000",
@@ -13426,10 +13402,34 @@
    }
   },
   {
+   "id": "101116",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:34:22+00:00",
+   "content": "They played you off very cunning, Eliza, them two sportsmen. If it had been only one of them, you could have nailed him.",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101117",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:34:31+00:00",
+   "content": "But you see, there was two; and one of them chaperoned the other, as you might say.",
+   "author": {
+    "id": "1003",
+    "name": "doolittle",
+    "nickname": "Doolittle",
+    "isBot": false
+   }
+  },
+  {
    "id": "101118",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:25+00:00",
-   "content": "They played you off very cunning, Eliza, them two sportsmen. If it had been only one of them, you could have nailed him.",
+   "timestamp": "1912-12-07T11:34:41+00:00",
+   "content": "It was artful of you, Colonel; but I bear no malice: I should have done the same myself.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13440,8 +13440,8 @@
   {
    "id": "101119",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:34+00:00",
-   "content": "But you see, there was two; and one of them chaperoned the other, as you might say.",
+   "timestamp": "1912-12-07T11:34:55+00:00",
+   "content": "I been the victim of one woman after another all my life; and I don't grudge you two getting the better of Eliza. I shan't interfere.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13452,8 +13452,8 @@
   {
    "id": "101120",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:44+00:00",
-   "content": "It was artful of you, Colonel; but I bear no malice: I should have done the same myself.",
+   "timestamp": "1912-12-07T11:35:04+00:00",
+   "content": "It's time for us to go, Colonel. So long, Henry. See you in St. George's, Eliza.",
    "author": {
     "id": "1003",
     "name": "doolittle",
@@ -13464,31 +13464,7 @@
   {
    "id": "101121",
    "type": "Default",
-   "timestamp": "1912-12-07T11:34:58+00:00",
-   "content": "I been the victim of one woman after another all my life; and I don't grudge you two getting the better of Eliza. I shan't interfere.",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101122",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:35:07+00:00",
-   "content": "It's time for us to go, Colonel. So long, Henry. See you in St. George's, Eliza.",
-   "author": {
-    "id": "1003",
-    "name": "doolittle",
-    "nickname": "Doolittle",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101123",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:35:11+00:00",
+   "timestamp": "1912-12-07T11:35:08+00:00",
    "content": "Do stay with us, Eliza.",
    "author": {
     "id": "1002",
@@ -13498,10 +13474,34 @@
    }
   },
   {
+   "id": "101122",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:35:23+00:00",
+   "content": "Well, Eliza, you've had a bit of your own back, as you call it. Have you had enough? and are you going to be reasonable? Or do you want any more?",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101123",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:35:34+00:00",
+   "content": "You want me back only to pick up your slippers and put up with your tempers and fetch and carry for you.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101124",
    "type": "Default",
-   "timestamp": "1912-12-07T11:35:26+00:00",
-   "content": "Well, Eliza, you've had a bit of your own back, as you call it. Have you had enough? and are you going to be reasonable? Or do you want any more?",
+   "timestamp": "1912-12-07T11:35:40+00:00",
+   "content": "I haven't said I wanted you back at all.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13512,8 +13512,8 @@
   {
    "id": "101125",
    "type": "Default",
-   "timestamp": "1912-12-07T11:35:37+00:00",
-   "content": "You want me back only to pick up your slippers and put up with your tempers and fetch and carry for you.",
+   "timestamp": "1912-12-07T11:35:46+00:00",
+   "content": "Oh, indeed. Then what are we talking about?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13524,8 +13524,8 @@
   {
    "id": "101126",
    "type": "Default",
-   "timestamp": "1912-12-07T11:35:43+00:00",
-   "content": "I haven't said I wanted you back at all.",
+   "timestamp": "1912-12-07T11:35:56+00:00",
+   "content": "About you, not about me. If you come back I shall treat you just as I have always treated you.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13536,20 +13536,8 @@
   {
    "id": "101127",
    "type": "Default",
-   "timestamp": "1912-12-07T11:35:49+00:00",
-   "content": "Oh, indeed. Then what are we talking about?",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101128",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:35:59+00:00",
-   "content": "About you, not about me. If you come back I shall treat you just as I have always treated you.",
+   "timestamp": "1912-12-07T11:36:09+00:00",
+   "content": "I can't change my nature; and I don't intend to change my manners. My manners are exactly the same as Colonel Pickering's.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13558,10 +13546,22 @@
    }
   },
   {
+   "id": "101128",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:36:17+00:00",
+   "content": "That's not true. He treats a flower girl as if she was a duchess.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101129",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:12+00:00",
-   "content": "I can't change my nature; and I don't intend to change my manners. My manners are exactly the same as Colonel Pickering's.",
+   "timestamp": "1912-12-07T11:36:24+00:00",
+   "content": "And I treat a duchess as if she was a flower girl.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13572,8 +13572,8 @@
   {
    "id": "101130",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:20+00:00",
-   "content": "That's not true. He treats a flower girl as if she was a duchess.",
+   "timestamp": "1912-12-07T11:36:29+00:00",
+   "content": "I see. The same to everybody.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13584,8 +13584,8 @@
   {
    "id": "101131",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:27+00:00",
-   "content": "And I treat a duchess as if she was a flower girl.",
+   "timestamp": "1912-12-07T11:36:32+00:00",
+   "content": "Just so.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13596,8 +13596,8 @@
   {
    "id": "101132",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:32+00:00",
-   "content": "I see. The same to everybody.",
+   "timestamp": "1912-12-07T11:36:36+00:00",
+   "content": "Like father.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13608,8 +13608,8 @@
   {
    "id": "101133",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:35+00:00",
-   "content": "Just so.",
+   "timestamp": "1912-12-07T11:36:56+00:00",
+   "content": "Without accepting the comparison at all points, Eliza, it's quite true that your father is not a snob, and that he will be quite at home in any station of life to which his eccentric destiny may call him.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13620,20 +13620,8 @@
   {
    "id": "101134",
    "type": "Default",
-   "timestamp": "1912-12-07T11:36:39+00:00",
-   "content": "Like father.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101135",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:36:59+00:00",
-   "content": "Without accepting the comparison at all points, Eliza, it's quite true that your father is not a snob, and that he will be quite at home in any station of life to which his eccentric destiny may call him.",
+   "timestamp": "1912-12-07T11:37:22+00:00",
+   "content": "The great secret, Eliza, is not having bad manners or good manners or any other particular sort of manners, but having the same manner for all human souls: in short, behaving as if you were in Heaven, where there are no third-class carriages, and one soul is as good as another.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13642,10 +13630,22 @@
    }
   },
   {
+   "id": "101135",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:37:27+00:00",
+   "content": "Amen. You are a born preacher.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101136",
    "type": "Default",
-   "timestamp": "1912-12-07T11:37:25+00:00",
-   "content": "The great secret, Eliza, is not having bad manners or good manners or any other particular sort of manners, but having the same manner for all human souls: in short, behaving as if you were in Heaven, where there are no third-class carriages, and one soul is as good as another.",
+   "timestamp": "1912-12-07T11:37:38+00:00",
+   "content": "The question is not whether I treat you rudely, but whether you ever heard me treat anyone else better.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13656,8 +13656,8 @@
   {
    "id": "101137",
    "type": "Default",
-   "timestamp": "1912-12-07T11:37:30+00:00",
-   "content": "Amen. You are a born preacher.",
+   "timestamp": "1912-12-07T11:37:53+00:00",
+   "content": "I don't care how you treat me. I don't mind your swearing at me. I don't mind a black eye: I've had one before this. But I won't be passed over.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13668,8 +13668,8 @@
   {
    "id": "101138",
    "type": "Default",
-   "timestamp": "1912-12-07T11:37:41+00:00",
-   "content": "The question is not whether I treat you rudely, but whether you ever heard me treat anyone else better.",
+   "timestamp": "1912-12-07T11:38:03+00:00",
+   "content": "Then get out of my way; for I won't stop for you. You talk about me as if I were a motor bus.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13680,8 +13680,8 @@
   {
    "id": "101139",
    "type": "Default",
-   "timestamp": "1912-12-07T11:37:56+00:00",
-   "content": "I don't care how you treat me. I don't mind your swearing at me. I don't mind a black eye: I've had one before this. But I won't be passed over.",
+   "timestamp": "1912-12-07T11:38:16+00:00",
+   "content": "So you are a motor bus: all bounce and go, and no consideration for anyone. But I can do without you: don't think I can't.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13692,8 +13692,8 @@
   {
    "id": "101140",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:06+00:00",
-   "content": "Then get out of my way; for I won't stop for you. You talk about me as if I were a motor bus.",
+   "timestamp": "1912-12-07T11:38:22+00:00",
+   "content": "I know you can. I told you you could.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13704,8 +13704,8 @@
   {
    "id": "101141",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:19+00:00",
-   "content": "So you are a motor bus: all bounce and go, and no consideration for anyone. But I can do without you: don't think I can't.",
+   "timestamp": "1912-12-07T11:38:29+00:00",
+   "content": "I know you did, you brute. You wanted to get rid of me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13716,8 +13716,8 @@
   {
    "id": "101142",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:25+00:00",
-   "content": "I know you can. I told you you could.",
+   "timestamp": "1912-12-07T11:38:32+00:00",
+   "content": "Liar.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13728,8 +13728,8 @@
   {
    "id": "101143",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:32+00:00",
-   "content": "I know you did, you brute. You wanted to get rid of me.",
+   "timestamp": "1912-12-07T11:38:35+00:00",
+   "content": "Thank you.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13740,8 +13740,8 @@
   {
    "id": "101144",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:35+00:00",
-   "content": "Liar.",
+   "timestamp": "1912-12-07T11:38:43+00:00",
+   "content": "You never asked yourself, I suppose, whether I could do without YOU.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13752,8 +13752,8 @@
   {
    "id": "101145",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:38+00:00",
-   "content": "Thank you.",
+   "timestamp": "1912-12-07T11:38:51+00:00",
+   "content": "Don't you try to get round me. You'll HAVE to do without me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13764,8 +13764,8 @@
   {
    "id": "101146",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:46+00:00",
-   "content": "You never asked yourself, I suppose, whether I could do without YOU.",
+   "timestamp": "1912-12-07T11:39:02+00:00",
+   "content": "I can do without anybody. I have my own soul: my own spark of divine fire. But I shall miss you, Eliza.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13776,20 +13776,20 @@
   {
    "id": "101147",
    "type": "Default",
-   "timestamp": "1912-12-07T11:38:54+00:00",
-   "content": "Don't you try to get round me. You'll HAVE to do without me.",
+   "timestamp": "1912-12-07T11:39:17+00:00",
+   "content": "I have learnt something from your idiotic notions: I confess that humbly and gratefully. And I have grown accustomed to your voice and appearance.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101148",
    "type": "Default",
-   "timestamp": "1912-12-07T11:39:05+00:00",
-   "content": "I can do without anybody. I have my own soul: my own spark of divine fire. But I shall miss you, Eliza.",
+   "timestamp": "1912-12-07T11:39:21+00:00",
+   "content": "I like them, rather.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13800,31 +13800,7 @@
   {
    "id": "101149",
    "type": "Default",
-   "timestamp": "1912-12-07T11:39:20+00:00",
-   "content": "I have learnt something from your idiotic notions: I confess that humbly and gratefully. And I have grown accustomed to your voice and appearance.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101150",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:39:24+00:00",
-   "content": "I like them, rather.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101151",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:39:38+00:00",
+   "timestamp": "1912-12-07T11:39:35+00:00",
    "content": "Well, you have both of them on your gramophone and in your book of photographs. When you feel lonely without me, you can turn the machine on.",
    "author": {
     "id": "1000",
@@ -13834,10 +13810,34 @@
    }
   },
   {
+   "id": "101150",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:39:40+00:00",
+   "content": "It's got no feelings to hurt.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101151",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:39:52+00:00",
+   "content": "I can't turn your soul on. Leave me those feelings; and you can take away the voice and the face. They are not you.",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101152",
    "type": "Default",
-   "timestamp": "1912-12-07T11:39:43+00:00",
-   "content": "It's got no feelings to hurt.",
+   "timestamp": "1912-12-07T11:40:05+00:00",
+   "content": "Oh, you ARE a devil. You can twist the heart in a girl as easy as some could twist her arms to hurt her. Mrs. Pearce warned me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13848,20 +13848,8 @@
   {
    "id": "101153",
    "type": "Default",
-   "timestamp": "1912-12-07T11:39:55+00:00",
-   "content": "I can't turn your soul on. Leave me those feelings; and you can take away the voice and the face. They are not you.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101154",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:40:08+00:00",
-   "content": "Oh, you ARE a devil. You can twist the heart in a girl as easy as some could twist her arms to hurt her. Mrs. Pearce warned me.",
+   "timestamp": "1912-12-07T11:40:21+00:00",
+   "content": "Time and again she has wanted to leave you; and you always got round her at the last minute. And you don't care a bit for her. And you don't care a bit for me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13870,10 +13858,22 @@
    }
   },
   {
+   "id": "101154",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:40:35+00:00",
+   "content": "I care for life, for humanity; and you are a part of it that has come my way and been built into my house. What more can you or anyone ask?",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101155",
    "type": "Default",
-   "timestamp": "1912-12-07T11:40:24+00:00",
-   "content": "Time and again she has wanted to leave you; and you always got round her at the last minute. And you don't care a bit for her. And you don't care a bit for me.",
+   "timestamp": "1912-12-07T11:40:42+00:00",
+   "content": "I won't care for anybody that doesn't care for me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13884,8 +13884,8 @@
   {
    "id": "101156",
    "type": "Default",
-   "timestamp": "1912-12-07T11:40:38+00:00",
-   "content": "I care for life, for humanity; and you are a part of it that has come my way and been built into my house. What more can you or anyone ask?",
+   "timestamp": "1912-12-07T11:40:50+00:00",
+   "content": "Commercial principles, Eliza. Like s'yollin voylets, isn't it?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13896,8 +13896,8 @@
   {
    "id": "101157",
    "type": "Default",
-   "timestamp": "1912-12-07T11:40:45+00:00",
-   "content": "I won't care for anybody that doesn't care for me.",
+   "timestamp": "1912-12-07T11:40:56+00:00",
+   "content": "Don't sneer at me. It's mean to sneer at me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -13908,8 +13908,8 @@
   {
    "id": "101158",
    "type": "Default",
-   "timestamp": "1912-12-07T11:40:53+00:00",
-   "content": "Commercial principles, Eliza. Like s'yollin voylets, isn't it?",
+   "timestamp": "1912-12-07T11:41:11+00:00",
+   "content": "I have never sneered in my life. Sneering doesn't become either the human face or the human soul. I am expressing my righteous contempt for Commercialism.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13920,20 +13920,20 @@
   {
    "id": "101159",
    "type": "Default",
-   "timestamp": "1912-12-07T11:40:59+00:00",
-   "content": "Don't sneer at me. It's mean to sneer at me.",
+   "timestamp": "1912-12-07T11:41:26+00:00",
+   "content": "I don't and won't trade in affection. You call me a brute because you couldn't buy a claim on me by fetching my slippers and finding my spectacles.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101160",
    "type": "Default",
-   "timestamp": "1912-12-07T11:41:14+00:00",
-   "content": "I have never sneered in my life. Sneering doesn't become either the human face or the human soul. I am expressing my righteous contempt for Commercialism.",
+   "timestamp": "1912-12-07T11:41:38+00:00",
+   "content": "You were a fool: I think a woman fetching a man's slippers is a disgusting sight: did I ever fetch YOUR slippers?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13944,8 +13944,8 @@
   {
    "id": "101161",
    "type": "Default",
-   "timestamp": "1912-12-07T11:41:29+00:00",
-   "content": "I don't and won't trade in affection. You call me a brute because you couldn't buy a claim on me by fetching my slippers and finding my spectacles.",
+   "timestamp": "1912-12-07T11:41:53+00:00",
+   "content": "I think a good deal more of you for throwing them in my face. No use slaving for me and then saying you want to be cared for: who cares for a slave?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13956,8 +13956,8 @@
   {
    "id": "101162",
    "type": "Default",
-   "timestamp": "1912-12-07T11:41:41+00:00",
-   "content": "You were a fool: I think a woman fetching a man's slippers is a disgusting sight: did I ever fetch YOUR slippers?",
+   "timestamp": "1912-12-07T11:42:03+00:00",
+   "content": "If you come back, come back for the sake of good fellowship; for you'll get nothing else.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13968,8 +13968,8 @@
   {
    "id": "101163",
    "type": "Default",
-   "timestamp": "1912-12-07T11:41:56+00:00",
-   "content": "I think a good deal more of you for throwing them in my face. No use slaving for me and then saying you want to be cared for: who cares for a slave?",
+   "timestamp": "1912-12-07T11:42:25+00:00",
+   "content": "You've had a thousand times as much out of me as I have out of you; and if you dare to set up your little dog's tricks of fetching and carrying slippers against my creation of a Duchess Eliza, I'll slam the door in your silly face.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -13980,20 +13980,20 @@
   {
    "id": "101164",
    "type": "Default",
-   "timestamp": "1912-12-07T11:42:06+00:00",
-   "content": "If you come back, come back for the sake of good fellowship; for you'll get nothing else.",
+   "timestamp": "1912-12-07T11:42:32+00:00",
+   "content": "What did you do it for if you didn't care for me?",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101165",
    "type": "Default",
-   "timestamp": "1912-12-07T11:42:28+00:00",
-   "content": "You've had a thousand times as much out of me as I have out of you; and if you dare to set up your little dog's tricks of fetching and carrying slippers against my creation of a Duchess Eliza, I'll slam the door in your silly face.",
+   "timestamp": "1912-12-07T11:42:37+00:00",
+   "content": "Why, because it was my job.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14004,8 +14004,8 @@
   {
    "id": "101166",
    "type": "Default",
-   "timestamp": "1912-12-07T11:42:35+00:00",
-   "content": "What did you do it for if you didn't care for me?",
+   "timestamp": "1912-12-07T11:42:44+00:00",
+   "content": "You never thought of the trouble it would make for me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14016,8 +14016,8 @@
   {
    "id": "101167",
    "type": "Default",
-   "timestamp": "1912-12-07T11:42:40+00:00",
-   "content": "Why, because it was my job.",
+   "timestamp": "1912-12-07T11:42:56+00:00",
+   "content": "Would the world ever have been made if its maker had been afraid of making trouble? Making life means making trouble.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14028,20 +14028,8 @@
   {
    "id": "101168",
    "type": "Default",
-   "timestamp": "1912-12-07T11:42:47+00:00",
-   "content": "You never thought of the trouble it would make for me.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101169",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:42:59+00:00",
-   "content": "Would the world ever have been made if its maker had been afraid of making trouble? Making life means making trouble.",
+   "timestamp": "1912-12-07T11:43:11+00:00",
+   "content": "There's only one way of escaping trouble; and that's killing things. Cowards, you notice, are always shrieking to have troublesome people killed.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14050,10 +14038,22 @@
    }
   },
   {
+   "id": "101169",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:43:21+00:00",
+   "content": "I'm no preacher: I don't notice things like that. I notice that you don't notice me.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101170",
    "type": "Default",
-   "timestamp": "1912-12-07T11:43:14+00:00",
-   "content": "There's only one way of escaping trouble; and that's killing things. Cowards, you notice, are always shrieking to have troublesome people killed.",
+   "timestamp": "1912-12-07T11:43:31+00:00",
+   "content": "Eliza: you're an idiot. I waste the treasures of my Miltonic mind by spreading them before you.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14064,20 +14064,20 @@
   {
    "id": "101171",
    "type": "Default",
-   "timestamp": "1912-12-07T11:43:24+00:00",
-   "content": "I'm no preacher: I don't notice things like that. I notice that you don't notice me.",
+   "timestamp": "1912-12-07T11:43:43+00:00",
+   "content": "Once for all, understand that I go my way and do my work without caring twopence what happens to either of us.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101172",
    "type": "Default",
-   "timestamp": "1912-12-07T11:43:34+00:00",
-   "content": "Eliza: you're an idiot. I waste the treasures of my Miltonic mind by spreading them before you.",
+   "timestamp": "1912-12-07T11:43:55+00:00",
+   "content": "I am not intimidated, like your father and your stepmother. So you can come back or go to the devil: which you please.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14088,20 +14088,20 @@
   {
    "id": "101173",
    "type": "Default",
-   "timestamp": "1912-12-07T11:43:46+00:00",
-   "content": "Once for all, understand that I go my way and do my work without caring twopence what happens to either of us.",
+   "timestamp": "1912-12-07T11:44:00+00:00",
+   "content": "What am I to come back for?",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101174",
    "type": "Default",
-   "timestamp": "1912-12-07T11:43:58+00:00",
-   "content": "I am not intimidated, like your father and your stepmother. So you can come back or go to the devil: which you please.",
+   "timestamp": "1912-12-07T11:44:06+00:00",
+   "content": "For the fun of it. That's why I took you on.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14112,8 +14112,8 @@
   {
    "id": "101175",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:03+00:00",
-   "content": "What am I to come back for?",
+   "timestamp": "1912-12-07T11:44:15+00:00",
+   "content": "And you may throw me out tomorrow if I don't do everything you want me to?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14124,8 +14124,8 @@
   {
    "id": "101176",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:09+00:00",
-   "content": "For the fun of it. That's why I took you on.",
+   "timestamp": "1912-12-07T11:44:24+00:00",
+   "content": "Yes; and you may walk out tomorrow if I don't do everything YOU want me to.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14136,8 +14136,8 @@
   {
    "id": "101177",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:18+00:00",
-   "content": "And you may throw me out tomorrow if I don't do everything you want me to?",
+   "timestamp": "1912-12-07T11:44:29+00:00",
+   "content": "And live with my stepmother?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14148,8 +14148,8 @@
   {
    "id": "101178",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:27+00:00",
-   "content": "Yes; and you may walk out tomorrow if I don't do everything YOU want me to.",
+   "timestamp": "1912-12-07T11:44:33+00:00",
+   "content": "Yes, or sell flowers.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14160,8 +14160,8 @@
   {
    "id": "101179",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:32+00:00",
-   "content": "And live with my stepmother?",
+   "timestamp": "1912-12-07T11:44:49+00:00",
+   "content": "Oh! if I only COULD go back to my flower basket! I should be independent of both you and father and all the world! Why did you take my independence from me?",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14172,20 +14172,8 @@
   {
    "id": "101180",
    "type": "Default",
-   "timestamp": "1912-12-07T11:44:36+00:00",
-   "content": "Yes, or sell flowers.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101181",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:44:52+00:00",
-   "content": "Oh! if I only COULD go back to my flower basket! I should be independent of both you and father and all the world! Why did you take my independence from me?",
+   "timestamp": "1912-12-07T11:44:57+00:00",
+   "content": "Why did I give it up? I'm a slave now, for all my fine clothes.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14194,10 +14182,22 @@
    }
   },
   {
+   "id": "101181",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:45:09+00:00",
+   "content": "Not a bit. I'll adopt you as my daughter and settle money on you if you like. Or would you rather marry Pickering?",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101182",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:00+00:00",
-   "content": "Why did I give it up? I'm a slave now, for all my fine clothes.",
+   "timestamp": "1912-12-07T11:45:18+00:00",
+   "content": "I wouldn't marry YOU if you asked me; and you're nearer my age than what he is.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14208,8 +14208,8 @@
   {
    "id": "101183",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:12+00:00",
-   "content": "Not a bit. I'll adopt you as my daughter and settle money on you if you like. Or would you rather marry Pickering?",
+   "timestamp": "1912-12-07T11:45:23+00:00",
+   "content": "Than he is: not \"than what he is.\"",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14220,8 +14220,8 @@
   {
    "id": "101184",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:21+00:00",
-   "content": "I wouldn't marry YOU if you asked me; and you're nearer my age than what he is.",
+   "timestamp": "1912-12-07T11:45:29+00:00",
+   "content": "I'll talk as I like. You're not my teacher now.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14232,8 +14232,8 @@
   {
    "id": "101185",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:26+00:00",
-   "content": "Than he is: not \"than what he is.\"",
+   "timestamp": "1912-12-07T11:45:38+00:00",
+   "content": "I don't suppose Pickering would, though. He's as confirmed an old bachelor as I am.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14244,8 +14244,8 @@
   {
    "id": "101186",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:32+00:00",
-   "content": "I'll talk as I like. You're not my teacher now.",
+   "timestamp": "1912-12-07T11:45:49+00:00",
+   "content": "That's not what I want; and don't you think it. I've always had chaps enough wanting me that way.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14256,20 +14256,8 @@
   {
    "id": "101187",
    "type": "Default",
-   "timestamp": "1912-12-07T11:45:41+00:00",
-   "content": "I don't suppose Pickering would, though. He's as confirmed an old bachelor as I am.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101188",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:45:52+00:00",
-   "content": "That's not what I want; and don't you think it. I've always had chaps enough wanting me that way.",
+   "timestamp": "1912-12-07T11:45:58+00:00",
+   "content": "Freddy Hill writes to me twice and three times a day, sheets and sheets.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14278,10 +14266,22 @@
    }
   },
   {
+   "id": "101188",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:46:02+00:00",
+   "content": "Damn his impudence!",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101189",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:01+00:00",
-   "content": "Freddy Hill writes to me twice and three times a day, sheets and sheets.",
+   "timestamp": "1912-12-07T11:46:10+00:00",
+   "content": "He has a right to if he likes, poor lad. And he does love me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14292,8 +14292,8 @@
   {
    "id": "101190",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:05+00:00",
-   "content": "Damn his impudence!",
+   "timestamp": "1912-12-07T11:46:15+00:00",
+   "content": "You have no right to encourage him.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14304,8 +14304,8 @@
   {
    "id": "101191",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:13+00:00",
-   "content": "He has a right to if he likes, poor lad. And he does love me.",
+   "timestamp": "1912-12-07T11:46:20+00:00",
+   "content": "Every girl has a right to be loved.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14316,8 +14316,8 @@
   {
    "id": "101192",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:18+00:00",
-   "content": "You have no right to encourage him.",
+   "timestamp": "1912-12-07T11:46:25+00:00",
+   "content": "What! By fools like that?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14328,8 +14328,8 @@
   {
    "id": "101193",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:23+00:00",
-   "content": "Every girl has a right to be loved.",
+   "timestamp": "1912-12-07T11:46:39+00:00",
+   "content": "Freddy's not a fool. And if he's weak and poor and wants me, may be he'd make me happier than my betters that bully me and don't want me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14340,8 +14340,8 @@
   {
    "id": "101194",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:28+00:00",
-   "content": "What! By fools like that?",
+   "timestamp": "1912-12-07T11:46:45+00:00",
+   "content": "Can he MAKE anything of you? That's the point.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14352,8 +14352,8 @@
   {
    "id": "101195",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:42+00:00",
-   "content": "Freddy's not a fool. And if he's weak and poor and wants me, may be he'd make me happier than my betters that bully me and don't want me.",
+   "timestamp": "1912-12-07T11:46:59+00:00",
+   "content": "Perhaps I could make something of him. But I never thought of us making anything of one another; and you never think of anything else.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14364,20 +14364,8 @@
   {
    "id": "101196",
    "type": "Default",
-   "timestamp": "1912-12-07T11:46:48+00:00",
-   "content": "Can he MAKE anything of you? That's the point.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101197",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:47:02+00:00",
-   "content": "Perhaps I could make something of him. But I never thought of us making anything of one another; and you never think of anything else.",
+   "timestamp": "1912-12-07T11:47:04+00:00",
+   "content": "I only want to be natural.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14386,10 +14374,22 @@
    }
   },
   {
+   "id": "101197",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:47:13+00:00",
+   "content": "In short, you want me to be as infatuated about you as Freddy? Is that it?",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101198",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:07+00:00",
-   "content": "I only want to be natural.",
+   "timestamp": "1912-12-07T11:47:28+00:00",
+   "content": "No I don't. That's not the sort of feeling I want from you. And don't you be too sure of yourself or of me. I could have been a bad girl if I'd liked.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14400,20 +14400,20 @@
   {
    "id": "101199",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:16+00:00",
-   "content": "In short, you want me to be as infatuated about you as Freddy? Is that it?",
+   "timestamp": "1912-12-07T11:47:42+00:00",
+   "content": "I've seen more of some things than you, for all your learning. Girls like me can drag gentlemen down to make love to them easy enough.",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101200",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:31+00:00",
-   "content": "No I don't. That's not the sort of feeling I want from you. And don't you be too sure of yourself or of me. I could have been a bad girl if I'd liked.",
+   "timestamp": "1912-12-07T11:47:48+00:00",
+   "content": "And they wish each other dead the next minute.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14424,20 +14424,20 @@
   {
    "id": "101201",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:45+00:00",
-   "content": "I've seen more of some things than you, for all your learning. Girls like me can drag gentlemen down to make love to them easy enough.",
+   "timestamp": "1912-12-07T11:47:56+00:00",
+   "content": "Of course they do. Then what in thunder are we quarrelling about?",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101202",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:51+00:00",
-   "content": "And they wish each other dead the next minute.",
+   "timestamp": "1912-12-07T11:48:09+00:00",
+   "content": "I want a little kindness. I know I'm a common ignorant girl, and you a book-learned gentleman; but I'm not dirt under your feet.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14448,20 +14448,8 @@
   {
    "id": "101203",
    "type": "Default",
-   "timestamp": "1912-12-07T11:47:59+00:00",
-   "content": "Of course they do. Then what in thunder are we quarrelling about?",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101204",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:48:12+00:00",
-   "content": "I want a little kindness. I know I'm a common ignorant girl, and you a book-learned gentleman; but I'm not dirt under your feet.",
+   "timestamp": "1912-12-07T11:48:32+00:00",
+   "content": "What I done what I did was not for the dresses and the taxis: I did it because we were pleasant together and I come—came—to care for you; not to want you to make love to me, and not forgetting the difference between us, but more friendly like.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14470,10 +14458,22 @@
    }
   },
   {
+   "id": "101204",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:48:42+00:00",
+   "content": "Well, of course. That's just how I feel. And how Pickering feels. Eliza: you're a fool.",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101205",
    "type": "Default",
-   "timestamp": "1912-12-07T11:48:35+00:00",
-   "content": "What I done what I did was not for the dresses and the taxis: I did it because we were pleasant together and I come—came—to care for you; not to want you to make love to me, and not forgetting the difference between us, but more friendly like.",
+   "timestamp": "1912-12-07T11:48:48+00:00",
+   "content": "That's not a proper answer to give me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14484,8 +14484,8 @@
   {
    "id": "101206",
    "type": "Default",
-   "timestamp": "1912-12-07T11:48:45+00:00",
-   "content": "Well, of course. That's just how I feel. And how Pickering feels. Eliza: you're a fool.",
+   "timestamp": "1912-12-07T11:48:55+00:00",
+   "content": "It's all you'll get until you stop being a common idiot.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14496,20 +14496,20 @@
   {
    "id": "101207",
    "type": "Default",
-   "timestamp": "1912-12-07T11:48:51+00:00",
-   "content": "That's not a proper answer to give me.",
+   "timestamp": "1912-12-07T11:49:13+00:00",
+   "content": "If you're going to be a lady, you'll have to give up feeling neglected if the men you know don't spend half their time snivelling over you and the other half giving you black eyes.",
    "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
     "isBot": false
    }
   },
   {
    "id": "101208",
    "type": "Default",
-   "timestamp": "1912-12-07T11:48:58+00:00",
-   "content": "It's all you'll get until you stop being a common idiot.",
+   "timestamp": "1912-12-07T11:49:24+00:00",
+   "content": "If you can't stand the coldness of my sort of life, and the strain of it, go back to the gutter.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14520,8 +14520,8 @@
   {
    "id": "101209",
    "type": "Default",
-   "timestamp": "1912-12-07T11:49:16+00:00",
-   "content": "If you're going to be a lady, you'll have to give up feeling neglected if the men you know don't spend half their time snivelling over you and the other half giving you black eyes.",
+   "timestamp": "1912-12-07T11:49:39+00:00",
+   "content": "Work til you are more a brute than a human being; and then cuddle and squabble and drink til you fall asleep. Oh, it's a fine life, the life of the gutter.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14532,8 +14532,8 @@
   {
    "id": "101210",
    "type": "Default",
-   "timestamp": "1912-12-07T11:49:27+00:00",
-   "content": "If you can't stand the coldness of my sort of life, and the strain of it, go back to the gutter.",
+   "timestamp": "1912-12-07T11:49:53+00:00",
+   "content": "It's real: it's warm: it's violent: you can feel it through the thickest skin: you can taste it and smell it without any training or any work.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14544,8 +14544,8 @@
   {
    "id": "101211",
    "type": "Default",
-   "timestamp": "1912-12-07T11:49:42+00:00",
-   "content": "Work til you are more a brute than a human being; and then cuddle and squabble and drink til you fall asleep. Oh, it's a fine life, the life of the gutter.",
+   "timestamp": "1912-12-07T11:50:06+00:00",
+   "content": "Not like Science and Literature and Classical Music and Philosophy and Art. You find me cold, unfeeling, selfish, don't you?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14556,8 +14556,8 @@
   {
    "id": "101212",
    "type": "Default",
-   "timestamp": "1912-12-07T11:49:56+00:00",
-   "content": "It's real: it's warm: it's violent: you can feel it through the thickest skin: you can taste it and smell it without any training or any work.",
+   "timestamp": "1912-12-07T11:50:13+00:00",
+   "content": "Very well: be off with you to the sort of people you like.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14568,8 +14568,8 @@
   {
    "id": "101213",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:09+00:00",
-   "content": "Not like Science and Literature and Classical Music and Philosophy and Art. You find me cold, unfeeling, selfish, don't you?",
+   "timestamp": "1912-12-07T11:50:27+00:00",
+   "content": "Marry some sentimental hog or other with lots of money, and a thick pair of lips to kiss you with and a thick pair of boots to kick you with.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14580,8 +14580,8 @@
   {
    "id": "101214",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:16+00:00",
-   "content": "Very well: be off with you to the sort of people you like.",
+   "timestamp": "1912-12-07T11:50:36+00:00",
+   "content": "If you can't appreciate what you've got, you'd better get what you can appreciate.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14592,32 +14592,32 @@
   {
    "id": "101215",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:30+00:00",
-   "content": "Marry some sentimental hog or other with lots of money, and a thick pair of lips to kiss you with and a thick pair of boots to kick you with.",
+   "timestamp": "1912-12-07T11:50:47+00:00",
+   "content": "Oh, you are a cruel tyrant. I can't talk to you: you turn everything against me: I'm always in the wrong.",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101216",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:39+00:00",
-   "content": "If you can't appreciate what you've got, you'd better get what you can appreciate.",
+   "timestamp": "1912-12-07T11:50:55+00:00",
+   "content": "But you know very well all the time that you're nothing but a bully.",
    "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
     "isBot": false
    }
   },
   {
    "id": "101217",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:50+00:00",
-   "content": "Oh, you are a cruel tyrant. I can't talk to you: you turn everything against me: I'm always in the wrong.",
+   "timestamp": "1912-12-07T11:51:08+00:00",
+   "content": "You know I can't go back to the gutter, as you call it, and that I have no real friends in the world but you and the Colonel.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14628,8 +14628,8 @@
   {
    "id": "101218",
    "type": "Default",
-   "timestamp": "1912-12-07T11:50:58+00:00",
-   "content": "But you know very well all the time that you're nothing but a bully.",
+   "timestamp": "1912-12-07T11:51:22+00:00",
+   "content": "You know well I couldn't bear to live with a low common man after you two; and it's wicked and cruel of you to insult me by pretending I could.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14640,8 +14640,8 @@
   {
    "id": "101219",
    "type": "Default",
-   "timestamp": "1912-12-07T11:51:11+00:00",
-   "content": "You know I can't go back to the gutter, as you call it, and that I have no real friends in the world but you and the Colonel.",
+   "timestamp": "1912-12-07T11:51:32+00:00",
+   "content": "You think I must go back to Wimpole Street because I have nowhere else to go but father's.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14652,8 +14652,8 @@
   {
    "id": "101220",
    "type": "Default",
-   "timestamp": "1912-12-07T11:51:25+00:00",
-   "content": "You know well I couldn't bear to live with a low common man after you two; and it's wicked and cruel of you to insult me by pretending I could.",
+   "timestamp": "1912-12-07T11:51:48+00:00",
+   "content": "But don't you be too sure that you have me under your feet to be trampled on and talked down. I'll marry Freddy, I will, as soon as he's able to support me.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14664,31 +14664,7 @@
   {
    "id": "101221",
    "type": "Default",
-   "timestamp": "1912-12-07T11:51:35+00:00",
-   "content": "You think I must go back to Wimpole Street because I have nowhere else to go but father's.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101222",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:51:51+00:00",
-   "content": "But don't you be too sure that you have me under your feet to be trampled on and talked down. I'll marry Freddy, I will, as soon as he's able to support me.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101223",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:52:07+00:00",
+   "timestamp": "1912-12-07T11:52:04+00:00",
    "content": "Rubbish! you shall marry an ambassador. You shall marry the Governor-General of India or the Lord-Lieutenant of Ireland, or somebody who wants a deputy-queen.",
    "author": {
     "id": "1001",
@@ -14698,9 +14674,9 @@
    }
   },
   {
-   "id": "101224",
+   "id": "101222",
    "type": "Default",
-   "timestamp": "1912-12-07T11:52:14+00:00",
+   "timestamp": "1912-12-07T11:52:11+00:00",
    "content": "I'm not going to have my masterpiece thrown away on Freddy.",
    "author": {
     "id": "1001",
@@ -14710,9 +14686,9 @@
    }
   },
   {
-   "id": "101225",
+   "id": "101223",
    "type": "Default",
-   "timestamp": "1912-12-07T11:52:28+00:00",
+   "timestamp": "1912-12-07T11:52:25+00:00",
    "content": "You think I like you to say that. But I haven't forgot what you said a minute ago; and I won't be coaxed round as if I was a baby or a puppy.",
    "author": {
     "id": "1000",
@@ -14722,10 +14698,34 @@
    }
   },
   {
+   "id": "101224",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:52:32+00:00",
+   "content": "If I can't have kindness, I'll have independence.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101225",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:52:44+00:00",
+   "content": "Independence? That's middle class blasphemy. We are all dependent on one another, every soul of us on earth.",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
    "id": "101226",
    "type": "Default",
-   "timestamp": "1912-12-07T11:52:35+00:00",
-   "content": "If I can't have kindness, I'll have independence.",
+   "timestamp": "1912-12-07T11:52:55+00:00",
+   "content": "I'll let you see whether I'm dependent on you. If you can preach, I can teach. I'll go and be a teacher.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14736,8 +14736,8 @@
   {
    "id": "101227",
    "type": "Default",
-   "timestamp": "1912-12-07T11:52:47+00:00",
-   "content": "Independence? That's middle class blasphemy. We are all dependent on one another, every soul of us on earth.",
+   "timestamp": "1912-12-07T11:53:01+00:00",
+   "content": "What'll you teach, in heaven's name?",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14748,8 +14748,8 @@
   {
    "id": "101228",
    "type": "Default",
-   "timestamp": "1912-12-07T11:52:58+00:00",
-   "content": "I'll let you see whether I'm dependent on you. If you can preach, I can teach. I'll go and be a teacher.",
+   "timestamp": "1912-12-07T11:53:07+00:00",
+   "content": "What you taught me. I'll teach phonetics.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14760,8 +14760,8 @@
   {
    "id": "101229",
    "type": "Default",
-   "timestamp": "1912-12-07T11:53:04+00:00",
-   "content": "What'll you teach, in heaven's name?",
+   "timestamp": "1912-12-07T11:53:10+00:00",
+   "content": "Ha! Ha! Ha!",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14772,8 +14772,8 @@
   {
    "id": "101230",
    "type": "Default",
-   "timestamp": "1912-12-07T11:53:10+00:00",
-   "content": "What you taught me. I'll teach phonetics.",
+   "timestamp": "1912-12-07T11:53:17+00:00",
+   "content": "I'll offer myself as an assistant to Professor Nepean.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14784,8 +14784,8 @@
   {
    "id": "101231",
    "type": "Default",
-   "timestamp": "1912-12-07T11:53:13+00:00",
-   "content": "Ha! Ha! Ha!",
+   "timestamp": "1912-12-07T11:53:33+00:00",
+   "content": "What! That impostor! that humbug! that toadying ignoramus! Teach him my methods! my discoveries! You take one step in his direction and I'll wring your neck.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14796,31 +14796,7 @@
   {
    "id": "101232",
    "type": "Default",
-   "timestamp": "1912-12-07T11:53:20+00:00",
-   "content": "I'll offer myself as an assistant to Professor Nepean.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101233",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:53:36+00:00",
-   "content": "What! That impostor! that humbug! that toadying ignoramus! Teach him my methods! my discoveries! You take one step in his direction and I'll wring your neck.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101234",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:53:40+00:00",
+   "timestamp": "1912-12-07T11:53:37+00:00",
    "content": "Do you hear?",
    "author": {
     "id": "1001",
@@ -14830,10 +14806,34 @@
    }
   },
   {
+   "id": "101233",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:53:51+00:00",
+   "content": "Wring away. What do I care? I knew you'd strike me some day. Aha! Now I know how to deal with you. What a fool I was not to think of it before!",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101234",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:54:06+00:00",
+   "content": "You can't take away the knowledge you gave me. You said I had a finer ear than you. And I can be civil and kind to people, which is more than you can. Aha!",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101235",
    "type": "Default",
-   "timestamp": "1912-12-07T11:53:54+00:00",
-   "content": "Wring away. What do I care? I knew you'd strike me some day. Aha! Now I know how to deal with you. What a fool I was not to think of it before!",
+   "timestamp": "1912-12-07T11:54:17+00:00",
+   "content": "That's done you, Henry Higgins, it has. Now I don't care that for your bullying and your big talk.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14844,8 +14844,8 @@
   {
    "id": "101236",
    "type": "Default",
-   "timestamp": "1912-12-07T11:54:09+00:00",
-   "content": "You can't take away the knowledge you gave me. You said I had a finer ear than you. And I can be civil and kind to people, which is more than you can. Aha!",
+   "timestamp": "1912-12-07T11:54:35+00:00",
+   "content": "I'll advertize it in the papers that your duchess is only a flower girl that you taught, and that she'll teach anybody to be a duchess just the same in six months for a thousand guineas.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14856,8 +14856,8 @@
   {
    "id": "101237",
    "type": "Default",
-   "timestamp": "1912-12-07T11:54:20+00:00",
-   "content": "That's done you, Henry Higgins, it has. Now I don't care that for your bullying and your big talk.",
+   "timestamp": "1912-12-07T11:54:53+00:00",
+   "content": "Oh, when I think of myself crawling under your feet and being trampled on and called names, when all the time I had only to lift up my finger to be as good as you, I could just kick myself.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14868,31 +14868,7 @@
   {
    "id": "101238",
    "type": "Default",
-   "timestamp": "1912-12-07T11:54:38+00:00",
-   "content": "I'll advertize it in the papers that your duchess is only a flower girl that you taught, and that she'll teach anybody to be a duchess just the same in six months for a thousand guineas.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101239",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:54:56+00:00",
-   "content": "Oh, when I think of myself crawling under your feet and being trampled on and called names, when all the time I had only to lift up my finger to be as good as you, I could just kick myself.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101240",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:55:09+00:00",
+   "timestamp": "1912-12-07T11:55:06+00:00",
    "content": "You damned impudent slut, you! But it's better than snivelling; better than fetching slippers and finding spectacles, isn't it?",
    "author": {
     "id": "1001",
@@ -14902,10 +14878,34 @@
    }
   },
   {
+   "id": "101239",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:55:15+00:00",
+   "content": "By George, Eliza, I said I'd make a woman of you; and I have. I like you like this.",
+   "author": {
+    "id": "1001",
+    "name": "higgins",
+    "nickname": "Higgins",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101240",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:55:25+00:00",
+   "content": "Yes: you turn round and make up to me now that I'm not afraid of you, and can do without you.",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101241",
    "type": "Default",
-   "timestamp": "1912-12-07T11:55:18+00:00",
-   "content": "By George, Eliza, I said I'd make a woman of you; and I have. I like you like this.",
+   "timestamp": "1912-12-07T11:55:40+00:00",
+   "content": "Of course I do, you little fool. Five minutes ago you were like a millstone round my neck. Now you're a tower of strength: a consort battleship.",
    "author": {
     "id": "1001",
     "name": "higgins",
@@ -14916,31 +14916,7 @@
   {
    "id": "101242",
    "type": "Default",
-   "timestamp": "1912-12-07T11:55:28+00:00",
-   "content": "Yes: you turn round and make up to me now that I'm not afraid of you, and can do without you.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101243",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:55:43+00:00",
-   "content": "Of course I do, you little fool. Five minutes ago you were like a millstone round my neck. Now you're a tower of strength: a consort battleship.",
-   "author": {
-    "id": "1001",
-    "name": "higgins",
-    "nickname": "Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101244",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:55:54+00:00",
+   "timestamp": "1912-12-07T11:55:51+00:00",
    "content": "You and I and Pickering will be three old bachelors together instead of only two men and a silly girl.",
    "author": {
     "id": "1001",
@@ -14950,10 +14926,34 @@
    }
   },
   {
+   "id": "101243",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:55:57+00:00",
+   "content": "The carriage is waiting, Eliza. Are you ready?",
+   "author": {
+    "id": "1005",
+    "name": "mrs_higgins",
+    "nickname": "Mrs Higgins",
+    "isBot": false
+   }
+  },
+  {
+   "id": "101244",
+   "type": "Default",
+   "timestamp": "1912-12-07T11:56:02+00:00",
+   "content": "Quite. Is the Professor coming?",
+   "author": {
+    "id": "1000",
+    "name": "liza",
+    "nickname": "Liza",
+    "isBot": false
+   }
+  },
+  {
    "id": "101245",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:00+00:00",
-   "content": "The carriage is waiting, Eliza. Are you ready?",
+   "timestamp": "1912-12-07T11:56:15+00:00",
+   "content": "Certainly not. He can't behave himself in church. He makes remarks out loud all the time on the clergyman's pronunciation.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -14964,8 +14964,8 @@
   {
    "id": "101246",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:05+00:00",
-   "content": "Quite. Is the Professor coming?",
+   "timestamp": "1912-12-07T11:56:22+00:00",
+   "content": "Then I shall not see you again, Professor. Good bye.",
    "author": {
     "id": "1000",
     "name": "liza",
@@ -14976,8 +14976,8 @@
   {
    "id": "101247",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:18+00:00",
-   "content": "Certainly not. He can't behave himself in church. He makes remarks out loud all the time on the clergyman's pronunciation.",
+   "timestamp": "1912-12-07T11:56:26+00:00",
+   "content": "Good-bye, dear.",
    "author": {
     "id": "1005",
     "name": "mrs_higgins",
@@ -14988,31 +14988,7 @@
   {
    "id": "101248",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:25+00:00",
-   "content": "Then I shall not see you again, Professor. Good bye.",
-   "author": {
-    "id": "1000",
-    "name": "liza",
-    "nickname": "Liza",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101249",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:56:29+00:00",
-   "content": "Good-bye, dear.",
-   "author": {
-    "id": "1005",
-    "name": "mrs_higgins",
-    "nickname": "Mrs Higgins",
-    "isBot": false
-   }
-  },
-  {
-   "id": "101250",
-   "type": "Default",
-   "timestamp": "1912-12-07T11:56:39+00:00",
+   "timestamp": "1912-12-07T11:56:36+00:00",
    "content": "Good-bye, mother. Oh, by the way, Eliza, order a ham and a Stilton cheese, will you?",
    "author": {
     "id": "1001",
@@ -15022,9 +14998,9 @@
    }
   },
   {
-   "id": "101251",
+   "id": "101249",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:53+00:00",
+   "timestamp": "1912-12-07T11:56:50+00:00",
    "content": "And buy me a pair of reindeer gloves, number eights, and a tie to match that new suit of mine, at Eale & Binman's. You can choose the color.",
    "author": {
     "id": "1001",
@@ -15034,9 +15010,9 @@
    }
   },
   {
-   "id": "101252",
+   "id": "101250",
    "type": "Default",
-   "timestamp": "1912-12-07T11:56:57+00:00",
+   "timestamp": "1912-12-07T11:56:54+00:00",
    "content": "Buy them yourself.",
    "author": {
     "id": "1000",
@@ -15046,9 +15022,9 @@
    }
   },
   {
-   "id": "101253",
+   "id": "101251",
    "type": "Default",
-   "timestamp": "1912-12-07T11:57:08+00:00",
+   "timestamp": "1912-12-07T11:57:05+00:00",
    "content": "I'm afraid you've spoiled that girl, Henry. But never mind, dear: I'll buy you the tie and gloves.",
    "author": {
     "id": "1005",
@@ -15058,9 +15034,9 @@
    }
   },
   {
-   "id": "101254",
+   "id": "101252",
    "type": "Default",
-   "timestamp": "1912-12-07T11:57:15+00:00",
+   "timestamp": "1912-12-07T11:57:12+00:00",
    "content": "Oh, don't bother. She'll buy em all right enough. Good-bye.",
    "author": {
     "id": "1001",
@@ -15070,5 +15046,5 @@
    }
   }
  ],
- "messageCount": 1255
+ "messageCount": 1253
 }

@@ -43,7 +43,7 @@ START = {
 def bursts(speech: str) -> list[str]:
     """Split a speech at sentence ends into chunks of about BURST characters."""
     out: list[str] = []
-    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z“])", speech):
+    for sentence in re.split(r"(?<!\bMr\.)(?<!\bMrs\.)(?<!\bSt\.)(?<=[.!?])\s+(?=[A-Z“])", speech):
         if out and len(out[-1]) + len(sentence) < BURST:
             out[-1] += " " + sentence
         else:
