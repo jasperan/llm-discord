@@ -6,13 +6,14 @@ commands and history without an account or a network.
 
 import asyncio
 import json
+import time
 from datetime import UTC, datetime
 
 from aiohttp import WSMsgType, web
 
 BOT = {"id": "1", "username": "groupbot", "discriminator": "0", "avatar": None, "bot": True}
 APP = "900"
-GUILD, CHANNEL = "500", "600"
+GUILD, CHANNEL, THREAD = "500", "600", "650"
 EPOCH_MS = 1420070400000
 
 
@@ -24,14 +25,17 @@ def reply(data: object, status: int = 200) -> web.Response:
 
 
 class FakeDiscord:
-    def __init__(self, webhooks_allowed: bool = True):
-        self.webhooks_allowed = webhooks_allowed
+    def __init__(self, webhook_error: tuple[int, int] | None = None):
+        self.webhook_error = webhook_error  # (HTTP status, Discord code) for every webhook route
+        self.reactions: list[str] = []
+        self.thread_ids: list[str | None] = []  # of webhook posts
         self.messages: list[dict] = []  # everything in the channel, oldest first
         self.interaction_replies: list[dict] = []
         self.commands: list[dict] = []
         self.identify: dict = {}
         self.webhook: dict | None = None
-        self.clock_ms = int(datetime(2026, 1, 1, tzinfo=UTC).timestamp() * 1000)
+        self.webhooks_made = 0
+        self.clock_ms = int(time.time() * 1000) - 20 * 3600 * 1000  # room to move forward
         self.sequence = 0
         self.socket: web.WebSocketResponse | None = None
         self.ready = asyncio.Event()
@@ -87,10 +91,11 @@ class FakeDiscord:
 
     async def slash(self, user: dict, name: str, **options) -> None:
         command = next(c for c in self.commands if c["name"] == name)
+        self.interaction_user, self.interaction_id = user, self.next_id()
         await self.dispatch(
             "INTERACTION_CREATE",
             {
-                "id": self.next_id(),
+                "id": self.interaction_id,
                 "application_id": APP,
                 "type": 2,
                 "token": "interaction-token",
@@ -176,7 +181,7 @@ class FakeDiscord:
                         "features": [],
                         "channels": [self._channel()],
                         "members": [],
-                        "threads": [],
+                        "threads": [self._thread()],
                         "voice_states": [],
                         "presences": [],
                         "member_count": 2,
@@ -209,6 +214,26 @@ class FakeDiscord:
             "nsfw": False,
             "parent_id": None,
             "topic": None,
+        }
+
+    @staticmethod
+    def _thread() -> dict:
+        return {
+            "id": THREAD,
+            "type": 11,
+            "name": "side-talk",
+            "guild_id": GUILD,
+            "parent_id": CHANNEL,
+            "owner_id": "2",
+            "message_count": 0,
+            "member_count": 1,
+            "rate_limit_per_user": 0,
+            "thread_metadata": {
+                "archived": False,
+                "auto_archive_duration": 60,
+                "archive_timestamp": "2026-01-01T00:00:00+00:00",
+                "locked": False,
+            },
         }
 
     async def _rest(self, request: web.Request) -> web.Response:
@@ -252,13 +277,15 @@ class FakeDiscord:
                 return reply(older[: int(request.query.get("limit", 50))])
             case "POST", ["channels", _, "messages"]:
                 return await self._post(BOT, body)
-            case _, ["channels", _, "webhooks"] if not self.webhooks_allowed:
-                return reply({"code": 50013, "message": "Missing Permissions"}, status=403)
+            case _, ["channels", _, "webhooks"] if self.webhook_error:
+                status, code = self.webhook_error
+                return reply({"code": code, "message": "No"}, status=status)
             case "GET", ["channels", _, "webhooks"]:
                 return reply([self.webhook] if self.webhook else [])
             case "POST", ["channels", _, "webhooks"]:
+                self.webhooks_made += 1
                 self.webhook = {
-                    "id": "800",
+                    "id": self.next_id(),
                     "type": 1,
                     "token": "hook-token",
                     "name": body["name"],
@@ -269,17 +296,28 @@ class FakeDiscord:
                     "application_id": APP,
                 }
                 return reply(self.webhook)
-            case "POST", ["webhooks", "800", "hook-token"]:
+            case "PUT", ["channels", _, "messages", _, "reactions", emoji, "@me"]:
+                self.reactions.append(emoji)
+                return web.Response(status=204)
+            case "POST", ["webhooks", hook, _] if not self.webhook or hook != self.webhook["id"]:
+                return reply({"code": 10015, "message": "Unknown Webhook"}, status=404)
+            case "POST", ["webhooks", _, _]:
+                self.thread_ids.append(request.query.get("thread_id"))
                 author = {
-                    "id": "800",
+                    "id": str(800 + self.webhooks_made),
                     "username": body["username"],
                     "discriminator": "0000",
                     "avatar": None,
                     "bot": True,
                 }
-                return await self._post(author, body, webhook_id="800")
+                return await self._post(author, body, webhook_id=self.webhook["id"])
             case "POST", ["interactions", *_]:
                 self.interaction_replies.append(body)
+                if not body["data"].get("flags"):  # not ephemeral: everybody sees it in the channel
+                    metadata = {"id": self.interaction_id, "type": 2, "user": self.interaction_user}
+                    metadata["authorizing_integration_owners"] = {}
+                    content = body["data"]["content"]
+                    self.messages.append(self.message(BOT, content, interaction_metadata=metadata))
                 return reply({"interaction": {"id": "1", "type": 2}, "resource": {"type": 4}})
         return reply({"message": f"no fake route for {request.method} {path}"}, status=404)
 

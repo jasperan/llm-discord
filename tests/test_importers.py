@@ -74,6 +74,8 @@ def test_telegram(tmp_path):
             {"id": 1, "type": "service", "actor": "Ana", "text": ""},
             {**base, "id": 2, "text": ["see ", {"type": "bold", "text": "this"}]},
             {**base, "id": 3, "text": "ok", "reply_to_message_id": 2},
+            {**base, "id": 4, "text": "BREAKING", "forwarded_from": "CNN"},
+            {**base, "id": 5, "text": "🎲 6", "via_bot": "@dice"},
         ],
     }
     file.write_text(json.dumps(data))
@@ -108,6 +110,50 @@ def test_whatsapp(tmp_path, text, expected):
     assert messages[0].channel == "Friends"
 
 
+@pytest.mark.parametrize(
+    "line",
+    [
+        "13/02/2024, 21:05 - Ana: <Medien ausgeschlossen>",
+        "13/02/2024, 21:05 - Ana: <Mídia oculta>",
+        "13/02/2024, 21:05 - Ana: IMG-20240213-WA0001.jpg (file attached)",
+        "13/02/2024, 21:05 - Ana: Leo Work.vcf (archivo adjunto)",
+        "13/02/2024, 21:05 - Ana: This message was deleted",
+        "13/02/2024, 21:05 - Ana: Diese Nachricht wurde gelöscht.",
+        "13/02/2024, 21:05 - Ana: Se eliminó este mensaje",
+        "13/02/2024, 21:05 - Ana: Mensagem apagada",
+        "13/02/2024, 21:05 - Ana: Missed voice call",
+        "13/02/2024, 21:05 - Ana: POLL:\npizza?\nOPTION: yes (1 vote)",
+        '13/02/2024, 21:05 - Ana changed the group name from "x" to "Trip: 2024"',
+        "[13/02/2024, 21:05:01] Friends: \u200eMessages and calls are end-to-end encrypted.",
+        "\u200e[13/02/2024, 21:05:01] Ana: \u200e<attached: 00000012-PHOTO.jpg>",
+        "[13/02/2024, 21:05:01] Ana: \u200eContact card omitted",
+    ],
+)
+def test_whatsapp_notices_are_not_messages(tmp_path, line):
+    file = tmp_path / "chat.txt"
+    file.write_text(f"{line}\n14/02/2024, 10:00 - Leo: i <3 this <b>\n", encoding="utf-8")
+    assert rows(importers.read(file)) == [("Leo", "i <3 this <b>")]
+
+
+def test_whatsapp_edited_mark_is_removed(tmp_path):
+    file = tmp_path / "chat.txt"
+    file.write_text("13/02/2024, 21:05 - Ana: see you at 9 <This message was edited>\n", encoding="utf-8")
+    assert rows(importers.read(file)) == [("Ana", "see you at 9")]
+
+
+def test_whatsapp_channel_names(tmp_path):
+    line = "[13/02/2024, 21:05:01] Ana: hi\n"
+    folder = tmp_path / "WhatsApp Chat - Friends"
+    folder.mkdir()
+    files = [folder / "_chat.txt", tmp_path / "WhatsApp Chat with Friends (1).txt"]
+    for file in files:
+        file.write_text(line, encoding="utf-8")
+    [first], [second] = map(importers.read, files)
+    assert (first.channel, second.channel) == ("Friends", "Friends")
+    assert first.id == second.id  # so importing both adds it once
+    assert importers.read(files[0], channel="gang")[0].channel == "gang"
+
+
 def test_whatsapp_ids_survive_a_newer_export(tmp_path):
     file = tmp_path / "chat.txt"
     file.write_text("13/02/2024, 21:05 - Ana: ok\n13/02/2024, 21:05 - Ana: ok\n", encoding="utf-8")
@@ -133,6 +179,8 @@ def test_jsonl(tmp_path):
     ("name", "content", "problem"),
     [
         ("a.jsonl", '{"author": "Ana"}', "a.jsonl:1 needs"),
+        ("a.jsonl", '{"author": "Ana", "content": null}', "a.jsonl:1 needs"),
+        ("a.zip", "PK", "Unzip"),
         ("a.json", "{broken", "damaged"),
         ("a.json", '{"guild": {}, "messages": [{}]}', "damaged"),
         ("a.json", "[]", "not a format I know"),

@@ -1,5 +1,6 @@
 """The trained group: who is in it, who talks next, and what they say."""
 
+import http.client
 import json
 import math
 import random
@@ -103,13 +104,25 @@ class Endpoint:
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 return json.load(response)["choices"][0]["text"]
-        except (urllib.error.URLError, TimeoutError) as error:
-            raise UserError(f"The inference server at {self.url} failed: {error}") from error
+        except urllib.error.HTTPError as error:
+            detail = error.read(300).decode(errors="replace").strip()
+            raise UserError(f"{self.url} answered {error.code}: {detail or error.reason}") from error
+        except (OSError, http.client.HTTPException) as error:
+            raise UserError(f"{self.url} cannot be reached: {error}") from error
+        except (ValueError, LookupError, TypeError) as error:
+            raise UserError(f"{self.url} did not answer like a completions API.") from error
 
 
 class Group:
-    def __init__(self, people: dict[str, int], channel: str, backend: Backend):
+    def __init__(
+        self,
+        people: dict[str, int],
+        channel: str,
+        backend: Backend,
+        author_ids: dict[str, list[str]] | None = None,
+    ):
         """`people` maps names to how many messages they have in the training data."""
+        self.author_ids = author_ids or {}
         self.people = {n: c for n, c in people.items() if c >= MIN_MESSAGES} or people
         self.script_line = re.compile(rf"(?:^|\s)(?:{'|'.join(map(re.escape, people))}): ")
         self.channel = channel
@@ -119,13 +132,18 @@ class Group:
     def load(cls, run: Path, endpoint: str | None = None, model: str = "default") -> "Group":
         info = load_run(run)
         backend = Endpoint(endpoint, model) if endpoint else Local(run, info["base"])
-        return cls(info["people"], next(iter(info["channels"])), backend)
+        return cls(info["people"], next(iter(info["channels"])), backend, info["author_ids"])
 
     def addressed(self, text: str, people: Iterable[str]) -> str | None:
-        """The person a message starts with: "liza, you up?" or "@Mrs Pearce tea please"."""
-        text = text.lstrip("@ ").casefold()
+        """The person a message starts with: "liza, you up?" or "@Mrs Pearce tea please".
+
+        Without the comma or the @ it could be a word: "will you come?" is not for Will.
+        """
+        text = text.strip().casefold()
         for name in sorted(people, key=len, reverse=True):
-            if re.match(re.escape(name.casefold()) + r"(?!\w)", text):
+            if re.match(
+                rf"@{re.escape(name.casefold())}(?!\w)|{re.escape(name.casefold())}(\s*[,:?!]|$)", text
+            ):
                 return name
         return None
 
@@ -161,7 +179,7 @@ class Group:
         """Yield the group's reaction to the last message: at least one message, at most `limit`.
 
         The first comes from `speaker`, from the person the last message starts with, or from
-        whoever the model picks. After each one, somebody adds another with probability `chime_in`.
+        whoever the model picks. After each one, somebody else reacts with probability `chime_in`.
         `people` restricts who may speak. Nobody hears from their own double unless they ask for it.
         """
         history = list(history)
@@ -175,7 +193,8 @@ class Group:
             if i or not speaker:
                 if not people:
                     return
-                speaker = self.pick(history, people, channel)
+                others = [n for n in people if n != speaker] if i else people
+                speaker = self.pick(history, others or people, channel)
             turn = self.say(history, speaker, channel)
             if turn is None:
                 return

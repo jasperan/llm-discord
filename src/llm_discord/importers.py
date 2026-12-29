@@ -17,17 +17,18 @@ SUPPORTED = (
 )
 
 
-def read(path: Path, me: str | None = None) -> list[Message]:
-    """Read one export. `me` names the account owner when a data package does not."""
+def read(path: Path, me: str | None = None, channel: str | None = None) -> list[Message]:
+    """Read one export. `me` names the account owner when a data package does not. `channel` names
+    the chat when the file does not."""
     if not path.exists():
         raise UserError(f"{path} does not exist.")
     try:
         if path.is_dir():
             return list(_discord_package(path, me))
         if path.suffix == ".txt":
-            return list(_whatsapp(path))
+            return list(_whatsapp(path, channel))
         if path.suffix == ".jsonl":
-            return list(_jsonl(path))
+            return list(_jsonl(path, channel))
         if path.suffix == ".json":
             data = json.loads(path.read_text(encoding="utf-8-sig"))
             if isinstance(data, dict) and "guild" in data and "messages" in data:
@@ -36,6 +37,8 @@ def read(path: Path, me: str | None = None) -> list[Message]:
                 return list(_telegram(data))
     except (KeyError, TypeError, ValueError) as error:
         raise UserError(f"{path} looks damaged or has an unexpected layout ({error!r}).") from error
+    if path.suffix == ".zip":
+        raise UserError(f"Unzip {path} first, then import what is inside.")
     raise UserError(f"{path} is not a format I know. Supported: {SUPPORTED}.")
 
 
@@ -59,19 +62,21 @@ class _Ids:
 
 
 def _chat_exporter(data: dict) -> Iterator[Message]:
-    channel = data["channel"]["name"]
+    channel = data["channel"]
     for m in data["messages"]:
         author = m["author"]
         if author.get("isBot") or m.get("type") not in ("Default", "Reply") or not m["content"]:
             continue
         yield Message(
             id=m["id"],
-            channel=channel,
+            channel_id=str(channel["id"]),
+            channel=channel["name"],
             author_id=author["id"],
             author=author.get("nickname") or author["name"],
             content=m["content"],
             sent_at=_timestamp(m["timestamp"]),
             reply_to=(m.get("reference") or {}).get("messageId"),
+            source="discord",
         )
 
 
@@ -93,7 +98,13 @@ def _discord_package(root: Path, me: str | None) -> Iterator[Message]:
         for m in json.loads(file.read_text(encoding="utf-8")):
             if m["Contents"]:
                 yield Message(
-                    str(m["ID"]), channel, author_id, name, m["Contents"], _timestamp(m["Timestamp"])
+                    str(m["ID"]),
+                    file.parent.name,
+                    channel,
+                    author_id,
+                    name,
+                    m["Contents"],
+                    _timestamp(m["Timestamp"]),
                 )
 
 
@@ -108,9 +119,12 @@ def _telegram(data: dict) -> Iterator[Message]:
                 text = "".join(part if isinstance(part, str) else part["text"] for part in text)
             if m.get("type") != "message" or not text or not m.get("from"):
                 continue
+            if "forwarded_from" in m or "via_bot" in m:
+                continue  # somebody else's words
             reply = m.get("reply_to_message_id")
             yield Message(
                 id=f"tg-{prefix}-{m['id']}",
+                channel_id=f"tg-{prefix}",
                 channel=channel,
                 author_id=str(m["from_id"]),
                 author=m["from"],
@@ -125,35 +139,50 @@ _WHATSAPP = re.compile(
     r"(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?(?:\s?([ap])\.?\s?m\.?)?\]?(?: -)? (.*)$",
     re.IGNORECASE,
 )
+# Android marks what the app wrote with <...> or with English-like phrases, in the phone's language.
 _WHATSAPP_NOISE = re.compile(
-    r"^(<.*(omitted|weggelassen|omitidos?|omis|omesso)>"
-    r"|(image|video|audio|sticker|GIF|document) omitted"
-    r"|this message was deleted|you deleted this message|null)\.?$",
-    re.IGNORECASE,
+    r"<[^<>]+>"  # <Media omitted>, <Medien ausgeschlossen>, <Mídia oculta>
+    r"|[^\n]+\.\w{2,4} \([^()\n]+\)"  # IMG-20240213-WA0001.jpg (file attached)
+    r"|(image|video|audio|sticker|gif|document|contact card) omitted|null|POLL:.*"
+    r"|(missed|silenced) (voice|video|group).*call.*"
+    r"|(this message was|you) deleted.*|waiting for this message.*"
+    r"|(diese nachricht wurde|du hast diese nachricht) gel.scht\.?|se elimin. este mensaje\.?"
+    r"|(eliminaste|has eliminado) este mensaje\.?|(essa mensagem|mensagem) (foi )?apagada\.?"
+    r"|(ce message a été|vous avez) supprimé.*|questo messaggio è stato eliminato\.?",
+    re.IGNORECASE | re.DOTALL,
 )
+_WHATSAPP_EDITED = re.compile(r"\s*<[^<>\n]*(edit|bearbeitet|modifi)[^<>\n]*>$", re.IGNORECASE)
+_LRM = "\u200e"  # iOS puts this invisible mark before everything a person did not type
 
 
-def _whatsapp(path: Path) -> Iterator[Message]:
+def _whatsapp(path: Path, channel: str | None) -> Iterator[Message]:
     """Chat > More > Export chat, without media. Times are the phone's local time."""
     text = path.read_text(encoding="utf-8-sig")
-    text = re.sub("[\u200e\u200f\u202a-\u202e]", "", text).replace("\u202f", " ").replace("\u00a0", " ")
-    channel = path.stem.removeprefix("WhatsApp Chat with ").strip("_") or "whatsapp"
+    text = re.sub("[\u200f\u202a-\u202e]", "", text).replace("\u202f", " ").replace("\u00a0", " ")
     entries: list[tuple[re.Match, list[str]]] = []
     for line in text.splitlines():
-        if match := _WHATSAPP.match(line):
+        if match := _WHATSAPP.match(line.lstrip(_LRM)):
             entries.append((match, [match[8]]))
         elif entries:
             entries[-1][1].append(line)
     if not entries:
         raise UserError(f"{path} has no WhatsApp-style lines such as '31/12/2023, 22:10 - Ana: hi'.")
+    if not channel:
+        # iOS calls every file _chat.txt, in a folder named after the chat.
+        name = path.resolve().parent.name if path.stem == "_chat" else path.stem
+        name = re.sub(r"^WhatsApp Chat (with|-) |\s*\(\d+\)$", "", name)
+        channel = name.strip("_ ") or "whatsapp"
     # 03/04 is ambiguous on one line. The whole file usually has a day above 12 that settles it.
     month_first = any(int(match[2]) > 12 for match, _ in entries)
     ids = _Ids()
     for match, lines in entries:
         author, colon, first = lines[0].partition(": ")
-        content = "\n".join([first, *lines[1:]]).strip()
-        if not colon or not content or _WHATSAPP_NOISE.match(content):
-            continue  # "Ana joined the group", or a media placeholder
+        if not colon or first.startswith(_LRM) or re.search('["“”„«]', author):
+            continue  # 'Ana joined', an iOS notice or attachment, 'Ana changed the name to "Trip: 2024"'
+        content = "\n".join([first, *lines[1:]]).replace(_LRM, "").strip()
+        content = _WHATSAPP_EDITED.sub("", content)
+        if not content or _WHATSAPP_NOISE.fullmatch(content):
+            continue
         a, b, c = int(match[1]), int(match[2]), int(match[3])
         if a > 31:
             year, month, day = a, b, c
@@ -164,10 +193,11 @@ def _whatsapp(path: Path) -> Iterator[Message]:
             hour = hour % 12 + (12 if match[7].lower() == "p" else 0)
         year += 2000 if year < 100 else 0
         sent_at = datetime(year, month, day, hour, int(match[5]), int(match[6] or 0), tzinfo=UTC).timestamp()
-        yield Message(ids(channel, sent_at, author, content), channel, author, author, content, sent_at)
+        # The id leaves the channel out: the same chat may be exported again under another file name.
+        yield Message(ids(sent_at, author, content), channel, channel, author, author, content, sent_at)
 
 
-def _jsonl(path: Path) -> Iterator[Message]:
+def _jsonl(path: Path, channel: str | None) -> Iterator[Message]:
     """{"author": ..., "content": ...} per line, with optional channel, timestamp, id and author_id."""
     ids = _Ids()
     for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
@@ -176,12 +206,14 @@ def _jsonl(path: Path) -> Iterator[Message]:
         try:
             m = json.loads(line)
             author, content = m["author"], m["content"]
+            if not isinstance(author, str) or not isinstance(content, str):
+                raise TypeError("author and content must be text")
             sent_at = _timestamp(m.get("timestamp", number))
         except (KeyError, TypeError, ValueError) as error:
             raise UserError(
                 f'{path}:{number} needs {{"author": ..., "content": ...}} and, if present, an ISO or Unix '
                 f"timestamp ({error!r})."
             ) from error
-        channel = m.get("channel", path.stem)
-        message_id = m.get("id") or ids(channel, sent_at, author, content)
-        yield Message(str(message_id), channel, str(m.get("author_id", author)), author, content, sent_at)
+        name = str(channel or m.get("channel") or path.stem)
+        message_id = m.get("id") or ids(name, sent_at, author, content)
+        yield Message(str(message_id), name, name, str(m.get("author_id", author)), author, content, sent_at)

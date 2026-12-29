@@ -34,8 +34,10 @@ ME = [Turn("you", "hello")]
 def test_starting_with_a_name_picks_the_speaker():
     group = Group(PEOPLE, "g", Script())
     assert group.addressed("mrs higgins, tea?", group.people) == "Mrs Higgins"
-    assert group.addressed("@Liza", group.people) == "Liza"
-    assert group.addressed("lizards are cool", group.people) is None
+    assert group.addressed("@Liza tea?", group.people) == "Liza"
+    assert group.addressed("LIZA", group.people) == "Liza"
+    assert group.addressed("liza is late", group.people) is None  # about her, or a name that is also a word
+    assert group.addressed("lizards, wow", group.people) is None
     assert group.addressed("passer-by: hi", group.people) is None  # too few messages for a voice
 
 
@@ -49,7 +51,8 @@ def test_others_chime_in_up_to_the_limit():
     script = Script(" one", " two", " three", next_speaker="Liza")
     turns = list(Group(PEOPLE, "g", script).reply(ME, chime_in=1, limit=3))
     assert [t.text for t in turns] == ["one", "two", "three"]
-    assert script.prompts[2] == "#g\n<you> hello\n<Liza> one\n<Liza> two\n<Liza>"
+    assert turns[0].name == turns[2].name == "Liza"
+    assert turns[1].name != "Liza"  # somebody else, not a second message from her
 
 
 def test_a_silenced_person_never_speaks():
@@ -97,8 +100,35 @@ def test_endpoint_speaks_the_completions_api():
     server.shutdown()
     server.server_close()
     assert (seen["path"], seen["prompt"], seen["stop"]) == ("/v1/completions", "#g\n<Liza>", ["\n<"])
-    with pytest.raises(UserError, match="inference server"):
+    with pytest.raises(UserError, match="cannot be reached"):
         Endpoint(url).complete(["x"])
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "problem"),
+    [
+        (404, b"model 'x' not found", "answered 404: model 'x' not found"),
+        (200, b'{"error": "loading"}', "did not answer like a completions API"),
+        (200, b"<html>", "did not answer like a completions API"),
+    ],
+)
+def test_endpoint_problems_are_explained(status, body, problem):
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(status)
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    with pytest.raises(UserError, match=problem):
+        Endpoint(f"http://127.0.0.1:{server.server_port}/v1").complete(["x"])
+    server.shutdown()
+    server.server_close()
 
 
 def test_style_classifier_tells_voices_apart():

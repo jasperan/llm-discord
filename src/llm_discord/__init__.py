@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+CONVERSATIONS = "conversations.json"  # in a run folder: the text it was trained on, and what was held out
+
 
 class UserError(Exception):
     """A problem the user can fix. The CLI prints the message without a traceback."""

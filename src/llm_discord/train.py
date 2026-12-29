@@ -17,7 +17,7 @@ from rich.progress import BarColumn, Progress, TextColumn, TimeRemainingColumn
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from transformers.utils import logging as hf_logging
 
-from . import UserError, load_run
+from . import CONVERSATIONS, UserError, load_run
 from .transcript import Window, render
 
 warnings.filterwarnings("ignore", module="triton")  # a notice for compiler authors
@@ -101,8 +101,16 @@ def cut(window: Window, rng: random.Random) -> Iterator[Window]:
 
 
 def train(
-    train_windows: list[Window], held_out: list[Window], settings: Settings, out: Path, console: Console
+    train_windows: list[Window],
+    held_out: list[Window],
+    author_ids: dict[str, list[str]],
+    settings: Settings,
+    out: Path,
+    console: Console,
 ) -> None:
+    """`author_ids` maps names to the accounts behind them, so that /optout finds its voice."""
+    if (out / "group.json").exists():
+        raise UserError(f"{out} already holds a run. Pick another --out, or delete it first.")
     if not held_out:
         raise UserError("Not enough conversations to hold some out for evaluation. Import more messages.")
     torch.manual_seed(settings.seed)
@@ -160,6 +168,10 @@ def train(
         console.print("[yellow]No GPU found.[/] This works on a CPU but takes hours, even for a small model.")
     console.print(f"  before     held-out loss {base_loss:.3f}")
     out.mkdir(parents=True, exist_ok=True)
+    # Evaluation must use this very split: a new one would call trained text "held out".
+    (out / CONVERSATIONS).write_text(
+        json.dumps({"train": train_windows, "held_out": held_out}, ensure_ascii=False), encoding="utf-8"
+    )
     started = time.monotonic()
     history = []
     seen = 0
@@ -173,6 +185,7 @@ def train(
         info = {
             **asdict(settings),
             "people": dict(people.most_common()),
+            "author_ids": author_ids,
             "channels": dict(channels.most_common()),
             "held_out_loss_before": base_loss,
             "history": history,

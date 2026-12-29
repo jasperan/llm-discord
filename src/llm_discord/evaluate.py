@@ -9,9 +9,10 @@ from pathlib import Path
 from statistics import median_low
 
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
-from . import UserError, load_run
+from . import CONVERSATIONS, UserError, load_run
 from .group import MIN_MESSAGES, Local
 from .transcript import Turn, Window, parse, prompt
 
@@ -51,10 +52,18 @@ def words(text: str) -> str:
     return " " + " ".join("".join(c if c.isalnum() else " " for c in text.casefold()).split()) + " "
 
 
-def evaluate(
-    run: Path, train_windows: list[Window], held_out: list[Window], console: Console, limit: int = 300
-) -> dict:
+def load_conversations(run: Path) -> tuple[list[Window], list[Window]]:
+    """The split a run was trained with: (train, held out)."""
+    data = json.loads((run / CONVERSATIONS).read_text(encoding="utf-8"))
+    return tuple(
+        [Window(channel, [Turn(*t) for t in turns]) for channel, turns in data[part]]
+        for part in ("train", "held_out")
+    )
+
+
+def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     info = load_run(run)
+    train_windows, held_out = load_conversations(run)
     train_turns = [t for w in train_windows for t in w.turns]
     in_training = Counter(t.name for t in train_turns)
     in_held_out = Counter(t.name for w in held_out for t in w.turns[1:])
@@ -71,8 +80,9 @@ def evaluate(
     ]
     rng = random.Random(0)
     rng.shuffle(contexts)
-    # A short history is answered more than once, so that there are enough replies to count.
-    contexts = (contexts * math.ceil(limit / len(contexts)))[:limit]
+    moments = len(contexts)
+    # A few moments are answered more than once, so that there are enough replies to count.
+    contexts = (contexts * math.ceil(limit / moments))[:limit]
     prompts = [prompt(channel, history, turn.name) for channel, history, turn in contexts]
     wanted = [turn.name for _, _, turn in contexts]
 
@@ -103,47 +113,54 @@ def evaluate(
                 right += others[scores.index(max(scores))] == w.turns[i].name
         return right / len(changes)
 
+    def back_and_forth() -> float:
+        """The same guess without a model: whoever spoke last before the current speaker."""
+        right = 0
+        for w, i in changes:
+            earlier = (t.name for t in reversed(w.turns[:i]) if t.name != w.turns[i - 1].name)
+            right += next(earlier, None) == w.turns[i].name
+        return right / len(changes)
+
     tuned, tuned_next = generate("fine-tuned"), next_speaker()
     with local.model.disable_adapter():
         base, base_next = generate("base model"), next_speaker()
-    real = [turn.text for _, _, turn in contexts]
 
     classifier = StyleClassifier(t for t in train_turns if t.name in people)
     corpus = "\n".join(words(t.text) for t in train_turns)
 
-    def measure(texts: list[str]) -> dict:
-        by_person: dict[str, list[str]] = {name: [] for name in people}
-        for name, text in zip(wanted, texts, strict=True):
-            by_person[name].append(text)
+    def recognised(texts: list[str], names: list[str]) -> dict[str, float]:
+        """Per person: how often the classifier names them as the author of POOL of their messages."""
+        result = {}
         draws = random.Random(0)
-        hits = [
-            classifier.guess("\n".join(draws.sample(by_person[name], POOL))) == name
-            for name in sorted(people)
-            if len(by_person[name]) >= POOL
-            for _ in range(DRAWS)
-        ]
+        for name in sorted(people):
+            own = [text for text, author in zip(texts, names, strict=True) if author == name]
+            guesses = [classifier.guess("\n".join(draws.sample(own, POOL))) for _ in range(DRAWS)]
+            result[name] = guesses.count(name) / DRAWS
+        return result
+
+    def measure(texts: list[str], names: list[str]) -> dict:
         plain = [words(t) for t in texts]
+        by_person = recognised(texts, names)
         return {
-            "recognised": sum(hits) / len(hits),
+            "recognised": sum(by_person.values()) / len(by_person),
+            "by_person": by_person,
             "copied": sum(len(p.split()) >= COPY_WORDS and p in corpus for p in plain) / len(texts),
             "median_words": median_low(len(p.split()) for p in plain),
         }
 
-    columns = {"base": measure(base), "tuned": measure(tuned), "real": measure(real)}
-    loss = {"base": info["held_out_loss_before"], "tuned": info["history"][-1]["held_out"]}
-    speaker = {"base": base_next, "tuned": tuned_next}
-    result = {
-        "replies": len(contexts),
-        "people": sorted(people),
-        "loss": loss,
-        "next_speaker": speaker,
-        **columns,
+    real = [turn.text for _, _, turn in contexts[:moments]]
+    columns = {
+        "base": measure(base, wanted),
+        "tuned": measure(tuned, wanted),
+        "real": measure(real, wanted[:moments]),
     }
+    loss = {"base": info["held_out_loss_before"], "tuned": info["history"][-1]["held_out"]}
+    speaker = {"base": base_next, "tuned": tuned_next, "back_and_forth": back_and_forth()}
+    result = {"replies": len(contexts), "moments": moments, "loss": loss, "next_speaker": speaker, **columns}
     (run / "eval.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = ["# Held-out moments: what they said, and what the models say\n"]
-    unique = len({id(turn) for _, _, turn in contexts})
-    for i, (channel, history, turn) in enumerate(contexts[: min(unique, 40)]):
+    for i, (channel, history, turn) in enumerate(contexts[: min(moments, 40)]):
         lines.append("```text\n" + prompt(channel, history).rstrip() + "\n```\n")
         lines.append(f"- **{turn.name}, really:** {turn.text}")
         lines.append(f"- **fine-tuned:** {tuned[i]}")
@@ -151,19 +168,24 @@ def evaluate(
     (run / "samples.md").write_text("\n".join(lines), encoding="utf-8")
 
     table = Table()
-    for heading in (f"{len(contexts)} held-out replies", "base model", "fine-tuned", "real people"):
+    for heading in ("", "base model", "fine-tuned", "real people"):
         table.add_column(heading, justify="right" if table.columns else "left")
-    for label, key, form in (
-        (f"author recognised from {POOL} messages", "recognised", "{:.0%}"),
-        ("copied from the training data", "copied", "{:.0%}"),
-        ("median words per message", "median_words", "{}"),
-    ):
-        table.add_row(label, *(form.format(column[key]) for column in columns.values()))
+
+    def row(label: str, key: str, form: str, **options) -> None:
+        table.add_row(label, *(form.format(column[key]) for column in columns.values()), **options)
+
+    row(f"author recognised from {POOL} messages", "recognised", "{:.0%}")
+    for name in sorted(people, key=in_training.get, reverse=True):
+        cells = (f"{column['by_person'][name]:.0%}" for column in columns.values())
+        table.add_row(f"  {escape(name)}", *cells, style="dim")
+    row("copied from the training data", "copied", "{:.0%}")
+    row("median words per message", "median_words", "{}")
     table.add_row("next speaker predicted", f"{base_next:.0%}", f"{tuned_next:.0%}", "")
     table.add_row("loss per token", f"{loss['base']:.2f}", f"{loss['tuned']:.2f}", "")
     console.print(table)
     console.print(
-        f"Guessing the author at random is right {1 / len(people):.0%} of the time ({len(people)} people).\n"
-        f"Read the replies side by side: [bold]{run / 'samples.md'}[/]"
+        f"{len(contexts)} replies to {moments} held-out moments. Chance: {1 / len(people):.0%} for the "
+        f"author; {speaker['back_and_forth']:.0%} for the next speaker, by always naming the previous one.\n"
+        f"Read the replies side by side: [bold]{escape(str(run / 'samples.md'))}[/]"
     )
     return result

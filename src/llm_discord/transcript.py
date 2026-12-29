@@ -42,14 +42,43 @@ _BOT_COMMAND = re.compile(r"^[!/$.][a-zA-Z]+(\s|$)")
 _PRIVATE = [
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]*\w"), "[email]"),
     (re.compile(r"\b[MNO][\w-]{22,27}\.[\w-]{6}\.[\w-]{27,}"), "[token]"),
+    (re.compile(r"\beyJ[\w-]{10,}\.[\w-]+\.[\w-]*"), "[token]"),
     (re.compile(r"\b(?:sk|pk|ghp|gho|xox[abp]|hf|AKIA)[-_]?[A-Za-z0-9_-]{16,}"), "[token]"),
+    (re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b"), "[account]"),
     (re.compile(r"\b(?:\d[ -]?){13,19}\b"), "[number]"),
+    (re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b"), "[ip]"),
     (re.compile(r"(?<!\w)\+?\d(?:[\s().-]*\d){8,12}(?!\w)"), "[phone]"),
 ]
 
 
 def clean_name(name: str) -> str:
     return " ".join(re.sub(r"[<>\n]", " ", name).split()) or "someone"
+
+
+_PHONE_NAME = re.compile(r"[~+\s]*\d[\d\s().-]{6,}")
+
+
+def display_name(author_id: str, author: str, names: Mapping[str, str]) -> str:
+    """What friends call somebody. `names` maps an id, or the name in the export, to that."""
+    renames = {str(key).casefold(): value for key, value in names.items()}
+    return clean_name(renames.get(author_id.casefold()) or renames.get(author.casefold()) or author)
+
+
+def identify(messages: Iterable[Message], names: Mapping[str, str]) -> dict[str, str]:
+    """Map every author id to one display name.
+
+    People change nicknames, so the newest counts. Contacts that were never saved show up in exports
+    as phone numbers; they become "Person 1", "Person 2" in the order they first wrote.
+    """
+    latest: dict[str, tuple[float, str]] = {}
+    first: dict[str, float] = {}
+    for m in messages:
+        if m.author_id not in latest or m.sent_at >= latest[m.author_id][0]:
+            latest[m.author_id] = (m.sent_at, m.author)
+        first[m.author_id] = min(m.sent_at, first.get(m.author_id, m.sent_at))
+    result = {author_id: display_name(author_id, name, names) for author_id, (_, name) in latest.items()}
+    unsaved = sorted((i for i, name in result.items() if _PHONE_NAME.fullmatch(name)), key=lambda i: first[i])
+    return result | {author_id: f"Person {n}" for n, author_id in enumerate(unsaved, 1)}
 
 
 def clean(content: str, users: Mapping[str, str] | None = None) -> str:
@@ -67,41 +96,33 @@ def clean(content: str, users: Mapping[str, str] | None = None) -> str:
 
 
 def windows(
-    messages: Iterable[Message], names: Mapping[str, str] | None = None, ignore_channels: Iterable[str] = ()
+    messages: Iterable[Message], people: Mapping[str, str], ignore_channels: Iterable[str] = ()
 ) -> list[Window]:
     """Group messages (ordered by channel, then time) into conversations of at most WINDOW_BYTES.
 
-    `names` maps what the export calls somebody (name or id) to what their friends call them.
+    `people` is what `identify` returns.
     """
     ignored = {channel.casefold().lstrip("#") for channel in ignore_channels}
     messages = [m for m in messages if m.channel.casefold().lstrip("#") not in ignored]
-    renames = {str(key).casefold(): value for key, value in (names or {}).items()}
-
-    latest: dict[str, tuple[float, str]] = {}  # people change nicknames; use the newest everywhere
-    for m in messages:
-        if m.author_id not in latest or m.sent_at >= latest[m.author_id][0]:
-            latest[m.author_id] = (m.sent_at, m.author)
-    users = {
-        author_id: clean_name(renames.get(author_id.casefold()) or renames.get(name.casefold()) or name)
-        for author_id, (_, name) in latest.items()
-    }
     author_of = {m.id: m.author_id for m in messages}
 
     result: list[Window] = []
     previous: Message | None = None
     size = 0
     for m in messages:
-        text = clean(m.content, users)
+        text = clean(m.content, people)
         if not text:
             continue
         # Only spell out who a reply is for when it is not obvious from the order.
         target = author_of.get(m.reply_to or "")
         if target and previous and target not in (previous.author_id, m.author_id):
-            text = f"@{users[target]} {text}"
-        turn = Turn(users[m.author_id], text)
+            text = f"@{people[target]} {text}"
+        turn = Turn(people[m.author_id], text)
         length = len(render_turn(turn).encode())
         new_session = (
-            previous is None or m.channel != previous.channel or m.sent_at - previous.sent_at > SESSION_GAP
+            previous is None
+            or m.channel_id != previous.channel_id
+            or m.sent_at - previous.sent_at > SESSION_GAP
         )
         if new_session or size + length > WINDOW_BYTES:
             result.append(Window(clean_name(m.channel), []))
