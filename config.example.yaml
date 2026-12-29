@@ -1,2 +1,15 @@
-# Copy to config.yaml (gitignored) and fill in your bot token.
+# Copy to config.yaml, which git ignores. Every setting is optional except the token for `llm-discord bot`.
+
+# Bot token. The DISCORD_TOKEN environment variable works too.
 API_TOKEN: "paste-your-discord-bot-token-here"
+
+# What your friends are really called. Left: name or user ID in the export. Two entries
+# with the same name on the right become one person.
+names: {}
+#  xX_ana_Xx: Ana
+#  "184405311681986560": Leo
+
+# Channels that would teach the model nonsense.
+ignore_channels: []
+#  - counting
+#  - bot-spam
