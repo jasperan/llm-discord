@@ -3,10 +3,12 @@
 # Bot token. The DISCORD_TOKEN environment variable works too.
 API_TOKEN: "paste-your-discord-bot-token-here"
 
-# What your friends are really called. Left: name or user ID in the export. Two entries
-# with the same name on the right become one person.
+# What your friends are really called. Left: the name or phone number in the export, or a Discord
+# user ID. Two entries with the same name on the right become one person. With Discord IDs here,
+# /optout also works for people whose messages came from somewhere else, such as WhatsApp.
 names: {}
 #  xX_ana_Xx: Ana
+#  "+34 612 345 678": Ana
 #  "184405311681986560": Leo
 
 # Channels that would teach the model nonsense.

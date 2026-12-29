@@ -24,7 +24,7 @@ Type "higgins, what do you think of my accent?" Enter
 Sleep 1s
 Wait /you\s*$/
 Sleep 3s
-Type "doolittle can you lend me 20 quid" Enter
+Type "doolittle, can you lend me 20 quid" Enter
 Sleep 1s
 Wait /you\s*$/
 Sleep 3s
