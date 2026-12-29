@@ -6,6 +6,7 @@ import random
 import re
 from collections import Counter
 from collections.abc import Iterable
+from itertools import pairwise
 from pathlib import Path
 from statistics import median_low
 
@@ -58,7 +59,7 @@ class StyleClassifier:
 
     def _sum(self, grams: Iterable[str]) -> tuple[float, ...]:
         rows = [self._row(gram) for gram in grams]
-        return tuple(sum(column) for column in zip(*rows)) if rows else (0.0,) * len(self.names)
+        return tuple(sum(column) for column in zip(*rows, strict=True)) if rows else (0.0,) * len(self.names)
 
     def _part(self, text: str) -> tuple[float, ...]:
         total = self._interior.get(text)
@@ -90,7 +91,7 @@ class StyleClassifier:
                 sums[i] += value
         seams = (
             [("^", parts[0][:3])]
-            + [(a[-3:] + "\n", b[:3]) for a, b in zip(parts, parts[1:])]
+            + [(a[-3:] + "\n", b[:3]) for a, b in pairwise(parts)]
             + [(parts[-1][-3:] + "$", "")]
         )
         for left, right in seams:
@@ -102,7 +103,7 @@ class StyleClassifier:
         parts = text.split("\n")
         if len(parts) > 1 and all(len(part) >= 3 for part in parts):
             return self.guess_many(parts)
-        sums = [sum(column) for column in zip(*map(self._row, self._ngrams(text)))]
+        sums = [sum(column) for column in zip(*map(self._row, self._ngrams(text)), strict=True)]
         return self.names[sums.index(max(sums))]
 
 
