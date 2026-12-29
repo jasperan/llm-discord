@@ -19,7 +19,7 @@ CONTEXT = 3  # messages of history per reply. A new chat gives no more, and more
 POOL = 5  # one "ok" can be anybody; five messages together have a voice
 DRAWS = 200  # random groups of POOL replies per person
 COPY_WORDS = 6  # a reply this long that appears word for word in the training data is a copy
-BATCH = 64
+BATCH = 24
 
 
 class StyleClassifier:
@@ -84,14 +84,28 @@ def evaluate(
         with console.status("") as status:
             for i in range(0, len(prompts), BATCH):
                 status.update(f"{label}: reply {i} of {len(prompts)}")
-                for name, text in zip(wanted[i:], local.complete(prompts[i : i + BATCH]), strict=False):
-                    turn = parse(text, name)
-                    texts.append(turn.text if turn else "")
+                texts += map(parse, local.complete(prompts[i : i + BATCH]))
         return texts
 
-    tuned = generate("fine-tuned")
+    # Where the speaker changes: does the model expect the person who really spoke next?
+    changes = [
+        (w, i) for w in held_out for i in range(1, len(w.turns)) if w.turns[i].name != w.turns[i - 1].name
+    ]
+    everybody = [name for name, count in in_training.items() if count >= MIN_MESSAGES]
+
+    def next_speaker() -> float:
+        right = 0
+        with console.status("Guessing who speaks next"):
+            for w, i in changes:
+                others = [n for n in everybody if n != w.turns[i - 1].name]
+                history = prompt(w.channel, w.turns[max(0, i - CONTEXT) : i])
+                scores = local.score(history, [f"<{n}>" for n in others])
+                right += others[scores.index(max(scores))] == w.turns[i].name
+        return right / len(changes)
+
+    tuned, tuned_next = generate("fine-tuned"), next_speaker()
     with local.model.disable_adapter():
-        base = generate("base model")
+        base, base_next = generate("base model"), next_speaker()
     real = [turn.text for _, _, turn in contexts]
 
     classifier = StyleClassifier(t for t in train_turns if t.name in people)
@@ -117,7 +131,14 @@ def evaluate(
 
     columns = {"base": measure(base), "tuned": measure(tuned), "real": measure(real)}
     loss = {"base": info["held_out_loss_before"], "tuned": info["history"][-1]["held_out"]}
-    result = {"replies": len(contexts), "people": sorted(people), "loss": loss, **columns}
+    speaker = {"base": base_next, "tuned": tuned_next}
+    result = {
+        "replies": len(contexts),
+        "people": sorted(people),
+        "loss": loss,
+        "next_speaker": speaker,
+        **columns,
+    }
     (run / "eval.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = ["# Held-out moments: what they said, and what the models say\n"]
@@ -138,6 +159,7 @@ def evaluate(
         ("median words per message", "median_words", "{}"),
     ):
         table.add_row(label, *(form.format(column[key]) for column in columns.values()))
+    table.add_row("next speaker predicted", f"{base_next:.0%}", f"{tuned_next:.0%}", "")
     table.add_row("loss per token", f"{loss['base']:.2f}", f"{loss['tuned']:.2f}", "")
     console.print(table)
     console.print(

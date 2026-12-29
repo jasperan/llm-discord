@@ -28,10 +28,14 @@ class Script:
         self.prompts += prompts
         return [self.completions.pop(0) if self.completions else "" for _ in prompts]
 
+    def score(self, text: str, continuations: list[str]) -> list[float]:
+        return [0.0, *[-1000.0] * (len(continuations) - 1)]  # always the first person
+
 
 @asynccontextmanager
 async def running(server: FakeDiscord, monkeypatch, store: Store, script: Script | None):
     """The real client, connected to the fake server."""
+    monkeypatch.setattr("random.random", lambda: 0.0)  # somebody always chimes in
     monkeypatch.setattr(discord.http.Route, "BASE", f"http://127.0.0.1:{server.port}/api")
     gateway = yarl.URL(f"ws://127.0.0.1:{server.port}/gw")
     monkeypatch.setattr(discord.gateway.DiscordWebSocket, "DEFAULT_GATEWAY", gateway)
@@ -87,7 +91,7 @@ def test_optout_deletes_messages_and_silences_the_voice(store, monkeypatch):
     liza = {**ANA, "global_name": "Liza"}
 
     async def go():
-        script = Script("<Liza> it's me", " tea is ready")
+        script = Script(" tea is ready")
         async with FakeDiscord() as server, running(server, monkeypatch, store, script) as bot:
             await server.slash(liza, "optin")
             await server.wait_for(lambda: server.interaction_replies)
@@ -106,27 +110,27 @@ def test_optout_deletes_messages_and_silences_the_voice(store, monkeypatch):
 
 def test_mention_gets_an_answer_under_the_friends_name(store, monkeypatch):
     async def go():
-        script = Script("<Liza> I'm a good girl, I am\n", "<Mrs Pearce> @everyone sit down", "<Leo> ok")
+        script = Script(" I'm a good girl, I am\n", " @everyone sit down")
         async with FakeDiscord() as server, running(server, monkeypatch, store, script):
             server.messages.append(server.message(ANA, "yesterday's topic"))
             server.next_id(seconds=5 * 3600)
             await server.user_says(ANA, "is https://example.com down")
             await server.user_says(LEO, "<@1> how are you all", **MENTION)
-            await server.wait_for(lambda: len(said(server)) == 2 and len(script.prompts) == 3)
+            await server.wait_for(lambda: len(said(server)) == 2)
             return script.prompts[0], said(server), server.messages[-1]["_allowed_mentions"]
 
     first_prompt, replies, allowed = scenario(go())
-    assert first_prompt == "#general\n<Ana> is down\n<Leo> how are you all\n"
-    assert replies == [("Liza (bot)", "I'm a good girl, I am"), ("Mrs Pearce (bot)", "@everyone sit down")]
+    assert first_prompt == "#general\n<Ana> is down\n<Leo> how are you all\n<Liza>"
+    assert replies == [("Liza (bot)", "I'm a good girl, I am"), ("Liza (bot)", "@everyone sit down")]
     assert allowed == {"parse": []}
 
 
 def test_reply_to_a_voice_continues_with_that_voice(store, monkeypatch):
     async def go():
-        script = Script(" what do you want", "", " Garn!")
+        script = Script(" what do you want", "", "", "", " Garn!")
         async with FakeDiscord() as server, running(server, monkeypatch, store, script):
             await server.user_says(LEO, "<@1> liza, hello", **MENTION)
-            await server.wait_for(lambda: said(server) and len(script.prompts) == 2)
+            await server.wait_for(lambda: said(server) and len(script.prompts) == 4)
             voice = server.messages[-1]
             await server.user_says(
                 LEO,
@@ -136,7 +140,7 @@ def test_reply_to_a_voice_continues_with_that_voice(store, monkeypatch):
                 referenced_message=voice,
             )
             await server.wait_for(lambda: len(said(server)) == 2)
-            return script.prompts[2], said(server)
+            return script.prompts[4], said(server)
 
     prompt, replies = scenario(go())
     assert prompt == "#general\n<Leo> liza, hello\n<Liza> what do you want\n<Leo> nothing\n<Liza>"
@@ -145,17 +149,17 @@ def test_reply_to_a_voice_continues_with_that_voice(store, monkeypatch):
 
 def test_without_webhook_permission_the_name_goes_in_the_text(store, monkeypatch):
     async def go():
-        script = Script(" yes", "", "<Liza> still here")
+        script = Script(" yes", "", "", "", " still here")
         async with FakeDiscord(webhooks_allowed=False) as server, running(server, monkeypatch, store, script):
             await server.user_says(LEO, "<@1> liza?", **MENTION)
-            await server.wait_for(lambda: said(server) and len(script.prompts) == 2)
+            await server.wait_for(lambda: said(server) and len(script.prompts) == 4)
             await server.user_says(LEO, "<@1> and now", **MENTION)
             await server.wait_for(lambda: len(said(server)) == 2)
-            return script.prompts[2], said(server)
+            return script.prompts[4], said(server)
 
     prompt, replies = scenario(go())
     assert replies[0] == ("groupbot", "**Liza (bot):** yes")
-    assert prompt.endswith("<Leo> liza?\n<Liza> yes\n<Leo> and now\n")
+    assert prompt.endswith("<Leo> liza?\n<Liza> yes\n<Leo> and now\n<Liza>")
 
 
 def test_ask_command(store, monkeypatch):

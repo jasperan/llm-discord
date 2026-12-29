@@ -128,10 +128,7 @@ def render(channel: str, turns: Iterable[Turn]) -> str:
 
 
 def prompt(channel: str, history: list[Turn], speaker: str | None = None) -> str:
-    """The transcript so far, cut to the newest messages, ready for the next one.
-
-    With `speaker` the model continues as that person; without it the model also picks who talks.
-    """
+    """The transcript so far, cut to the newest messages. With `speaker`, ready for their message."""
     kept: list[Turn] = []
     size = 0
     for turn in reversed(history):
@@ -142,12 +139,6 @@ def prompt(channel: str, history: list[Turn], speaker: str | None = None) -> str
     return render(channel, reversed(kept)) + (f"<{speaker}>" if speaker else "")
 
 
-def parse(completion: str, speaker: str | None = None) -> Turn | None:
-    """Read one generated message. None when the model produced something else."""
-    if speaker is None:
-        match = re.match(r"<([^<>\n]+)>", completion)
-        if not match:
-            return None
-        speaker, completion = match[1], completion[match.end() :]
-    text = "\n".join(line.strip() for line in completion.split("\n<")[0].split("\n")).strip()
-    return Turn(speaker, text) if text else None
+def parse(completion: str) -> str:
+    """The message in a completion of `prompt(..., speaker)`, up to where the next person starts."""
+    return "\n".join(line.strip() for line in completion.split("\n<")[0].split("\n")).strip()

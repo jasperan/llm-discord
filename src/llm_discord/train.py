@@ -4,6 +4,7 @@ import json
 import math
 import random
 import time
+import warnings
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
@@ -19,7 +20,10 @@ from transformers.utils import logging as hf_logging
 from . import UserError, load_run
 from .transcript import Window, render
 
+warnings.filterwarnings("ignore", module="triton")  # a notice for compiler authors
+
 MAX_TOKENS = 1024  # per forward pass
+TARGET_TOKENS = 150_000  # small chats are read up to 6 times, big ones 3 times
 BATCH_TOKENS = 2048  # per optimizer step
 MAX_CUT = 30  # messages; most cuts are much shorter
 
@@ -27,7 +31,7 @@ MAX_CUT = 30  # messages; most cuts are much shorter
 @dataclass
 class Settings:
     base: str = "Qwen/Qwen3-4B-Base"
-    epochs: int = 4
+    epochs: int | None = None  # None: enough to read TARGET_TOKENS
     learning_rate: float = 2e-4
     rank: int = 16
     seed: int = 0
@@ -112,8 +116,15 @@ def train(
         texts = [tokenizer(render(*w), return_tensors="pt").input_ids[0, :MAX_TOKENS] for w in items]
         return list(batches([ids.to(device) for ids in texts], tokenizer.pad_token_id))
 
-    # Cut every epoch's examples up front: the schedule needs the total size.
-    epochs = [encode(c for w in train_windows for c in cut(w, rng)) for _ in range(settings.epochs)]
+    def epoch_examples() -> list[tuple[dict, int]]:
+        return encode(c for w in train_windows for c in cut(w, rng))
+
+    # Every epoch is cut up front: the learning rate schedule needs the total size.
+    epochs = [epoch_examples()]
+    epoch_tokens = sum(size for _, size in epochs[0])
+    if settings.epochs is None:
+        settings.epochs = min(6, max(3, math.ceil(TARGET_TOKENS / epoch_tokens)))
+    epochs += [epoch_examples() for _ in range(settings.epochs - 1)]
     validation = encode(held_out)
     base_loss = mean_loss(model, validation)
 
@@ -143,7 +154,7 @@ def train(
 
     console.print(
         f"[bold]{settings.base}[/] on {device}, {len(train_windows)} conversations "
-        f"({sum(size for _, size in epochs[0]):,} tokens), {len(held_out)} held out"
+        f"({epoch_tokens:,} tokens), {len(held_out)} held out"
     )
     if device == "cpu":
         console.print("[yellow]No GPU found.[/] This works on a CPU but takes hours, even for a small model.")

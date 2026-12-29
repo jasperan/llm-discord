@@ -1,6 +1,7 @@
 """The trained group: who is in it, who talks next, and what they say."""
 
 import json
+import math
 import random
 import re
 import urllib.error
@@ -16,11 +17,15 @@ STOP = "\n<"
 MAX_NEW_TOKENS = 200
 TEMPERATURE = 0.9
 TOP_P = 0.95
+CHIME_IN = 0.35  # chance that somebody else reacts too
 MIN_MESSAGES = 20  # rarer names appear in the history but never get a voice
 
 
 class Backend(Protocol):
     def complete(self, prompts: list[str]) -> list[str]: ...
+
+    def score(self, text: str, continuations: list[str]) -> list[float] | None:
+        """Log-probability of each continuation, or None when the backend cannot tell."""
 
 
 class Local:
@@ -59,6 +64,16 @@ class Local:
         new = output[:, inputs.input_ids.shape[1] :]
         return self.tokenizer.batch_decode(new, skip_special_tokens=True)
 
+    def score(self, text: str, continuations: list[str]) -> list[float]:
+        start = len(self.tokenizer(text).input_ids)
+        rows = [self.tokenizer(text + c, return_tensors="pt").input_ids[0] for c in continuations]
+        ids = self.torch.nn.utils.rnn.pad_sequence(rows, batch_first=True).to(self.model.device)
+        with self.torch.inference_mode():
+            # Padding is on the right and attention looks left, so it needs no mask.
+            logits = self.model(input_ids=ids).logits[:, start - 1 : -1].float()
+        chances = logits.log_softmax(-1).gather(-1, ids[:, start:, None])[..., 0]
+        return [chances[i, : len(row) - start].sum().item() for i, row in enumerate(rows)]
+
 
 class Endpoint:
     """An OpenAI-compatible /v1/completions server, such as llama-server, vLLM or Ollama."""
@@ -69,6 +84,9 @@ class Endpoint:
 
     def complete(self, prompts: list[str]) -> list[str]:
         return [self._one(p) for p in prompts]
+
+    def score(self, text: str, continuations: list[str]) -> None:
+        return None  # the completions API has no portable way to ask
 
     def _one(self, text: str) -> str:
         body = {
@@ -93,6 +111,7 @@ class Group:
     def __init__(self, people: dict[str, int], channel: str, backend: Backend):
         """`people` maps names to how many messages they have in the training data."""
         self.people = {n: c for n, c in people.items() if c >= MIN_MESSAGES} or people
+        self.script_line = re.compile(rf"(?:^|\s)(?:{'|'.join(map(re.escape, people))}): ")
         self.channel = channel
         self.backend = backend
 
@@ -110,17 +129,25 @@ class Group:
                 return name
         return None
 
+    def pick(self, history: list[Turn], people: list[str], channel: str | None = None) -> str:
+        """Who talks next, drawn from what the model expects (or from how much everybody talks)."""
+        scores = self.backend.score(prompt(channel or self.channel, history), [f"<{n}>" for n in people])
+        if scores is None:
+            weights = [self.people[n] for n in people]
+        else:
+            weights = [math.exp(s - max(scores)) for s in scores]
+        return random.choices(people, weights)[0]
+
     def say(self, history: list[Turn], speaker: str, channel: str | None = None) -> Turn | None:
         """One message from a given person."""
         text = prompt(channel or self.channel, history, speaker)
         for _ in range(3):
-            if turn := parse(self.backend.complete([text])[0], speaker):
-                return turn
+            message = parse(self.backend.complete([text])[0])
+            # Now and then the model slips into script style: "yes. Liza: no. Higgins: quiet!"
+            message = self.script_line.split(message)[0].strip()
+            if message:
+                return Turn(speaker, message)
         return None
-
-    def next(self, history: list[Turn], channel: str | None = None) -> Turn | None:
-        """One message from whoever the model thinks talks next. None if it wrote no valid message."""
-        return parse(self.backend.complete([prompt(channel or self.channel, history)])[0])
 
     def reply(
         self,
@@ -128,26 +155,29 @@ class Group:
         channel: str | None = None,
         speaker: str | None = None,
         people: Collection[str] | None = None,
+        chime_in: float = CHIME_IN,
         limit: int = 3,
     ) -> Iterator[Turn]:
         """Yield the group's reaction to the last message: at least one message, at most `limit`.
 
-        The first comes from `speaker`, or from the person the last message starts with. After
-        that the model decides who talks, and when it is the human's turn again. `people`
-        restricts who may speak. Nobody gets an answer from their own double unless they ask for it.
+        The first comes from `speaker`, from the person the last message starts with, or from
+        whoever the model picks. After each one, somebody adds another with probability `chime_in`.
+        `people` restricts who may speak. Nobody hears from their own double unless they ask for it.
         """
         history = list(history)
         people = list(self.people if people is None else people)
-        if speaker is None and history:
-            speaker = self.addressed(history[-1].text, people)
         if history:
-            people = [n for n in people if n != history[-1].name]
-        turn = self.say(history, speaker, channel) if speaker else self.next(history, channel)
-        if not speaker and people and (turn is None or turn.name not in people):
-            speaker = random.choices(people, [self.people[n] for n in people])[0]
+            speaker = speaker or self.addressed(history[-1].text, people)
+            people = [n for n in people if n != history[-1].name] if len(people) > 1 else people
+        for i in range(limit):
+            if i and (not people or random.random() >= chime_in):
+                return
+            if i or not speaker:
+                if not people:
+                    return
+                speaker = self.pick(history, people, channel)
             turn = self.say(history, speaker, channel)
-        while turn and (turn.name in people or turn.name == speaker):
+            if turn is None:
+                return
             yield turn
             history.append(turn)
-            limit -= 1
-            turn = self.next(history, channel) if limit else None

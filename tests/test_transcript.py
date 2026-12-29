@@ -52,13 +52,12 @@ def test_names_cannot_break_the_format():
 @pytest.mark.parametrize("text", ["hi", "a\nb", "a\n<Bob> not bob", "<3", "ends with >"])
 def test_render_and_parse_round_trip(text):
     log = render("general", [Turn("Ana", text), Turn("Bob", "next")])
-    assert parse(log.split("\n", 1)[1]) == Turn("Ana", text)
+    assert parse(log.removeprefix("#general\n<Ana>")) == text
 
 
-def test_parse_rejects_what_is_not_a_message():
-    assert parse("no name here") is None
-    assert parse("<Ana>   \n<Bob> hi") is None
-    assert parse(" hey\n<Bob> hi", "Ana") == Turn("Ana", "hey")
+def test_parse_stops_at_the_next_person():
+    assert parse(" hey\n<Bob> hi") == "hey"
+    assert parse("   \n<Bob> hi") == ""
 
 
 def test_silence_and_channels_separate_conversations():

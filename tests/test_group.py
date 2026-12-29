@@ -11,13 +11,20 @@ from llm_discord.transcript import Turn
 
 
 class Script:
-    def __init__(self, *completions):
+    """A model that writes prepared messages, and expects one person to talk next."""
+
+    def __init__(self, *completions, next_speaker=None):
         self.completions = list(completions)
+        self.next_speaker = next_speaker
         self.prompts = []
 
     def complete(self, prompts):
         self.prompts += prompts
         return [self.completions.pop(0) for _ in prompts]
+
+    def score(self, text, continuations):
+        if self.next_speaker:
+            return [0.0 if c == f"<{self.next_speaker}>" else -1000.0 for c in continuations]
 
 
 PEOPLE = {"Mrs Higgins": 50, "Higgins": 90, "Liza": 70, "Passer-by": 2}
@@ -32,36 +39,42 @@ def test_starting_with_a_name_picks_the_speaker():
     assert group.addressed("passer-by: hi", group.people) is None  # too few messages for a voice
 
 
-def test_group_talks_until_the_model_gives_the_human_a_turn():
-    script = Script("<Liza> hi\n", "<Higgins> what now", "<you> nothing")
-    assert list(Group(PEOPLE, "g", script).reply(ME)) == [Turn("Liza", "hi"), Turn("Higgins", "what now")]
-    assert script.prompts[2] == "#g\n<you> hello\n<Liza> hi\n<Higgins> what now\n"
+def test_the_model_picks_who_answers():
+    script = Script(" what now", next_speaker="Higgins")
+    assert list(Group(PEOPLE, "g", script).reply(ME, chime_in=0)) == [Turn("Higgins", "what now")]
+    assert script.prompts == ["#g\n<you> hello\n<Higgins>"]
 
 
-def test_group_never_talks_forever():
-    script = Script(*["<Liza> and another thing"] * 9)
-    assert len(list(Group(PEOPLE, "g", script).reply(ME, limit=3))) == 3
-    assert len(script.prompts) == 3
-
-
-def test_somebody_answers_even_when_the_model_picks_the_human():
-    script = Script("<you> hello?", " yes yes", "")
-    [turn] = Group(PEOPLE, "g", script).reply(ME, people=["Higgins"])
-    assert turn == Turn("Higgins", "yes yes")
+def test_others_chime_in_up_to_the_limit():
+    script = Script(" one", " two", " three", next_speaker="Liza")
+    turns = list(Group(PEOPLE, "g", script).reply(ME, chime_in=1, limit=3))
+    assert [t.text for t in turns] == ["one", "two", "three"]
+    assert script.prompts[2] == "#g\n<you> hello\n<Liza> one\n<Liza> two\n<Liza>"
 
 
 def test_a_silenced_person_never_speaks():
-    script = Script("<Liza> hi", " good morning", "<Liza> hi")
-    turns = list(Group(PEOPLE, "g", script).reply([Turn("you", "liza?")], people=["Higgins"]))
+    script = Script(" good morning", next_speaker="Liza")
+    turns = list(Group(PEOPLE, "g", script).reply([Turn("you", "liza?")], people=["Higgins"], chime_in=0))
     assert turns == [Turn("Higgins", "good morning")]
 
 
-def test_nobody_talks_to_their_own_double_unless_asked():
-    me = [Turn("Liza", "hello")]
-    script = Script("<Liza> hello me", " yes?", "<Liza> bye")
-    assert [t.name for t in Group({"Liza": 50, "Higgins": 50}, "g", script).reply(me)] == ["Higgins"]
-    script = Script(" Garn", "")
-    assert [t.name for t in Group(PEOPLE, "g", script).reply([Turn("Liza", "liza?")])] == ["Liza"]
+def test_nobody_hears_from_their_own_double_unless_they_ask():
+    group = Group({"Liza": 50, "Higgins": 50}, "g", Script(*[" hm"] * 60, next_speaker="Liza"))
+    assert {t.name for _ in range(20) for t in group.reply([Turn("Liza", "hello")])} == {"Higgins"}
+    [turn] = group.reply([Turn("Liza", "liza?")], chime_in=0)
+    assert turn.name == "Liza"
+
+
+def test_script_style_is_cut_off():
+    script = Script(" You're a nuisance. Liza: Garn! Higgins: Quiet!")
+    turns = list(Group(PEOPLE, "g", script).reply([Turn("you", "higgins: my accent?")], chime_in=0))
+    assert turns == [Turn("Higgins", "You're a nuisance.")]
+
+
+def test_without_scores_talkative_people_answer_more():
+    group = Group({"Liza": 900, "Higgins": 100}, "g", Script())
+    picks = [group.pick(ME, ["Liza", "Higgins"]) for _ in range(300)]
+    assert 200 < picks.count("Liza") < 300
 
 
 def test_endpoint_speaks_the_completions_api():

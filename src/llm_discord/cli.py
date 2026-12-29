@@ -106,21 +106,18 @@ def _needs_gpu_extra(error: ImportError) -> UserError:
 
 def cmd_train(args: argparse.Namespace) -> None:
     train_windows, held_out = split(load_windows(args))
+    if logged := sum(m.source == "bot" for m in Store(args.db).messages()):
+        console.print(
+            f"[yellow]Note:[/] {logged:,} messages were logged through the Discord API. Discord's Developer "
+            "Policy does not allow training on them without Discord's express permission."
+        )
     try:
-        import torch
-
         from .train import Settings, train
     except ImportError as error:
         raise _needs_gpu_extra(error) from error
     settings = Settings(args.base, args.epochs, args.learning_rate, args.rank)
     out = args.out or Path("runs") / datetime.now().strftime("%Y%m%d-%H%M%S")
-    try:
-        train(train_windows, held_out, settings, out, console)
-    except torch.OutOfMemoryError as error:
-        raise UserError(
-            "The GPU ran out of memory. Close other GPU programs, or pick a smaller base model: "
-            "--base Qwen/Qwen3-1.7B-Base or --base Qwen/Qwen3-0.6B-Base"
-        ) from error
+    train(train_windows, held_out, settings, out, console)
     console.print(f"Talk to them: [bold]llm-discord chat {out}[/]")
 
 
@@ -143,24 +140,30 @@ def cmd_chat(args: argparse.Namespace) -> None:
         group = Group.load(args.run, args.endpoint, args.endpoint_model)
     colors = {name: COLORS[i % len(COLORS)] for i, name in enumerate(group.people)}
     console.print(f"[bold]#{escape(group.channel)}[/] with {escape(', '.join(group.people))}")
-    console.print("[dim]Start with a name to ask one person. Enter lets them talk. Ctrl-D leaves.[/]\n")
+    console.print("[dim]Start with a name to ask one person. Enter lets them talk. Ctrl-D leaves.[/]")
+    width = max(map(len, [args.name, *group.people]))
     history: list[Turn] = []
     while True:
         try:
-            text = console.input(f"[bold]{escape(args.name)}[/]  ").strip()
+            text = console.input(f"\n[bold]{escape(args.name):>{width}}[/]  ").strip()
         except EOFError:
             console.print()
             return
         if text:
             history.append(Turn(args.name, text))
-        replies = group.reply(history)
+        # An empty line means "go on without me", so then somebody always does.
+        replies = group.reply(history) if text else group.reply(history, chime_in=1)
         while True:
             with console.status("", spinner="simpleDots"):
                 turn = next(replies, None)
             if turn is None:
                 break
             history.append(turn)
-            console.print(f"[bold {colors[turn.name]}]{escape(turn.name)}[/]  {escape(turn.text)}")
+            line = Table.grid(padding=(0, 2))
+            line.add_column(width=width, justify="right", style=f"bold {colors[turn.name]}")
+            line.add_column()
+            line.add_row(escape(turn.name), escape(turn.text))
+            console.print(line)
 
 
 def cmd_bot(args: argparse.Namespace) -> None:
@@ -214,7 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser("train", help="fine-tune a LoRA adapter")
     p.add_argument("--out", type=Path, help="where to write the run (default: runs/<time>)")
     p.add_argument("--base", default="Qwen/Qwen3-4B-Base", help="base model on Hugging Face, or a folder")
-    p.add_argument("--epochs", type=positive, default=4)
+    p.add_argument("--epochs", type=positive, help="default: 3 to 6, more for small chats")
     p.add_argument("--learning-rate", type=float, default=2e-4)
     p.add_argument("--rank", type=positive, default=16, help="LoRA rank")
     p.set_defaults(run_command=cmd_train)
@@ -250,13 +253,24 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def fail(message: str) -> None:
+    Console(stderr=True, highlight=False).print(f"[red]error:[/] {escape(message)}", soft_wrap=True)
+    sys.exit(1)
+
+
 def main() -> None:
     args = build_parser().parse_args()
     try:
         args.run_command(args)
     except UserError as error:
-        Console(stderr=True, highlight=False).print(f"[red]error:[/] {escape(str(error))}", soft_wrap=True)
-        sys.exit(1)
+        fail(str(error))
+    except RuntimeError as error:
+        if type(error).__name__ != "OutOfMemoryError":  # torch's, which may not be installed
+            raise
+        fail(
+            "The GPU ran out of memory. Close other programs that use it (see nvidia-smi), or train a "
+            "smaller model: --base Qwen/Qwen3-1.7B-Base or --base Qwen/Qwen3-0.6B-Base"
+        )
     except KeyboardInterrupt:
         console.print()
         sys.exit(130)
