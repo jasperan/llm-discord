@@ -36,6 +36,7 @@ class Local:
         try:
             import torch
             from peft import PeftModel
+            from transformers import StoppingCriteriaList, StopStringCriteria
 
             from .train import load_base
         except ImportError as error:
@@ -47,6 +48,8 @@ class Local:
         model, self.tokenizer = load_base(base)
         self.tokenizer.padding_side = "left"
         self.model = PeftModel.from_pretrained(model, run).eval()
+        self.stop = StopStringCriteria(self.tokenizer, [STOP])
+        self.stopping_criteria = StoppingCriteriaList([self.stop])
 
     def complete(self, prompts: list[str]) -> list[str]:
         inputs = self.tokenizer(prompts, return_tensors="pt", padding=True).to(self.model.device)
@@ -58,17 +61,39 @@ class Local:
                 top_p=TOP_P,
                 top_k=0,
                 max_new_tokens=MAX_NEW_TOKENS,
-                stop_strings=[STOP],
-                tokenizer=self.tokenizer,
+                stopping_criteria=self.stopping_criteria,
                 pad_token_id=self.tokenizer.pad_token_id,
             )
         new = output[:, inputs.input_ids.shape[1] :]
         return self.tokenizer.batch_decode(new, skip_special_tokens=True)
 
     def score(self, text: str, continuations: list[str]) -> list[float]:
-        start = len(self.tokenizer(text).input_ids)
-        rows = [self.tokenizer(text + c, return_tensors="pt").input_ids[0] for c in continuations]
-        ids = self.torch.nn.utils.rnn.pad_sequence(rows, batch_first=True).to(self.model.device)
+        prefix = self.tokenizer(text).input_ids
+        start = len(prefix)
+        rows = [self.tokenizer(text + c).input_ids for c in continuations]
+        if not all(row[:start] == prefix for row in rows):
+            return self._score_full(rows, start)
+        tails = [self.torch.tensor(row[start:], device=self.model.device) for row in rows]
+        padded = self.torch.nn.utils.rnn.pad_sequence(tails, batch_first=True)
+        with self.torch.inference_mode():
+            out = self.model(
+                input_ids=self.torch.tensor([prefix], device=self.model.device),
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            cache = out.past_key_values
+            logits = out.logits.expand(len(continuations), -1, -1)
+            cache.batch_repeat_interleave(len(continuations))
+            if padded.shape[1] > 1:
+                rest = self.model(input_ids=padded[:, :-1], cache=cache).logits
+                logits = self.torch.cat([logits, rest], 1)
+            chances = logits.float().log_softmax(-1).gather(-1, padded[..., None])[..., 0]
+        return [chances[i, : len(tail)].sum().item() for i, tail in enumerate(tails)]
+
+    def _score_full(self, rows: list[list[int]], start: int) -> list[float]:
+        ids = self.torch.nn.utils.rnn.pad_sequence(
+            [self.torch.tensor(row) for row in rows], batch_first=True
+        ).to(self.model.device)
         with self.torch.inference_mode():
             # Padding is on the right and attention looks left, so it needs no mask.
             logits = self.model(input_ids=ids).logits[:, start - 1 : -1].float()
@@ -101,9 +126,16 @@ class Endpoint:
         request = urllib.request.Request(
             self.url, json.dumps(body).encode(), {"Content-Type": "application/json"}
         )
-        try:
+
+        def ask() -> str:
             with urllib.request.urlopen(request, timeout=120) as response:
                 return json.load(response)["choices"][0]["text"]
+
+        try:
+            try:
+                return ask()
+            except (ConnectionError, http.client.IncompleteRead):
+                return ask()
         except urllib.error.HTTPError as error:
             detail = error.read(300).decode(errors="replace").strip()
             raise UserError(f"{self.url} answered {error.code}: {detail or error.reason}") from error
@@ -149,6 +181,8 @@ class Group:
 
     def pick(self, history: list[Turn], people: list[str], channel: str | None = None) -> str:
         """Who talks next, drawn from what the model expects (or from how much everybody talks)."""
+        if len(people) == 1:
+            return people[0]
         scores = self.backend.score(prompt(channel or self.channel, history), [f"<{n}>" for n in people])
         if scores is None:
             weights = [self.people[n] for n in people]
