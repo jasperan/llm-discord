@@ -1,11 +1,14 @@
- #LLM Hands-On
+# LLM hands-on (July 2023)
+
+> This is a record of a 2023 workshop. The tools it uses (text-generation-webui, LLaMA 1, conda) have changed since, and
+> the commands may not run as written. To train on your own chat today, use the [main README](../README.md).
 
 These are the resources we will see today.
 
 [Example Medical Dataset](https://github.com/abachaa/MedQuAD)
 
 - Issue: dataset is in XML format
-- Solution: build [a parser](../medquad/parse_xml.py) before anything
+- Solution: build [a parser](medquad.py) before anything
 
 ## Current Problem (July 2023)
 
