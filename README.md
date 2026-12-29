@@ -1,62 +1,177 @@
 # llm-discord
 
-Fine-tune an LLM to create a Discord bot that behaves like your friends.
+Fine-tune a small language model on your group chat, then run it as a Discord bot that talks like your friends.
+Everything happens on your own machine.
 
-The repo has three parts:
+![Talking to the demo model in the terminal](docs/chat.gif)
 
-1. **`discord_bot.py`**: a Discord bot that logs every message it can see to a local SQLite database (`messages.db`).
-2. **Dataset scripts**: turn those messages (or public medical Q&A datasets) into JSON you can fine-tune on.
-3. **[`hands-on/`](hands-on/guide.md)**: a walkthrough of LoRA fine-tuning with text-generation-webui, plus a [low-VRAM guide](hands-on/run_low_vram.md) (written July 2023, so upstream tools have changed since).
+*An unedited recording of the demo model. It was trained for a few minutes on 1,118 messages from Bernard Shaw's
+Pygmalion, laid out as a group chat. Nobody in 1913 played Minecraft, but they have opinions about it.*
 
-## Quick start
+One model learns the whole group: how each person writes, and who speaks up when. You mention the bot, somebody
+answers, and sometimes somebody else joins in.
 
-Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 for you if needed.
+## Try it with the demo chat
+
+You need [uv](https://docs.astral.sh/uv/) and an NVIDIA GPU with 12 GB of memory ([less is fine](#which-gpu) with a
+smaller model). The first run downloads the base model, about 8 GB.
 
 ```bash
 git clone https://github.com/jasperan/llm-discord.git
 cd llm-discord
-uv sync
-cp config.example.yaml config.yaml   # then paste your bot token into it
-uv run discord_bot.py
+uv sync --extra gpu
+source .venv/bin/activate
+
+llm-discord import examples/pygmalion/pygmalion.json
+llm-discord train --out runs/demo       # about 4 minutes on an NVIDIA A10
+llm-discord chat runs/demo
 ```
 
-Bot setup in the [Discord Developer Portal](https://discord.com/developers/applications):
+## Use your own chat
 
-- Create an application, add a bot, and copy its token into `config.yaml` as `API_TOKEN`. `config.yaml` is gitignored, so don't commit your token.
-- Under **Bot → Privileged Gateway Intents**, enable **Presence**, **Server Members** and **Message Content**. The bot requests all intents, and it fails to connect if these are off.
-- Invite the bot to your server with permission to read messages and message history.
+> [!IMPORTANT]
+> **Ask your friends first.** This makes a machine imitate them. Also know the rule on Discord data: its
+> [Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy) says
+> "Do not use message content obtained through the APIs to train machine learning or AI models (including large
+> language models) unless express permission is granted by Discord." That covers messages this bot logs and exports
+> made with DiscordChatExporter. Your own data package, and WhatsApp or Telegram exports, do not come from that API.
 
-Each message the bot sees is printed to the console and appended to the `messages` table (`author`, `content`) in `messages.db`.
+**1. Import.** The format is detected. Import as many files as you like; importing one again adds only what is new.
 
-## Build a fine-tuning dataset from your messages
+| Source | What to pass to `llm-discord import` |
+|---|---|
+| WhatsApp: Chat > More > Export chat, without media | the `.txt` file |
+| Telegram Desktop: Export chat history, as JSON | `result.json` |
+| Discord data package: Settings > Data & Privacy > Request Data | the unzipped folder (only holds your own messages) |
+| [DiscordChatExporter](https://github.com/Tyrrrz/DiscordChatExporter), as JSON | the `.json` files |
+| Anything else | `.jsonl` with `author` and `content`, optionally `timestamp`, `channel` |
+
+**2. Check.** `llm-discord stats` shows who is in there. If people go by odd usernames, or a counting channel would teach
+the model to count, copy `config.example.yaml` to `config.yaml` and set `names` and `ignore_channels`.
+
+**3. Train and listen.**
 
 ```bash
-uv run --with pandas compose_llm.py
+llm-discord train --out runs/friends
+llm-discord eval runs/friends     # real replies next to generated ones, in runs/friends/samples.md
+llm-discord chat runs/friends
 ```
 
-The script reads `messages.db`, removes duplicate and empty messages, and writes:
+Links and bot commands are removed before training. Email addresses, phone numbers, card numbers and tokens are masked.
+The masking works by pattern and will miss things such as street addresses, so treat the trained model as if it were the
+chat log: share it with the group, not with the world.
 
-- `messages.csv`, the cleaned messages;
-- `output.json`, a list of `{"question": <message n-1>, "response": <message n>}` pairs.
+## Put it in Discord
 
-## Medical datasets (optional)
+1. In the [Developer Portal](https://discord.com/developers/applications), create an application. Under **Bot**, copy the
+   token and turn on **Message Content Intent**.
+2. Under **OAuth2 > URL Generator**, tick `bot` and `applications.commands`, then the permissions View Channels, Send
+   Messages, Read Message History and Manage Webhooks. Open the generated URL to invite the bot.
+3. Put the token in `config.yaml` (`cp config.example.yaml config.yaml`) and start it:
 
-These scripts were used to build an example dataset for the hands-on session. They need extra packages, which `uv run --with` pulls in without touching the project environment.
+```bash
+llm-discord bot runs/friends
+```
 
-- **[MedQuAD](https://github.com/abachaa/MedQuAD)** (XML) to Alpaca-style JSON (`instruction` / `input` / `output`):
+| In Discord | What happens |
+|---|---|
+| `@bot anyone up for a game?` | The model picks who answers; sometimes others join in |
+| `@bot liza, what do you think?` | Liza answers |
+| Reply to one of its messages | That person continues |
+| `/ask` | The same with a menu of names |
+| `/optin` | The bot starts saving your messages, for the next training run |
+| `/optout` | It deletes your saved messages and never speaks as you again |
 
-  ```bash
-  git clone https://github.com/abachaa/MedQuAD.git
-  uv run --with beautifulsoup4 --with lxml medquad/parse_xml.py MedQuAD   # writes output_<folder>.json
-  uv run medquad/compose_json.py                                           # merges them into unique_file.json
-  ```
+Each answer appears under the friend's name with "(bot)" after it, posted through a webhook. Without the Manage Webhooks
+permission the bot posts under its own name instead. It never pings anyone. To answer, it reads the last 30 messages of the
+channel, including those of people who did not opt in; it does not save them.
 
-- **[Medical Question Pairs](https://github.com/curai/medical-question-pair-dataset)**: put `mqp.csv` in the repo root, then run:
+`llm-discord bot` without a run only logs the people who opted in.
 
-  ```bash
-  uv run --with pandas create_new_question_jsonl.py   # writes medical.jsonl, one {"question": ...} per line
-  ```
+`/optout` cannot make a trained model forget. Train again after somebody leaves.
 
-## License
+## Which GPU
 
-[GPL-3.0](LICENSE)
+Measured on an NVIDIA A10 with the demo chat (27,000 tokens). "Fits" was tested by capping the memory available to the
+training process.
+
+| Base model | Fits a card with | Training | Author recognised: base model | fine-tuned | real messages |
+|---|---:|---:|---:|---:|---:|
+| `Qwen/Qwen3-4B-Base` (default) | 12 GB | 4 min | 33% | 69% | 75% |
+| `Qwen/Qwen3-1.7B-Base` | 8 GB | 2 min | 31% | 47% | 75% |
+| `Qwen/Qwen3-0.6B-Base` | 4 GB | 2 min | 30% | 30% | 75% |
+
+Choose one with `--base`. Any causal base model on Hugging Face should work, but only these three were tested.
+
+**Author recognised** is the main number in `llm-discord eval`. The model writes replies for conversations it has never
+seen. A small classifier, trained on the real messages, then guesses who wrote each set of five. Guessing at random is
+right 20% of the time here. Repeated runs differed by up to 10 points. The smallest model does not pick up the voices
+from a chat of this size, although it does learn who tends to speak next. Two warnings about this demo: the base model has
+almost certainly read Pygmalion before, and 1,253 messages is a tiny chat.
+
+The eval also prints loss, which can get *worse* on a small chat while the voices get better. That is the model becoming
+surer of itself than the evidence allows. Read `samples.md` before you believe either number, and use `--epochs` to go
+back a step if the replies stop making sense.
+
+## Run the bot without a GPU
+
+Merge the adapter into the base model, convert it with [llama.cpp](https://github.com/ggml-org/llama.cpp), and point the
+bot at its server. The bot itself then needs no GPU packages (`uv sync` without the extra).
+
+```bash
+llm-discord export runs/friends merged/
+python llama.cpp/convert_hf_to_gguf.py merged/ --outfile friends.gguf --outtype q8_0
+llama-server -m friends.gguf --port 8080
+
+llm-discord bot runs/friends --endpoint http://localhost:8080/v1
+```
+
+`chat` takes `--endpoint` too. Any server with an OpenAI-style `/v1/completions` route will do. That API cannot score
+names, so here the friends answer in proportion to how much they write.
+
+## How it works
+
+The chat is cut into conversations at every silence of four hours, and written as an IRC-style log. Base models have
+seen plenty of those.
+
+```text
+#wimpole-street
+<Liza> Well, why won't he speak sensible to me?
+<Higgins> Come back to business. How much do you propose to pay me for the lessons?
+<Mrs Pearce>
+```
+
+Training is a rank-16 LoRA on that text. Nothing marks one person as "the assistant", so a single model holds every
+friend: end the prompt with `<Mrs Pearce>` and it writes her message. To choose who answers, it scores every friend's name as the
+next line and draws one. In held-out conversations its first choice was right 66% of the time, against 62% for the base
+model. Whether a second person chimes in is a plain dice roll (35%).
+
+Every epoch cuts the conversations at new random places, mostly into short pieces. In a long example the earlier lines
+already show how everybody writes, and the model gets lazy: it copies the style from there instead of learning which voice
+belongs to which name.
+
+`llm-discord dataset` writes this text to JSONL, if you want to read it or train with something else. The
+[source](src/llm_discord) is about 1,500 lines, one file per step.
+
+## Limits
+
+- It learns how your friends talk, not what they know or did. It makes things up, in their voice.
+- It has no memory beyond the last messages of the channel.
+- The bot is tested against [a stand-in for Discord](tests/fake_discord.py), with the real discord.py client.
+- Apple GPUs are selected when present, but nobody has tested that.
+
+## Development
+
+```bash
+uv sync --extra gpu
+uv run ruff check . && uv run ruff format --check . && uv run pytest
+```
+
+The tests train a tiny random model on the CPU, from import to export. [CHANGELOG.md](CHANGELOG.md) explains how to move from
+the scripts this repo had before 1.0. [`hands-on/`](hands-on/guide.md) is the 2023 workshop it grew out of.
+
+Earlier work on the same idea: [Robo Boys](https://www.izzy.co/blogs/robo-boys) by Izzy Miller, and
+[Train On Your Groupchat](https://www.brimtown.com/train-on-your-groupchat) by Tim Brown.
+
+[GPL-3.0](LICENSE). Pygmalion is from [Project Gutenberg](https://www.gutenberg.org/ebooks/3825) and in the public domain in
+the United States.
