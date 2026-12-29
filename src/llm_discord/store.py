@@ -89,7 +89,7 @@ class Store:
             self.db.executemany(
                 "INSERT OR IGNORE INTO messages SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?"
                 " WHERE NOT EXISTS (SELECT 1 FROM refusals WHERE author_id = ?)",
-                ((row := _message_row(m)) + (m.author_id,) for m in messages),
+                ((*_message_row(m), m.author_id) for m in messages),
             )
         return self.db.total_changes - before
 
