@@ -3,8 +3,10 @@
 import json
 import math
 import random
+import re
 from collections import Counter
 from collections.abc import Iterable
+from itertools import pairwise
 from pathlib import Path
 from statistics import median_low
 
@@ -32,24 +34,81 @@ class StyleClassifier:
             self.grams.setdefault(turn.name, Counter()).update(self._ngrams(turn.text))
         self.vocabulary = len(set().union(*self.grams.values()))
         self.totals = {name: sum(grams.values()) for name, grams in self.grams.items()}
+        self.names = list(self.grams)
+        self._rows: dict[str, tuple[float, ...]] = {}
+        self._interior: dict[str, tuple[float, ...]] = {}
+        self._seams: dict[tuple[str, str], tuple[float, ...]] = {}
 
     @staticmethod
     def _ngrams(text: str) -> Iterable[str]:
         text = f"^{text}$"
         return (text[i : i + n] for n in (1, 2, 3, 4) for i in range(len(text) - n + 1))
 
+    @staticmethod
+    def _inside(text: str) -> Iterable[str]:
+        return (text[i : i + n] for n in (1, 2, 3, 4) for i in range(len(text) - n + 1))
+
+    def _row(self, gram: str) -> tuple[float, ...]:
+        row = self._rows.get(gram)
+        if row is None:
+            row = self._rows[gram] = tuple(
+                math.log((self.grams[name][gram] + 0.5) / (self.totals[name] + self.vocabulary / 2))
+                for name in self.names
+            )
+        return row
+
+    def _sum(self, grams: Iterable[str]) -> tuple[float, ...]:
+        rows = [self._row(gram) for gram in grams]
+        return tuple(sum(column) for column in zip(*rows, strict=True)) if rows else (0.0,) * len(self.names)
+
+    def _part(self, text: str) -> tuple[float, ...]:
+        total = self._interior.get(text)
+        if total is None:
+            total = self._interior[text] = self._sum(self._inside(text))
+        return total
+
+    def _seam(self, left: str, right: str) -> tuple[float, ...]:
+        key = (left, right)
+        total = self._seams.get(key)
+        if total is None:
+            joined, edge = left + right, len(left) - 1
+            grams = (
+                joined[i : i + n]
+                for n in (1, 2, 3, 4)
+                for i in range(len(joined) - n + 1)
+                if i <= edge < i + n
+            )
+            total = self._seams[key] = self._sum(grams)
+        return total
+
+    def guess_many(self, parts: list[str]) -> str:
+        """Guess the author of messages joined with newlines, summing each message once."""
+        if not parts or any(len(part) < 3 for part in parts):
+            return self.guess("\n".join(parts))
+        sums = [0.0] * len(self.names)
+        for part in parts:
+            for i, value in enumerate(self._part(part)):
+                sums[i] += value
+        seams = (
+            [("^", parts[0][:3])]
+            + [(a[-3:] + "\n", b[:3]) for a, b in pairwise(parts)]
+            + [(parts[-1][-3:] + "$", "")]
+        )
+        for left, right in seams:
+            for i, value in enumerate(self._seam(left, right)):
+                sums[i] += value
+        return self.names[sums.index(max(sums))]
+
     def guess(self, text: str) -> str:
-        grams = list(self._ngrams(text))
-
-        def score(name: str) -> float:
-            seen, total = self.grams[name], self.totals[name] + self.vocabulary / 2
-            return sum(math.log((seen[g] + 0.5) / total) for g in grams)
-
-        return max(self.grams, key=score)
+        parts = text.split("\n")
+        if len(parts) > 1 and all(len(part) >= 3 for part in parts):
+            return self.guess_many(parts)
+        sums = [sum(column) for column in zip(*map(self._row, self._ngrams(text)), strict=True)]
+        return self.names[sums.index(max(sums))]
 
 
 def words(text: str) -> str:
-    return " " + " ".join("".join(c if c.isalnum() else " " for c in text.casefold()).split()) + " "
+    return " " + re.sub(r"[\W_]+", " ", text.casefold()).strip() + " "
 
 
 def load_conversations(run: Path) -> tuple[list[Window], list[Window]]:
@@ -135,7 +194,7 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
         draws = random.Random(0)
         for name in sorted(people):
             own = [text for text, author in zip(texts, names, strict=True) if author == name]
-            guesses = [classifier.guess("\n".join(draws.sample(own, POOL))) for _ in range(DRAWS)]
+            guesses = [classifier.guess_many(draws.sample(own, POOL)) for _ in range(DRAWS)]
             result[name] = guesses.count(name) / DRAWS
         return result
 
