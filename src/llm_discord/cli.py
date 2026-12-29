@@ -80,7 +80,11 @@ def cmd_import(args: argparse.Namespace) -> None:
 
 
 def cmd_forget(args: argparse.Namespace) -> None:
-    people = Chat(args).people
+    messages: list[Message] = Store(args.db).messages() if args.db.exists() else []
+    if not messages:
+        raise UserError(f"{args.db} has no messages yet. Start with: llm-discord import YOUR_EXPORT")
+    config = Config.load(args.config)
+    people = identify(messages, config.names)
     ids = [author_id for author_id, name in people.items() if name.casefold() == args.name.casefold()]
     if not ids:
         raise UserError(f"Nobody is called {args.name}. See: llm-discord stats")
