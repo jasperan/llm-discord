@@ -4,6 +4,7 @@ import asyncio
 import contextlib
 import logging
 
+import aiohttp
 import discord
 from discord import app_commands
 
@@ -19,6 +20,7 @@ QUEUE = 5  # requests that may wait for the model at once, one per person
 MAX_LENGTH = 1900  # Discord allows 2000, and a reply may carry a name
 SUFFIX = " (bot)"  # after a friend's name, so nobody mistakes the bot for the friend
 WEBHOOK = "llm group chat"
+NETWORK_TIMEOUT = 10  # seconds a Discord request may take before we give up on it
 
 
 class Bot(discord.Client):
@@ -112,7 +114,7 @@ class Bot(discord.Client):
         if speaker is None and self.user not in message.mentions:
             return
         if self._busy(message.author):
-            with contextlib.suppress(discord.HTTPException):
+            with contextlib.suppress(discord.HTTPException, aiohttp.ClientError, TimeoutError, OSError):
                 await message.add_reaction("⏳")
             return
         await self._answer(message.channel, message.author, message.id, self._turn(message), speaker)
@@ -138,14 +140,16 @@ class Bot(discord.Client):
                     await channel.send("Everybody I could speak as has opted out.")
                     return
                 async with channel.typing():
-                    history = await self._history(channel, question_id)
+                    async with asyncio.timeout(NETWORK_TIMEOUT):
+                        history = await self._history(channel, question_id)
                     history += [question] if question else []
                     replies = self.group.reply(history, channel.name, speaker=speaker, people=people)
                     while turn := await asyncio.to_thread(next, replies, None):
-                        await self._send_as(channel, turn)
-        except (UserError, discord.HTTPException) as error:
+                        async with asyncio.timeout(NETWORK_TIMEOUT):
+                            await self._send_as(channel, turn)
+        except (UserError, discord.HTTPException, aiohttp.ClientError, TimeoutError, OSError) as error:
             log.error("Could not answer in #%s: %s", channel.name, error)
-            with contextlib.suppress(discord.HTTPException):
+            with contextlib.suppress(discord.HTTPException, aiohttp.ClientError, TimeoutError, OSError):
                 await channel.send(
                     "I can't answer right now. Whoever runs me will find the reason in my log."
                 )
@@ -208,7 +212,7 @@ class Bot(discord.Client):
                     return
                 except discord.NotFound:  # somebody deleted it: make another
                     continue
-        except discord.HTTPException as error:
+        except (discord.HTTPException, aiohttp.ClientError) as error:
             # No Manage Webhooks permission, 15 webhooks already, or a name Discord does not allow.
             log.warning("No webhook post in #%s, using my own name: %s", channel.name, error)
         await channel.send(f"**{turn.name}{SUFFIX}:** {text}")
@@ -279,8 +283,14 @@ class Bot(discord.Client):
             if problem:
                 await interaction.response.send_message(problem[:MAX_LENGTH], ephemeral=True)
                 return
+            # Hold the slot before the first await, so a second /ask cannot pass the check too.
+            self.waiting.add(interaction.user.id)
             quoted = "\n".join(f"> {line}" for line in message.splitlines())
-            await interaction.response.send_message(quoted[:MAX_LENGTH])
+            try:
+                await interaction.response.send_message(quoted[:MAX_LENGTH])
+            except BaseException:
+                self.waiting.discard(interaction.user.id)
+                raise
             question = Turn(self.name_of(interaction.user), clean(message) or message)
             await self._answer(interaction.channel, interaction.user, interaction.id, question, friend)
 
