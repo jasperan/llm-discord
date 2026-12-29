@@ -1,6 +1,6 @@
-"""Turn Bernard Shaw's Pygmalion into a DiscordChatExporter-style JSON export.
+"""Turn Bernard Shaw's Pygmalion into a group chat.
 
-    uv run examples/pygmalion/build.py     # rewrites pygmalion.json next to this file
+    uv run examples/pygmalion/build.py     # rewrites pygmalion.jsonl next to this file
 
 The play is Project Gutenberg eBook 3825. Stage directions are dropped, characters
 who are named late are given their name from the start (the Flower Girl is Liza),
@@ -15,7 +15,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 SOURCE = "https://www.gutenberg.org/cache/epub/3825/pg3825.txt"
-OUT = Path(__file__).with_name("pygmalion.json")
+OUT = Path(__file__).with_name("pygmalion.jsonl")
 BURST = 160  # characters per message, roughly
 PLAIN_QUOTES = str.maketrans("‘’“”", "''\"\"")
 
@@ -73,35 +73,21 @@ def speeches(text: str):
 def main() -> None:
     with urllib.request.urlopen(SOURCE, timeout=60) as response:
         text = response.read().decode("utf-8-sig")
-    ids = {name: str(1000 + i) for i, name in enumerate(CAST)}
-    messages, clock, current = [], START["I"], ""
+    lines, clock, current = [], START["I"], ""
     for act, name, speech in speeches(text):
         if act != current:
             current, clock = act, START[act]
         for burst in bursts(speech):
             clock += timedelta(seconds=3 + len(burst) // 12)
-            messages.append(
-                {
-                    "id": str(100000 + len(messages)),
-                    "type": "Default",
-                    "timestamp": clock.isoformat(),
-                    "content": burst,
-                    "author": {
-                        "id": ids[name],
-                        "name": name.lower().replace(" ", "_"),
-                        "nickname": name,
-                        "isBot": False,
-                    },
-                }
-            )
-    export = {
-        "guild": {"id": "1", "name": "Pygmalion"},
-        "channel": {"id": "2", "type": "GuildTextChat", "name": "wimpole-street"},
-        "messages": messages,
-        "messageCount": len(messages),
-    }
-    OUT.write_text(json.dumps(export, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(messages)} messages -> {OUT}")
+            line = {
+                "timestamp": clock.isoformat(),
+                "channel": "wimpole-street",
+                "author": name,
+                "content": burst,
+            }
+            lines.append(json.dumps(line, ensure_ascii=False) + "\n")
+    OUT.write_text("".join(lines), encoding="utf-8")
+    print(f"{len(lines)} messages -> {OUT}")
 
 
 if __name__ == "__main__":
