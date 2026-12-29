@@ -59,6 +59,23 @@ def test_names_cannot_break_the_format():
     assert clean_name("<>") == "someone"
 
 
+def test_clean_masks_back_to_back_addresses():
+    assert clean("a@b.com+foo@x.y") == "[email][email]"
+    assert clean("a@b.com@x.y") == "[email]@x.y"
+
+
+def test_clean_leaves_long_unbroken_text_alone():
+    plain = "a" * 16000
+    assert clean(plain) == plain
+    assert clean(plain + "@b.c") == "[email]"
+    assert clean("eyJ-" * 4000) == "eyJ-" * 4000
+
+
+def test_clean_plain_text_needs_no_markup_or_masking():
+    assert clean("just a normal message") == "just a normal message"
+    assert clean("hello world") == "hello world"
+
+
 @pytest.mark.parametrize("text", ["hi", "a\nb", "a\n<Bob> not bob", "<3", "ends with >"])
 def test_render_and_parse_round_trip(text):
     log = render("general", [Turn("Ana", text), Turn("Bob", "next")])
