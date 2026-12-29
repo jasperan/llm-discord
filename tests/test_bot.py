@@ -316,6 +316,7 @@ def test_a_hung_history_does_not_stall_the_answer(store, monkeypatch):
 
     async def go():
         async with FakeDiscord() as server, running(server, monkeypatch, store, Script(" hi")) as bot:
+
             async def hung(*_):
                 await asyncio.Event().wait()
 
