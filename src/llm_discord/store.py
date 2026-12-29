@@ -3,7 +3,8 @@
 import os
 import sqlite3
 from collections.abc import Iterable
-from dataclasses import astuple, dataclass
+from dataclasses import dataclass
+from operator import attrgetter
 from pathlib import Path
 
 from . import UserError
@@ -20,6 +21,9 @@ class Message:
     sent_at: float  # Unix seconds, UTC
     reply_to: str | None = None
     source: str = "import"  # "discord" when it came through the Discord API: the bot, or an exporter
+
+
+_message_row = attrgetter(*Message.__slots__)
 
 
 SCHEMA = """
@@ -80,12 +84,12 @@ class Store:
 
     def add(self, messages: Iterable[Message]) -> int:
         """Insert messages, except known ids and people who refused. Returns how many were new."""
-        refused = {row[0] for row in self.db.execute("SELECT author_id FROM refusals")}
         before = self.db.total_changes
         with self.db:
             self.db.executemany(
-                "INSERT OR IGNORE INTO messages VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (astuple(m) for m in messages if m.author_id not in refused),
+                "INSERT OR IGNORE INTO messages SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?"
+                " WHERE NOT EXISTS (SELECT 1 FROM refusals WHERE author_id = ?)",
+                ((row := _message_row(m)) + (m.author_id,) for m in messages),
             )
         return self.db.total_changes - before
 
