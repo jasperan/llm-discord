@@ -309,3 +309,43 @@ def test_asks_for_no_more_than_the_message_intent(store, monkeypatch):
     intents, commands = scenario(go())
     assert intents == (1 << 0) | (1 << 9) | (1 << 15)  # guilds, guild messages, message content
     assert commands == ["optout", "optin"]  # /ask needs a model
+
+
+def test_a_hung_history_does_not_stall_the_answer(store, monkeypatch):
+    monkeypatch.setattr("llm_discord.bot.NETWORK_TIMEOUT", 0.1)
+
+    async def go():
+        async with FakeDiscord() as server, running(server, monkeypatch, store, Script(" hi")) as bot:
+            async def hung(*_):
+                await asyncio.Event().wait()
+
+            monkeypatch.setattr(bot, "_history", hung)
+            started = asyncio.get_running_loop().time()
+            await server.user_says(LEO, "<@1> liza?", **MENTION)
+            await server.wait_for(lambda: said(server), timeout=3)
+            return asyncio.get_running_loop().time() - started, said(server)
+
+    elapsed, posts = scenario(go())
+    assert elapsed < 2
+    [(name, text)] = posts
+    assert name == "groupbot" and "can't answer right now" in text
+
+
+def test_two_asks_from_one_person_at_once_are_rejected(store, monkeypatch):
+    class Slow(FakeDiscord):
+        async def _rest(self, request):
+            if request.method == "POST" and request.match_info["path"].startswith("interactions/"):
+                await asyncio.sleep(0.1)
+            return await super()._rest(request)
+
+    async def go():
+        async with Slow() as server, running(server, monkeypatch, store, Script(" yes", "", "", "")) as bot:
+            await server.slash(LEO, "ask", message="first", friend="Liza")
+            await server.slash(LEO, "ask", message="second", friend="Liza")
+            await server.wait_for(lambda: len(server.interaction_replies) == 2)
+            await server.wait_for(lambda: not bot.waiting)
+            return [r["data"]["content"] for r in server.interaction_replies], said(server)
+
+    replies, answers = scenario(go())
+    assert set(replies) == {"> first", "One at a time, please. I am still answering."}
+    assert answers == [("Liza (bot)", "yes")]
