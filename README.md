@@ -1,11 +1,12 @@
 # llm-discord
 
 Fine-tune a small language model on your group chat, then talk to it in the terminal or as a Discord bot. It can be the
-whole group, or one person or character. Everything happens on your own machine.
+whole group, or one person or character. Everything happens on your own machine, unless you point the bot at a model server
+elsewhere.
 
 ![From a Discord server to an export, to training text, to a bot that answers](docs/pipeline.png)
 
-*The sample that comes with this repo. The answers in step 4 are real output of the model you train below.*
+*The sample that comes with this repo, drawn as a Discord window. The answers in step 4 are what our first training run wrote.*
 
 ## Try it
 
@@ -20,7 +21,9 @@ source .venv/bin/activate
 ```
 
 **One character.** [Duck Pond](examples/donald-duck/README.md) is a made-up Discord server where Donald Duck is a member, saved
-in the format of a Discord export. The chats were written for this repo and are not transcripts.
+in the format of a Discord export. The chats were written for this repo by a language model and are not transcripts. The
+character belongs to Disney, which has nothing to do with this project. `train` prints a note about Discord's policy, which
+matters for real exports and not for this one.
 
 ```bash
 llm-discord --db donald.db import examples/donald-duck/discord-export/*.json
@@ -30,7 +33,7 @@ llm-discord chat runs/donald
 
 ![Talking to Donald Duck in the terminal](docs/donald.gif)
 
-*An unedited recording. He has the temper. Do not let him do your homework.*
+*A real recording, with the loading time cut. Do not let him do your homework.*
 
 **A whole group.** The other sample is Bernard Shaw's Pygmalion laid out as a group chat. One model learns everybody: how
 each person writes, and who speaks up when. Somebody answers you, and sometimes somebody else joins in.
@@ -133,10 +136,9 @@ it the same way.
 
 | Training Donald | Peak memory | Held-out loss |
 |---|---:|---:|
-| 4B | 10.0 GB | 2.37 |
+| 4B | 10.0 GB | 2.36 |
+| 4B with `--4bit` | 4.9 GB | 2.41 |
 | 8B with `--4bit` (`--base Qwen/Qwen3-8B-Base`) | 8.3 GB | **2.26** |
-
-On an earlier, smaller version of that sample, the 4B went from 10.0 to 4.9 GB with `--4bit`, and its loss from 2.48 to 2.52.
 
 ## Does it sound like them?
 
@@ -154,21 +156,23 @@ So the default model picks up most of the difference between people, and the sma
 replies were copied from the training data. Runs differ a lot, and training on a GPU is not exactly repeatable: the same
 command with the same seed gave 65% once and 57% another time. If a run disappoints, try another `--seed`.
 
-**One character.** For Donald the classifier picks among thirteen members, and the model sees only what others wrote before
-the reply, because his own lines would show it how he talks.
+The 8B with `--4bit` scored 60%, 65% and 73% in three runs, so on this chat it is about as good as the 4B, in less memory.
 
-| Donald, 3 runs | Base model | Fine-tuned | The sample itself |
+**One character.** There is no such score for Donald. Next to people who write short messages, the classifier takes any longer
+text for his, even lines from Pygmalion. So for one person `eval` leaves it out and prints this:
+
+| Donald, 3 runs, 55 held-out moments | Base model | Fine-tuned | The sample itself |
 |---|---:|---:|---:|
-| Recognised from five replies (chance 8%) | 46% | **100%** | 100% |
-| Words in capitals | 0% | 2% to 3% | 7% |
-| Replies copied from training | 0% | 0% | 0% |
+| Loss per token | 2.99 | 2.36 | |
+| Words in capitals | 0% | 1% to 3% | 7% |
+| Median words per message | 3 | 12 to 13 | 10 |
+| Copied from the training data | 0% | 0% | 0% |
 
-A duck who shouts is easy to recognise, so 100% says the manner is there, not that the answers are good. He is also a little
-calmer than the original.
+He came out calmer than he was written. For the rest, [read what he says](examples/donald-duck/README.md#what-it-answers).
 
-**Tried and left out.** Preference tuning (DPO), with the real message as the good answer and the model's own as the bad one. On
-Pygmalion it lowered recognition in all three runs, from 67, 57 and 70% to 53, 53 and 54%. On Donald it mostly added capitals, and with a higher
-learning rate it produced nonsense.
+**Tried and left out.** Preference tuning (DPO), with the real message as the good answer and the model's own as the bad one.
+On Pygmalion it lowered recognition in all three runs, from 67%, 57% and 70% to 53%, 53% and 54%. On Donald it mostly added
+capitals, and with a higher learning rate it produced nonsense.
 
 Do not read more into the Pygmalion numbers than that. It is a tiny chat, with 128 held-out moments by five people. The excerpts come
 from scenes whose other parts were trained on, and the base model has probably read Pygmalion before. Your chat will give

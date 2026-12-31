@@ -1,5 +1,5 @@
 # Records docs/donald.gif from a real run:  vhs docs/donald.tape
-# Needs runs/donald, see "Try it" in the README.
+# Needs runs/donald, see "Try it" in the README. The loading time was cut from the result.
 Output docs/donald.gif
 Set Width 1080
 Set Height 640
