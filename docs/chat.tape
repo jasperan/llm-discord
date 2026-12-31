@@ -1,5 +1,5 @@
 # Records docs/chat.gif from a real run:  vhs docs/chat.tape
-# Needs runs/demo, see "Try it with the demo chat" in the README.
+# Needs runs/pygmalion, see "Try it" in the README.
 Output docs/chat.gif
 Set Width 1080
 Set Height 640
@@ -13,7 +13,7 @@ Hide
 Type "source .venv/bin/activate && PS1='$ ' && clear" Enter
 Wait /\$\s*$/
 Show
-Type "llm-discord chat runs/demo" Enter
+Type "llm-discord chat runs/pygmalion" Enter
 Wait /you\s*$/
 Sleep 1s
 Type "hey, anyone up for minecraft tonight?" Enter

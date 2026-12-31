@@ -9,13 +9,11 @@ pytest.importorskip("peft", reason="needs the gpu extra")
 
 import torch
 from peft import LoraConfig, get_peft_model
-from safetensors.torch import load_file
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers
 from transformers import AutoModelForCausalLM, PreTrainedTokenizerFast, Qwen3Config, Qwen3ForCausalLM
 
 from llm_discord import cli
 from llm_discord.group import Group, Local
-from llm_discord.sharpen import answer, log_probability
 from llm_discord.train import batches, cut, encode
 from llm_discord.transcript import Turn, Window
 
@@ -92,7 +90,7 @@ def test_from_export_to_chat(tmp_path, monkeypatch, base, capsys):
     assert not torch.equal(merged.state_dict()[name], original.state_dict()[name])
 
 
-def test_one_person_from_training_to_sharpening(tmp_path, monkeypatch, base, capsys):
+def test_learning_one_person(tmp_path, monkeypatch, base, capsys):
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("llm_discord.group.MAX_NEW_TOKENS", 12)
@@ -115,21 +113,12 @@ def test_one_person_from_training_to_sharpening(tmp_path, monkeypatch, base, cap
     info = json.loads((tmp_path / "run" / "group.json").read_text())
     assert info["voices"] == ["Donald Duck"]
 
-    run("sharpen", "run", "--out", "sharp", "--pairs", 16)
-    sharp = json.loads((tmp_path / "sharp" / "group.json").read_text())
-    assert sharp["sharpened"]["pairs"] == 16
-    before, after = (
-        torch.cat([v.flatten() for v in load_file(tmp_path / r / "adapter_model.safetensors").values()])
-        for r in ("run", "sharp")
-    )
-    assert not torch.equal(before, after)
-
-    output = run("eval", "sharp", "--replies", 10)
+    output = run("eval", "run", "--replies", 10)
     assert "Donald Duck" in output and "Leo" not in output and "next speaker" not in output
-    group = Group.load(tmp_path / "sharp")
+    group = Group.load(tmp_path / "run")
     assert list(group.people) == ["Donald Duck"]
     assert group.backend.temperature == 0.7
-    assert Group.load(tmp_path / "sharp", temperature=1.2).backend.temperature == 1.2
+    assert Group.load(tmp_path / "run", temperature=1.2).backend.temperature == 1.2
 
 
 def _raise(error):
@@ -160,13 +149,6 @@ def test_only_what_the_chosen_person_writes_is_learned(local):
     assert [part for part in learned.split("|") if part] == [" yes\n no\n<", " bye\n"]
     [_], [everything] = encode(local.tokenizer, [window])
     assert everything.all()
-
-
-def test_log_probability_covers_the_answer_and_not_the_prompt(local):
-    prompts, answers = ["#g\n<Ana> hi\n<Bo>", "#g\n<Bo>"], [answer("yes"), answer("a longer one")]
-    together = log_probability(local.model, local.tokenizer, prompts, answers)
-    for text, said, got in zip(prompts, answers, together, strict=True):
-        assert got.item() == pytest.approx(local.score(text, [said])[0], abs=1e-3)
 
 
 def test_cutting_keeps_every_message_once_and_in_order():

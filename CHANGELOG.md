@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- `train --person NAME` learns one person or character. The others are only the people they talk to.
+- `train --4bit` (QLoRA): an 8B base model in less memory than the 4B needs without it.
+- `--temperature` for `chat` and `bot`.
+- A second sample: a made-up Discord server with Donald Duck in it, in the format of a Discord export.
+- `eval` reports the share of words in capitals, which shows a character that is overdone.
+
+Old runs keep working. `uv sync --extra gpu` now also installs bitsandbytes.
+
 ## 1.0.0
 
 The project now does what its description always said: it trains a model on your group chat and runs it as a

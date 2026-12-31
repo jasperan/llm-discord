@@ -1,31 +1,47 @@
 # llm-discord
 
-Fine-tune a small language model on your group chat, then run it as a Discord bot that talks like your friends.
-Everything happens on your own machine.
+Fine-tune a small language model on your group chat, then talk to it in the terminal or as a Discord bot. It can be the
+whole group, or one person or character. Everything happens on your own machine.
 
-![Talking to the demo model in the terminal](docs/chat.gif)
+![From a Discord server to an export, to training text, to a bot that answers](docs/pipeline.png)
 
-*An unedited recording of the demo model: Bernard Shaw's Pygmalion laid out as a group chat, 1,118 messages, a few
-minutes of training. It has the voices. It does not always have a clue what you asked.*
+*The sample that comes with this repo. The answers in step 4 are real output of the model you train below.*
 
-One model learns the whole group: how each person writes, and who speaks up when. You mention the bot, somebody
-answers, and sometimes somebody else joins in.
+## Try it
 
-## Try it with the demo chat
-
-You need [uv](https://docs.astral.sh/uv/) and an NVIDIA GPU with 12 GB of memory ([less is fine](#which-gpu) with a
-smaller model). The first run downloads the base model, about 8 GB.
+You need [uv](https://docs.astral.sh/uv/) and an NVIDIA GPU with 12 GB of memory ([less is fine](#which-gpu) with
+`--4bit` or a smaller model). The first run downloads the base model, about 8 GB.
 
 ```bash
 git clone https://github.com/jasperan/llm-discord.git
 cd llm-discord
 uv sync --extra gpu
 source .venv/bin/activate
-
-llm-discord import examples/pygmalion/pygmalion.jsonl
-llm-discord train --out runs/demo       # about 3 minutes on an NVIDIA A10
-llm-discord chat runs/demo
 ```
+
+**One character.** [Duck Pond](examples/donald-duck/README.md) is a made-up Discord server where Donald Duck is a member, saved
+in the format of a Discord export. The chats were written for this repo and are not transcripts.
+
+```bash
+llm-discord --db donald.db import examples/donald-duck/discord-export/*.json
+llm-discord --db donald.db train --person "Donald Duck" --out runs/donald    # about 3 minutes on an NVIDIA A10
+llm-discord chat runs/donald
+```
+
+![Talking to Donald Duck in the terminal](docs/donald.gif)
+
+*An unedited recording. He has the temper. Do not let him do your homework.*
+
+**A whole group.** The other sample is Bernard Shaw's Pygmalion laid out as a group chat. One model learns everybody: how
+each person writes, and who speaks up when. Somebody answers you, and sometimes somebody else joins in.
+
+```bash
+llm-discord --db pygmalion.db import examples/pygmalion/pygmalion.jsonl
+llm-discord --db pygmalion.db train --out runs/pygmalion
+llm-discord chat runs/pygmalion
+```
+
+![Talking to the cast of Pygmalion in the terminal](docs/chat.gif)
 
 ## Use your own chat
 
@@ -56,6 +72,11 @@ llm-discord train --out runs/friends
 llm-discord eval runs/friends     # real replies next to generated ones, in runs/friends/samples.md
 llm-discord chat runs/friends
 ```
+
+To get one friend instead of the group, add `--person ANA` to `train`. The model then learns only what Ana writes, and reads
+the others as the people she is talking to. Repeat the option for more people.
+
+If the replies wander, lower `--temperature` in `chat` or `bot`. It is 0.9 for a group and 0.7 for one person.
 
 **What is kept private.** Links and bot commands are removed before training. Email addresses, phone, card and account
 numbers, and tokens are masked, and people who are only a phone number in the export become "Person 1". The masking works
@@ -98,19 +119,29 @@ write on that server. This is off by default because of the policy above: their 
 
 ## Which GPU
 
-| Base model | Fits a card with | Training on the demo chat |
+| Base model | Fits a card with | Training on Pygmalion |
 |---|---:|---:|
 | `Qwen/Qwen3-4B-Base` (default) | 12 GB | 3 min |
 | `Qwen/Qwen3-1.7B-Base` | 8 GB | 2 min |
 | `Qwen/Qwen3-0.6B-Base` | 4 GB | 2 min |
 
 Choose one with `--base`. Times are from an NVIDIA A10. "Fits" was tested on that card, by capping the memory the training
-process may use. Other causal base models on Hugging Face should work, but only these three were tested.
+process may use. Other causal base models on Hugging Face should work, but only these and the 8B below were tested.
+
+**With `--4bit`** the base model is loaded in 4 bits and the adapter is trained on top (QLoRA). `chat`, `bot` and `eval` then load
+it the same way.
+
+| Training Donald | Peak memory | Held-out loss |
+|---|---:|---:|
+| 4B | 10.0 GB | 2.37 |
+| 8B with `--4bit` (`--base Qwen/Qwen3-8B-Base`) | 8.3 GB | **2.26** |
+
+On an earlier, smaller version of that sample, the 4B went from 10.0 to 4.9 GB with `--4bit`, and its loss from 2.48 to 2.52.
 
 ## Does it sound like them?
 
 `llm-discord eval` lets the model write replies for excerpts that were held out of training. A small classifier, trained
-on the real messages, then guesses who wrote each set of five. On the demo chat, where a random guess is right 20% of the
+on the real messages, then guesses who wrote each set of five. On Pygmalion, where a random guess is right 20% of the
 time:
 
 | Author recognised | Base model | Fine-tuned, mean | Lowest and highest run | Runs | Real messages |
@@ -123,7 +154,23 @@ So the default model picks up most of the difference between people, and the sma
 replies were copied from the training data. Runs differ a lot, and training on a GPU is not exactly repeatable: the same
 command with the same seed gave 65% once and 57% another time. If a run disappoints, try another `--seed`.
 
-Do not read more into it than that. The demo is a tiny chat, with 128 held-out moments by five people. The excerpts come
+**One character.** For Donald the classifier picks among thirteen members, and the model sees only what others wrote before
+the reply, because his own lines would show it how he talks.
+
+| Donald, 3 runs | Base model | Fine-tuned | The sample itself |
+|---|---:|---:|---:|
+| Recognised from five replies (chance 8%) | 46% | **100%** | 100% |
+| Words in capitals | 0% | 2% to 3% | 7% |
+| Replies copied from training | 0% | 0% | 0% |
+
+A duck who shouts is easy to recognise, so 100% says the manner is there, not that the answers are good. He is also a little
+calmer than the original.
+
+**Tried and left out.** Preference tuning (DPO), with the real message as the good answer and the model's own as the bad one. On
+Pygmalion it lowered recognition in all three runs, from 67, 57 and 70% to 53, 53 and 54%. On Donald it mostly added capitals, and with a higher
+learning rate it produced nonsense.
+
+Do not read more into the Pygmalion numbers than that. It is a tiny chat, with 128 held-out moments by five people. The excerpts come
 from scenes whose other parts were trained on, and the base model has probably read Pygmalion before. Your chat will give
 other numbers.
 
@@ -162,7 +209,7 @@ seen plenty of those.
 <Mrs Pearce>
 ```
 
-Training is a rank-16 LoRA on that text. Nothing marks one person as "the assistant", so a single model holds every
+Training is a rank-16 LoRA on that text. With `--person`, only that person's messages count towards the loss. Nothing marks one person as "the assistant", so a single model holds every
 friend: end the prompt with `<Mrs Pearce>` and it writes her message. To choose who answers, it scores every
 friend's name as the next line and draws one. Whether somebody else then joins in is a plain dice roll (35%).
 
@@ -171,7 +218,7 @@ already show how everybody writes, and the model gets lazy: it copies the style 
 belongs to which name.
 
 `llm-discord dataset` writes this text to JSONL, if you want to read it or train with something else. The
-[source](src/llm_discord) is about 1,800 lines, one file per step.
+[source](src/llm_discord) is about 2,100 lines, one file per step.
 
 ## Limits
 

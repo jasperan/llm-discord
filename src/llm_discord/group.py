@@ -39,7 +39,7 @@ class Local:
 
     temperature = TEMPERATURE
 
-    def __init__(self, run: Path, base: str, four_bit: bool = False, trainable: bool = False):
+    def __init__(self, run: Path, base: str, four_bit: bool = False):
         try:
             import torch
             from peft import PeftModel
@@ -54,7 +54,7 @@ class Local:
         self.torch = torch
         model, self.tokenizer = load_base(base, four_bit)
         self.tokenizer.padding_side = "left"
-        self.model = PeftModel.from_pretrained(model, run, is_trainable=trainable).eval()
+        self.model = PeftModel.from_pretrained(model, run).eval()
         self.stop = StopStringCriteria(self.tokenizer, [STOP])
         self.stopping_criteria = StoppingCriteriaList([self.stop])
 

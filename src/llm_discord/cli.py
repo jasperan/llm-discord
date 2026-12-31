@@ -180,15 +180,6 @@ def cmd_eval(args: argparse.Namespace) -> None:
     evaluate(args.run, console, args.replies)
 
 
-def cmd_sharpen(args: argparse.Namespace) -> None:
-    try:
-        from .sharpen import sharpen
-    except ImportError as error:
-        raise _needs_gpu_extra(error) from error
-    sharpen(args.run, args.out, console, args.pairs, args.learning_rate, args.seed)
-    console.print(f"Compare the two: [bold]llm-discord eval {escape(str(args.out))}[/]")
-
-
 COLORS = ["cyan", "magenta", "green", "yellow", "blue", "red", "bright_cyan", "bright_magenta"]
 
 
@@ -306,16 +297,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rank", type=positive, default=16, help="LoRA rank")
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(run_command=cmd_train)
-
-    p = commands.add_parser("sharpen", help="preference-tune a run: real messages over its own attempts")
-    p.add_argument("run", type=Path)
-    p.add_argument("--out", type=Path, required=True, help="where to write the new run")
-    p.add_argument("--pairs", type=positive, default=400, help="how many messages to compare")
-    p.add_argument(
-        "--learning-rate", type=float, default=1e-5, help="higher soon turns a voice into nonsense"
-    )
-    p.add_argument("--seed", type=int, default=0)
-    p.set_defaults(run_command=cmd_sharpen)
 
     p = commands.add_parser("eval", help="compare the run with the base model on held-out messages")
     p.add_argument("run", type=Path)
