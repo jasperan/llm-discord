@@ -6,7 +6,7 @@ import random
 import time
 import warnings
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -14,11 +14,11 @@ import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from rich.console import Console
 from rich.progress import BarColumn, Progress, TextColumn, TimeRemainingColumn
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from transformers.utils import logging as hf_logging
 
 from . import CONVERSATIONS, UserError, load_run
-from .transcript import Window, render
+from .transcript import Window, render, spans
 
 warnings.filterwarnings("ignore", module="triton")  # a notice for compiler authors
 
@@ -35,6 +35,8 @@ class Settings:
     learning_rate: float = 2e-4
     rank: int = 16
     seed: int = 0
+    voices: list[str] | None = None  # None: learn everybody
+    four_bit: bool = False
 
 
 def device_and_dtype() -> tuple[str, torch.dtype]:
@@ -45,13 +47,28 @@ def device_and_dtype() -> tuple[str, torch.dtype]:
     return "cpu", torch.float32
 
 
-def load_base(name: str):
+def load_base(name: str, four_bit: bool = False):
     hf_logging.set_verbosity_error()
     hf_logging.disable_progress_bar()
     device, dtype = device_and_dtype()
+    options = {}
+    if four_bit:
+        if device != "cuda":
+            raise UserError("4-bit models need an NVIDIA GPU.")
+        options = {
+            "device_map": {"": 0},
+            "quantization_config": BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=dtype,
+            ),
+        }
     try:
         tokenizer = AutoTokenizer.from_pretrained(name)
-        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device)
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, **options)
+        if not four_bit:
+            model = model.to(device)
     except OSError as error:
         raise UserError(f"Could not load the base model {name}: {str(error).splitlines()[0]}") from error
     if tokenizer.pad_token_id is None:
@@ -59,23 +76,59 @@ def load_base(name: str):
     return model, tokenizer
 
 
-def batches(examples: list[torch.Tensor], pad: int) -> Iterator[tuple[dict, int]]:
-    """Group examples of similar length. Yields model inputs and their number of real tokens."""
-    group: list[torch.Tensor] = []
-    for ids in [*sorted(examples, key=len), None]:
-        if group and (ids is None or len(ids) * (len(group) + 1) > MAX_TOKENS):
-            padded = torch.nn.utils.rnn.pad_sequence(group, batch_first=True, padding_value=pad)
-            sizes = torch.tensor([len(x) for x in group])
-            real = torch.arange(padded.shape[1]) < sizes[:, None]
+def batches(
+    examples: list[torch.Tensor], pad: int, learn: list[torch.Tensor] | None = None
+) -> Iterator[tuple[dict, int]]:
+    """Group examples of similar length. Yields model inputs and their number of tokens to learn.
+
+    `learn` marks those tokens in each example. Without it, that is all of them.
+    """
+    pad_sequence = torch.nn.utils.rnn.pad_sequence
+    learn = learn or [torch.ones(len(ids), dtype=torch.bool) for ids in examples]
+    group: list[tuple[torch.Tensor, torch.Tensor]] = []
+    pairs = sorted(zip(examples, learn, strict=True), key=lambda pair: len(pair[0]))
+    for pair in [*pairs, None]:
+        if group and (pair is None or len(pair[0]) * (len(group) + 1) > MAX_TOKENS):
+            padded = pad_sequence([ids for ids, _ in group], batch_first=True, padding_value=pad)
+            wanted = pad_sequence([mask for _, mask in group], batch_first=True)
+            sizes = torch.tensor([len(ids) for ids, _ in group])
             inputs = {
                 "input_ids": padded,
-                "attention_mask": real.long(),
-                "labels": padded.masked_fill(~real, -100),
+                "attention_mask": (torch.arange(padded.shape[1]) < sizes[:, None]).long(),
+                "labels": padded.masked_fill(~wanted, -100),
             }
-            yield inputs, int(sizes.sum()) - len(group)
+            yield inputs, int(wanted[:, 1:].sum())  # nothing predicts the first token
             group = []
-        if ids is not None:
-            group.append(ids)
+        if pair is not None:
+            group.append(pair)
+
+
+def encode(
+    tokenizer, items: Iterable[Window], voices: Collection[str] | None = None
+) -> tuple[list[torch.Tensor], list[torch.Tensor]]:
+    """Token ids of conversations, and which of them to learn: with `voices`, what those people write."""
+    items = list(items)
+    examples, learn = [], []
+    for start in range(0, len(items), 1000):
+        part = items[start : start + 1000]
+        encoded = tokenizer(
+            [render(*w) for w in part],
+            return_attention_mask=False,
+            return_offsets_mapping=voices is not None,
+            truncation=True,
+            max_length=MAX_TOKENS,
+        )
+        for i, window in enumerate(part):
+            ids = torch.tensor(encoded.input_ids[i], dtype=torch.int32)
+            mask = torch.ones(len(ids), dtype=torch.bool)
+            if voices is not None:
+                wanted = spans(window, voices)
+                offsets = encoded.offset_mapping[i]
+                mask = torch.tensor([any(a < end and b > begin for begin, end in wanted) for a, b in offsets])
+            if mask[1:].any():
+                examples.append(ids)
+                learn.append(mask)
+    return examples, learn
 
 
 def on_device(inputs: dict, device: torch.device | str) -> dict:
@@ -124,27 +177,17 @@ def train(
         raise UserError("Not enough conversations to hold some out for evaluation. Import more messages.")
     torch.manual_seed(settings.seed)
     rng = random.Random(settings.seed)
-    model, tokenizer = load_base(settings.base)
+    model, tokenizer = load_base(settings.base, settings.four_bit)
     device = model.device.type
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
 
-    def encode(items: Iterable[Window]) -> list[tuple[dict, int]]:
-        texts = [render(*w) for w in items]
-        ids = [
-            torch.tensor(chunk, dtype=torch.int32)
-            for start in range(0, len(texts), 1000)
-            for chunk in tokenizer(
-                texts[start : start + 1000],
-                return_attention_mask=False,
-                truncation=True,
-                max_length=MAX_TOKENS,
-            ).input_ids
-        ]
-        return list(batches(ids, tokenizer.pad_token_id))
+    def examples_of(items: Iterable[Window]) -> list[tuple[dict, int]]:
+        examples, learn = encode(tokenizer, items, settings.voices)
+        return list(batches(examples, tokenizer.pad_token_id, learn))
 
     def epoch_examples() -> list[tuple[dict, int]]:
-        return encode(c for w in train_windows for c in cut(w, rng))
+        return examples_of(c for w in train_windows for c in cut(w, rng))
 
     # Every epoch is cut up front: the learning rate schedule needs the total size.
     epochs = [epoch_examples()]
@@ -152,7 +195,11 @@ def train(
     if settings.epochs is None:
         settings.epochs = min(6, max(3, math.ceil(TARGET_TOKENS / epoch_tokens)))
     epochs += [epoch_examples() for _ in range(settings.epochs - 1)]
-    validation = encode(held_out)
+    validation = examples_of(held_out)
+    if not validation:
+        raise UserError(
+            f"{', '.join(settings.voices)} never speaks in the held-out part. Import more messages."
+        )
     base_loss = mean_loss(model, validation)
 
     model = get_peft_model(
@@ -164,6 +211,10 @@ def train(
             task_type="CAUSAL_LM",
         ),
     )
+    if settings.four_bit:  # the adapter must not inherit half precision from the frozen weights
+        for p in model.parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
     # Recompute activations in the backward pass: a little slower, about half the memory.
     model.activation_checkpointing_enable({"use_reentrant": False})
     model.enable_input_require_grads()
@@ -186,7 +237,7 @@ def train(
     if device == "cpu":
         console.print("[yellow]No GPU found.[/] This works on a CPU but takes hours, even for a small model.")
     console.print(f"  before     held-out loss {base_loss:.3f}")
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(mode=0o700, parents=True, exist_ok=True)  # it holds the chat
     # Evaluation must use this very split: a new one would call trained text "held out".
     (out / CONVERSATIONS).write_text(
         json.dumps({"train": train_windows, "held_out": held_out}, ensure_ascii=False), encoding="utf-8"

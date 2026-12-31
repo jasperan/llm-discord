@@ -189,11 +189,15 @@ class Bot(discord.Client):
         It is read when the model is free, so it includes answers given while this question waited.
         """
         turns: list[Turn] = []
+        refused = self.store.refusals()
         newer = discord.utils.snowflake_time(question_id)
         async for m in channel.history(limit=HISTORY):
             if (newer - m.created_at).total_seconds() > SESSION_GAP:
                 break
             asked_with = m.interaction_metadata.id if m.interaction_metadata else None
+            if str(m.author.id) in refused:
+                newer = m.created_at
+                continue
             if question_id not in (m.id, asked_with) and (turn := self._turn(m)):
                 turns.append(turn)
             newer = m.created_at
@@ -238,7 +242,10 @@ class Bot(discord.Client):
         async def optout(interaction: discord.Interaction) -> None:
             user = interaction.user
             deleted = self.store.refuse(str(user.id), username=user.name)
-            text = f"Deleted {deleted:,} of your messages. I will not log you."
+            text = (
+                f"Deleted {deleted:,} of your saved messages. I will not log you, or read you as context. "
+                "A model that was already trained on them keeps what it learned until it is retrained."
+            )
             if voices := self.voices_of(str(user.id)):
                 text += f" I no longer speak as {' or '.join(sorted(voices))}."
             elif self.group:
@@ -259,7 +266,8 @@ class Bot(discord.Client):
                 self.store.opt_in(str(interaction.user.id), str(interaction.guild_id))
                 await interaction.response.send_message(
                     "I now save what you write on this server, in the channels I can see, so that a language "
-                    "model can learn how this group talks. `/optout` stops that and deletes everything.",
+                    "model can learn how this group talks. `/optout` stops that and deletes what I saved. "
+                    "A model trained in the meantime keeps what it learned.",
                     ephemeral=True,
                 )
 

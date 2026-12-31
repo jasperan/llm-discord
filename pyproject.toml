@@ -1,12 +1,12 @@
 [project]
 name = "llm-discord"
-version = "1.0.0"
+version = "1.1.0"
 description = "Fine-tune a small LLM on your group chat and run it as a Discord bot that talks like your friends"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
-keywords = ["discord", "discord-bot", "fine-tuning", "lora", "llm", "group-chat"]
+keywords = ["discord", "discord-bot", "fine-tuning", "lora", "llm", "group-chat", "qlora", "character"]
 dependencies = [
     "discord.py>=2.7",
     "pyyaml>=6",
@@ -17,6 +17,7 @@ dependencies = [
 # Needed to train, evaluate, export, and to run the model in-process.
 # A bot that talks to an inference server (--endpoint) does not need it.
 gpu = [
+    "bitsandbytes>=0.45",
     "peft>=0.18",
     "torch>=2.6",
     "transformers>=4.56",

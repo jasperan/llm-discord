@@ -8,8 +8,8 @@ dist/
 
 # Your token and your friends' messages. Never commit these.
 config.yaml
-messages.db
-messages.db-*
+*.db
+*.db-*
 messages.csv
 output.json
 runs/

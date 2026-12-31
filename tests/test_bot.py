@@ -126,10 +126,13 @@ def test_optout_erases_and_silences(store, monkeypatch, user, names):
             await server.wait_for(lambda: len(server.interaction_replies) == 2)
             await server.user_says(user, "still here")
             answer = server.interaction_replies[1]["data"]["content"]
-            assert answer == "Deleted 1 of your messages. I will not log you. I no longer speak as Liza."
+            assert answer.startswith("Deleted 1 of your saved messages. I will not log you")
+            assert "keeps what it learned until it is retrained" in answer
+            assert answer.endswith("I no longer speak as Liza.")
             assert bot.people() == ["Mrs Pearce"]
             await server.user_says(LEO, "<@1> liza, anyone home?", **MENTION)
             await server.wait_for(lambda: said(server))
+            assert "still here" not in script.prompts[0]  # nor is what they write now read as context
             return said(server)
 
     assert scenario(go()) == [("Mrs Pearce (bot)", "tea is ready")]

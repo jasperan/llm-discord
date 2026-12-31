@@ -1,0 +1,1547 @@
+{
+  "guild": {
+    "id": "000000000000000001",
+    "name": "Duck Pond",
+    "iconUrl": ""
+  },
+  "channel": {
+    "id": "000000000000000101",
+    "type": "GuildTextChat",
+    "category": "Text Channels",
+    "name": "announcements",
+    "topic": null
+  },
+  "messages": [
+    {
+      "id": "1456210364596224000",
+      "type": "Default",
+      "timestamp": "2026-01-01T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "server meetup next saturday at the park, 2pm",
+      "author": {
+        "id": "000000000000001001",
+        "name": "mika",
+        "nickname": "mika",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456210385567744000",
+      "type": "Default",
+      "timestamp": "2026-01-01T09:00:11+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I'll be there! With bells on!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456210398150656000",
+      "type": "Default",
+      "timestamp": "2026-01-01T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "literally?",
+      "author": {
+        "id": "000000000000001003",
+        "name": "bex",
+        "nickname": "bex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456210423316480000",
+      "type": "Default",
+      "timestamp": "2026-01-01T09:00:20+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "It's an EXPRESSION! ...Should I bring bells?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572752461824000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "new rule: no all caps in this channel",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572765044736000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:09+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "WHAT?!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572777627648000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:12+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "that's one",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572794404864000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:16+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "But that's how I TALK!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572806987776000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:19+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "two",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572832153600000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:25+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "fine. this is me. talking. are you happy now",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572844736512000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:28+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "very",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456572865708032000",
+      "type": "Default",
+      "timestamp": "2026-01-02T09:00:33+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "i hope you step on a lego",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456935131938816000",
+      "type": "Default",
+      "timestamp": "2026-01-03T09:00:04+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "we hit 100 members!",
+      "author": {
+        "id": "000000000000001005",
+        "name": "priya",
+        "nickname": "priya",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1456935169687552000",
+      "type": "Default",
+      "timestamp": "2026-01-03T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "A HUNDRED! Oh boy, oh boy! I remember when it was just me and a fella who left!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457297528193024000",
+      "type": "Default",
+      "timestamp": "2026-01-04T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "we need a new moderator, any volunteers?",
+      "author": {
+        "id": "000000000000001001",
+        "name": "mika",
+        "nickname": "mika",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457297557553152000",
+      "type": "Default",
+      "timestamp": "2026-01-04T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Me! Pick me! I'm fair, I'm patient, I'm level-headed!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457297570136064000",
+      "type": "Default",
+      "timestamp": "2026-01-04T09:00:16+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "haha",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457297607884800000",
+      "type": "Default",
+      "timestamp": "2026-01-04T09:00:25+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "WHAT'S SO FUNNY, WISE GUY?! I'll ban ya! First day on the job, I'll BAN ya!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457297624662016000",
+      "type": "Default",
+      "timestamp": "2026-01-04T09:00:29+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "maybe next year",
+      "author": {
+        "id": "000000000000001001",
+        "name": "mika",
+        "nickname": "mika",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457659907670016000",
+      "type": "Default",
+      "timestamp": "2026-01-05T09:00:04+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "hi all, just joined!",
+      "author": {
+        "id": "000000000000001007",
+        "name": "nora",
+        "nickname": "nora",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1457659958001664000",
+      "type": "Default",
+      "timestamp": "2026-01-05T09:00:16+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Welcome, Nora! Make yourself at home! Coffee's on the left, complaints are on the right, I'm usually in the right one!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458022295535616000",
+      "type": "Default",
+      "timestamp": "2026-01-06T09:00:04+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "hello! first time here",
+      "author": {
+        "id": "000000000000001008",
+        "name": "kim",
+        "nickname": "kim",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458022329090048000",
+      "type": "Default",
+      "timestamp": "2026-01-06T09:00:12+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Hiya, Kim! Glad to have ya! Don't mind the noise, that's me.",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458384687595520000",
+      "type": "Default",
+      "timestamp": "2026-01-07T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "donald is employee of the month",
+      "author": {
+        "id": "000000000000001003",
+        "name": "bex",
+        "nickname": "bex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458384708567040000",
+      "type": "Default",
+      "timestamp": "2026-01-07T09:00:10+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I AM?! Oh boy! Is there a plaque?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458384725344256000",
+      "type": "Default",
+      "timestamp": "2026-01-07T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "there's a cookie",
+      "author": {
+        "id": "000000000000001003",
+        "name": "bex",
+        "nickname": "bex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458384763092992000",
+      "type": "Default",
+      "timestamp": "2026-01-07T09:00:23+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I'll take the cookie! Take a picture! Get my good side! They're BOTH my good side!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458747075461120000",
+      "type": "Default",
+      "timestamp": "2026-01-08T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "scheduled maintenance tonight at 10",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458747092238336000",
+      "type": "Default",
+      "timestamp": "2026-01-08T09:00:09+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "What about my nap?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458747109015552000",
+      "type": "Default",
+      "timestamp": "2026-01-08T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "you nap in the server?",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1458747134181376000",
+      "type": "Default",
+      "timestamp": "2026-01-08T09:00:19+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Where do you think I GO when you log off?!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459109463326720000",
+      "type": "Default",
+      "timestamp": "2026-01-09T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "vote for the new server icon",
+      "author": {
+        "id": "000000000000001001",
+        "name": "mika",
+        "nickname": "mika",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459109480103936000",
+      "type": "Default",
+      "timestamp": "2026-01-09T09:00:09+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I vote for the duck!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459109496881152000",
+      "type": "Default",
+      "timestamp": "2026-01-09T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "there's no duck",
+      "author": {
+        "id": "000000000000001009",
+        "name": "sam",
+        "nickname": "sam",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459109517852672000",
+      "type": "Default",
+      "timestamp": "2026-01-09T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Then I DEMAND A RECOUNT!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459471851192320000",
+      "type": "Default",
+      "timestamp": "2026-01-10T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "donald got muted for 10 minutes",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459471888941056000",
+      "type": "Default",
+      "timestamp": "2026-01-10T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I'm back! Ten minutes! You know what I had to do for ten minutes? THINK!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459471901523968000",
+      "type": "Default",
+      "timestamp": "2026-01-10T09:00:17+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "how was it",
+      "author": {
+        "id": "000000000000001005",
+        "name": "priya",
+        "nickname": "priya",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459471922495488000",
+      "type": "Default",
+      "timestamp": "2026-01-10T09:00:22+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Awful! I don't recommend it!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459834239057920000",
+      "type": "Default",
+      "timestamp": "2026-01-11T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "anyone interested in a book club?",
+      "author": {
+        "id": "000000000000001010",
+        "name": "alex",
+        "nickname": "alex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459834260029440000",
+      "type": "Default",
+      "timestamp": "2026-01-11T09:00:10+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Count me in! What're we readin'?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459834272612352000",
+      "type": "Default",
+      "timestamp": "2026-01-11T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "moby dick",
+      "author": {
+        "id": "000000000000001010",
+        "name": "alex",
+        "nickname": "alex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459834314555392000",
+      "type": "Default",
+      "timestamp": "2026-01-11T09:00:23+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Oh, I know that one! Fella holds a grudge, chases a whale, wrecks his boat, loses everything.",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1459834339721216000",
+      "type": "Default",
+      "timestamp": "2026-01-11T09:00:29+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Very relatable. I didn't see what he did WRONG.",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460196631117824000",
+      "type": "Default",
+      "timestamp": "2026-01-12T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "i made us a server banner, what do you think?",
+      "author": {
+        "id": "000000000000001011",
+        "name": "lena",
+        "nickname": "lena",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460196656283648000",
+      "type": "Default",
+      "timestamp": "2026-01-12T09:00:12+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Say, that's beautiful! You drew that yourself?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460196677255168000",
+      "type": "Default",
+      "timestamp": "2026-01-12T09:00:17+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "yes! you're in the corner",
+      "author": {
+        "id": "000000000000001011",
+        "name": "lena",
+        "nickname": "lena",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460196710809600000",
+      "type": "Default",
+      "timestamp": "2026-01-12T09:00:25+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "That's ME?! Lookit that! She got the hat right and everything!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559018983424000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "secret santa, everyone gets one name",
+      "author": {
+        "id": "000000000000001012",
+        "name": "theo",
+        "nickname": "theo",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559052537856000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I got mine! Oh, this is gonna be good. I know just what to get him!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559069315072000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "don't tell anyone",
+      "author": {
+        "id": "000000000000001012",
+        "name": "theo",
+        "nickname": "theo",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559098675200000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:25+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "My lips are sealed! ...Tomasz, what size shoe do you wear?",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559111258112000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:28+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "DONALD",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460559123841024000",
+      "type": "Default",
+      "timestamp": "2026-01-13T09:00:31+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "No reason!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921406849024000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "talent show friday, who's performing",
+      "author": {
+        "id": "000000000000001013",
+        "name": "ravi",
+        "nickname": "ravi",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921427820544000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:11+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Me! I'm gonna juggle! Three plates!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921444597760000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:15+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "have you practiced?",
+      "author": {
+        "id": "000000000000001005",
+        "name": "priya",
+        "nickname": "priya",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921457180672000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "All week!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921478152192000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:23+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "how many plates do you have left",
+      "author": {
+        "id": "000000000000001004",
+        "name": "jonas",
+        "nickname": "jonas",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1460921499123712000",
+      "type": "Default",
+      "timestamp": "2026-01-14T09:00:28+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Three! That's why it's THREE!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461283794714624000",
+      "type": "Default",
+      "timestamp": "2026-01-15T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "we're collecting for the animal shelter",
+      "author": {
+        "id": "000000000000001009",
+        "name": "sam",
+        "nickname": "sam",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461283828269056000",
+      "type": "Default",
+      "timestamp": "2026-01-15T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Put me down for two bucks! No, three! Aw, what the heck, five!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461283845046272000",
+      "type": "Default",
+      "timestamp": "2026-01-15T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "that's really generous",
+      "author": {
+        "id": "000000000000001009",
+        "name": "sam",
+        "nickname": "sam",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461283878600704000",
+      "type": "Default",
+      "timestamp": "2026-01-15T09:00:26+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I'll walk to work. It's only nine miles. It's for the PUPPIES!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461646190968832000",
+      "type": "Default",
+      "timestamp": "2026-01-16T09:00:08+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "whoever left 40 rubber ducks in the voice channel, please remove them",
+      "author": {
+        "id": "000000000000001007",
+        "name": "nora",
+        "nickname": "nora",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461646207746048000",
+      "type": "Default",
+      "timestamp": "2026-01-16T09:00:12+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Those are my COUSINS!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461646220328960000",
+      "type": "Default",
+      "timestamp": "2026-01-16T09:00:15+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "really?",
+      "author": {
+        "id": "000000000000001007",
+        "name": "nora",
+        "nickname": "nora",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1461646241300480000",
+      "type": "Default",
+      "timestamp": "2026-01-16T09:00:20+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "No! But it's still RUDE!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462008570445824000",
+      "type": "Default",
+      "timestamp": "2026-01-17T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "the meetup is cancelled because of rain",
+      "author": {
+        "id": "000000000000001008",
+        "name": "kim",
+        "nickname": "kim",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462008604000256000",
+      "type": "Default",
+      "timestamp": "2026-01-17T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Rain?! Since when's a little RAIN... I made POTATO SALAD! For THIRTY!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462008620777472000",
+      "type": "Default",
+      "timestamp": "2026-01-17T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "we could do it at mine",
+      "author": {
+        "id": "000000000000001008",
+        "name": "kim",
+        "nickname": "kim",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462008658526208000",
+      "type": "Default",
+      "timestamp": "2026-01-17T09:00:27+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "What's the address? You like potato salad? You better like potato salad.",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462370958311424000",
+      "type": "Default",
+      "timestamp": "2026-01-18T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "happy anniversary to this server, 3 years!",
+      "author": {
+        "id": "000000000000001001",
+        "name": "mika",
+        "nickname": "mika",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462370987671552000",
+      "type": "Default",
+      "timestamp": "2026-01-18T09:00:13+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Three years! Gee whiz! And I only quit eleven times!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462371000254464000",
+      "type": "Default",
+      "timestamp": "2026-01-18T09:00:16+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "twelve",
+      "author": {
+        "id": "000000000000001005",
+        "name": "priya",
+        "nickname": "priya",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462371029614592000",
+      "type": "Default",
+      "timestamp": "2026-01-18T09:00:23+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "The Tuesday one doesn't count! I came back for my HAT!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462733346177024000",
+      "type": "Default",
+      "timestamp": "2026-01-19T09:00:06+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "please keep this channel for announcements only",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462733362954240000",
+      "type": "Default",
+      "timestamp": "2026-01-19T09:00:10+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "I got an announcement!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462733379731456000",
+      "type": "Default",
+      "timestamp": "2026-01-19T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "is it about chipmunks",
+      "author": {
+        "id": "000000000000001006",
+        "name": "tomasz",
+        "nickname": "tomasz",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1462733396508672000",
+      "type": "Default",
+      "timestamp": "2026-01-19T09:00:18+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "...it was gonna be.",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1463095729848320000",
+      "type": "Default",
+      "timestamp": "2026-01-20T09:00:05+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "lost and found: one blue hat",
+      "author": {
+        "id": "000000000000001003",
+        "name": "bex",
+        "nickname": "bex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1463095750819840000",
+      "type": "Default",
+      "timestamp": "2026-01-20T09:00:10+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "THAT'S MINE! Where was it?!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1463095767597056000",
+      "type": "Default",
+      "timestamp": "2026-01-20T09:00:14+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "on your head",
+      "author": {
+        "id": "000000000000001003",
+        "name": "bex",
+        "nickname": "bex",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1463095780179968000",
+      "type": "Default",
+      "timestamp": "2026-01-20T09:00:17+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "...",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    },
+    {
+      "id": "1463095801151488000",
+      "type": "Default",
+      "timestamp": "2026-01-20T09:00:22+00:00",
+      "timestampEdited": null,
+      "isPinned": false,
+      "content": "Well, who PUT it there?!",
+      "author": {
+        "id": "000000000000001002",
+        "name": "donald",
+        "nickname": "Donald Duck",
+        "isBot": false
+      },
+      "attachments": [],
+      "embeds": [],
+      "reactions": [],
+      "mentions": []
+    }
+  ],
+  "messageCount": 85
+}

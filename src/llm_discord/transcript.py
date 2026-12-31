@@ -14,7 +14,7 @@ one transcript, and a single model learns both who speaks next and how they soun
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from typing import NamedTuple
 
 from .store import Message
@@ -33,7 +33,10 @@ class Window(NamedTuple):
     turns: list[Turn]
 
 
-_URL = re.compile(r"<?https?://\S+", re.IGNORECASE)
+_URL = re.compile(
+    r"<?https?://\S+|(?<![\w.@/])(?:www\.|discord\.gg/|discord(?:app)?\.com/invite/)\S+", re.IGNORECASE
+)
+_URL_HINT = re.compile(r"://|www\.|discord", re.IGNORECASE)
 _CUSTOM_EMOJI = re.compile(r"<a?:(\w+):\d+>")
 _USER_MENTION = re.compile(r"<@!?(\d+)>")
 _OTHER_MARKUP = re.compile(r"<@&\d+>|<#\d+>|<t:-?\d+(?::\w)?>|</[\w -]+:\d+>|<id:\w+>")
@@ -48,7 +51,7 @@ _EMAIL = re.compile(r"[\w.+-]++(@[\w-]++\.[\w.-]*\w)?")
 _EMAIL_DOMAIN = re.compile(r"@[\w-]++\.[\w.-]*\w")
 _TOKEN = re.compile(r"\b[MNO][\w-]{22,27}\.[\w-]{6}\.[\w-]{27,}")
 _JWT = re.compile(r"\beyJ[\w-]{10,}+\.[\w-]++\.[\w-]*+")
-_KEY = re.compile(r"\b(?:sk|pk|ghp|gho|xox[abp]|hf|AKIA)[-_]?[A-Za-z0-9_-]{16,}")
+_KEY = re.compile(r"\b(?:(?:sk|pk|ghp|gho|xox[abp]|hf)[-_]|AKIA)[A-Za-z0-9_-]{16,}")
 _KEY_PREFIX = re.compile(r"sk|pk|ghp|gho|xox|hf|AKIA")
 _ACCOUNT = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
 _NUMBER = re.compile(r"\b(?:\d[ -]?){13,19}\b")
@@ -111,7 +114,7 @@ def clean(content: str, users: Mapping[str, str] | None = None) -> str:
     if _BOT_COMMAND.match(content):
         return ""
     text = content
-    if "://" in text:
+    if _URL_HINT.search(text):
         text = _URL.sub("", text)
     if "<" in text:
         text = _CUSTOM_EMOJI.sub(r":\1:", text)
@@ -191,6 +194,22 @@ def render_turn(turn: Turn) -> str:
 
 def render(channel: str, turns: Iterable[Turn]) -> str:
     return f"#{channel.lstrip('#')}\n" + "".join(map(render_turn, turns))
+
+
+def spans(window: Window, names: Collection[str]) -> list[tuple[int, int]]:
+    """Where these people's messages are in `render(*window)`, as character ranges.
+
+    A range starts after "<name>" and ends after the "<" of the next message, which is what
+    tells the model to stop.
+    """
+    result = []
+    position = len(render(window.channel, []))
+    for turn in window.turns:
+        end = position + len(render_turn(turn))
+        if turn.name in names:
+            result.append((position + len(turn.name) + 2, end + 1))
+        position = end
+    return result
 
 
 def prompt(channel: str, history: list[Turn], speaker: str | None = None) -> str:

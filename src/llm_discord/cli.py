@@ -15,6 +15,7 @@ from rich.markup import escape
 from rich.table import Table
 
 from . import UserError
+from .group import MIN_MESSAGES
 from .importers import SUPPORTED
 from .importers import read as read_export
 from .store import Message, Store
@@ -120,6 +121,8 @@ def cmd_stats(args: argparse.Namespace) -> None:
     for w in chat.windows:
         channels[w.channel] += len(w.turns)
     listed = ", ".join(f"#{escape(c)} {n:,}" for c, n in channels.most_common(8))
+    if len(channels) > 8:
+        listed += f" and {len(channels) - 8} more"
     console.print(f"{len(turns):,} usable messages in {len(chat.windows):,} conversations: {listed}")
 
 
@@ -153,7 +156,19 @@ def cmd_train(args: argparse.Namespace) -> None:
     for author_id, name in chat.people.items():
         if not name.startswith("Person "):  # their id is a phone number
             author_ids.setdefault(name, []).append(author_id)
-    settings = Settings(args.base, args.epochs, args.learning_rate, args.rank, args.seed)
+    voices = None
+    if args.person:
+        counts = Counter(t.name for w in train_windows for t in w.turns)
+        known = {name.casefold(): name for name in counts}
+        for name in args.person:
+            if counts[known.get(name.casefold(), "")] < MIN_MESSAGES:
+                raise UserError(
+                    f"{name} needs at least {MIN_MESSAGES} messages to train on. See: llm-discord stats"
+                )
+        voices = sorted({known[name.casefold()] for name in args.person})
+    settings = Settings(
+        args.base, args.epochs, args.learning_rate, args.rank, args.seed, voices, args.four_bit
+    )
     out = args.out or Path("runs") / datetime.now().strftime("%Y%m%d-%H%M%S")
     train(train_windows, held_out, author_ids, settings, out, console)
     console.print(f"Talk to them: [bold]llm-discord chat {escape(str(out))}[/]")
@@ -174,7 +189,7 @@ def cmd_chat(args: argparse.Namespace) -> None:
     from .group import Group
 
     with console.status("Loading the model"):
-        group = Group.load(args.run, args.endpoint, args.endpoint_model)
+        group = Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature)
     colors = {name: COLORS[i % len(COLORS)] for i, name in enumerate(group.people)}
     console.print(f"[bold]#{escape(group.channel)}[/] with {escape(', '.join(group.people))}")
     console.print("[dim]Start with a name to ask one person. Enter lets them talk. Ctrl-D leaves.[/]")
@@ -214,7 +229,7 @@ def cmd_bot(args: argparse.Namespace) -> None:
 
     if not args.run and not args.log:
         raise UserError("Nothing to do. Pass a training run to talk, --log to save messages, or both.")
-    group = Group.load(args.run, args.endpoint, args.endpoint_model) if args.run else None
+    group = Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature) if args.run else None
     run(config.token, Store(args.db), group, config.names, args.log)
 
 
@@ -227,10 +242,24 @@ def cmd_export(args: argparse.Namespace) -> None:
     console.print(f"Merged model in [bold]{args.out}[/]")
 
 
+def rate(value: str) -> float:
+    number = float(value)
+    if not 0 < number < 1:
+        raise argparse.ArgumentTypeError("must be between 0 and 1")
+    return number
+
+
 def positive(value: str) -> int:
     number = int(value)
     if number < 1:
         raise argparse.ArgumentTypeError("must be at least 1")
+    return number
+
+
+def temperature(value: str) -> float:
+    number = float(value)
+    if not 0 < number <= 2:
+        raise argparse.ArgumentTypeError("must be above 0 and at most 2")
     return number
 
 
@@ -263,8 +292,17 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser("train", help="fine-tune a LoRA adapter")
     p.add_argument("--out", type=Path, help="where to write the run (default: runs/<time>)")
     p.add_argument("--base", default="Qwen/Qwen3-4B-Base", help="base model on Hugging Face, or a folder")
+    p.add_argument(
+        "--person",
+        action="append",
+        metavar="NAME",
+        help="learn only this person or character; the others are just people they talk to (repeatable)",
+    )
+    p.add_argument(
+        "--4bit", dest="four_bit", action="store_true", help="QLoRA: about half the memory, NVIDIA only"
+    )
     p.add_argument("--epochs", type=positive, help="default: 3 to 6, more for small chats")
-    p.add_argument("--learning-rate", type=float, default=2e-4)
+    p.add_argument("--learning-rate", type=rate, default=2e-4)
     p.add_argument("--rank", type=positive, default=16, help="LoRA rank")
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(run_command=cmd_train)
@@ -274,9 +312,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--replies", type=positive, default=300, help="how many replies to generate")
     p.set_defaults(run_command=cmd_eval)
 
-    def add_endpoint(p: argparse.ArgumentParser) -> None:
+    def add_model_options(p: argparse.ArgumentParser) -> None:
         p.add_argument(
             "--endpoint", metavar="URL", help="use an OpenAI-compatible server, e.g. http://host/v1"
+        )
+        p.add_argument(
+            "--temperature",
+            type=temperature,
+            help="lower makes more sense, higher surprises more (default: 0.9, or 0.7 for one person)",
         )
         p.add_argument(
             "--endpoint-model", default="default", metavar="NAME", help="model name on that server"
@@ -285,13 +328,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser("chat", help="talk to the group in the terminal")
     p.add_argument("run", type=Path)
     p.add_argument("--name", default="you", help="the name you have in the chat")
-    add_endpoint(p)
+    add_model_options(p)
     p.set_defaults(run_command=cmd_chat)
 
     p = commands.add_parser("bot", help="run the Discord bot")
     p.add_argument("run", type=Path, nargs="?", help="training run to speak with")
     p.add_argument("--log", action="store_true", help="save the messages of people who use /optin")
-    add_endpoint(p)
+    add_model_options(p)
     p.set_defaults(run_command=cmd_bot)
 
     p = commands.add_parser("export", help="merge the adapter into the base model, for llama.cpp or vLLM")

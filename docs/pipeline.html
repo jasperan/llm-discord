@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Source of docs/pipeline.png:
+     google-chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1200,800 --screenshot=docs/pipeline.png docs/pipeline.html -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1200px; height: 800px; padding: 36px 40px; background: #f4f1ea; color: #1d1f23;
+         font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif }
+  main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 30px 36px; height: 100% }
+  section { display: flex; flex-direction: column; min-height: 0 }
+  h2 { font-size: 20px; margin-bottom: 2px }
+  h2 b { display: inline-block; width: 28px; color: #c2410c }
+  p.how { font: 14px/1.5 ui-monospace, Menlo, "DejaVu Sans Mono", monospace; color: #5b5f66; margin: 0 0 10px 28px }
+  .box { flex: 1; border-radius: 10px; padding: 18px 20px; overflow: hidden }
+  .discord { background: #313338; color: #dbdee1 }
+  .m { display: flex; gap: 12px; margin-bottom: 13px }
+  .a { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; color: #fff }
+  .n { font-weight: 600 } .n i { font: 12px sans-serif; color: #949ba4; margin-left: 6px }
+  .tag { font-size: 11px; background: #5865f2; color: #fff; border-radius: 3px; padding: 1px 5px; margin-left: 6px }
+  pre { font: 14px/1.5 ui-monospace, Menlo, "DejaVu Sans Mono", monospace; white-space: pre-wrap }
+  .file { background: #fff; border: 1px solid #d9d3c5 }
+  .file em { font-style: normal; background: #fde3c8 }
+  .text { background: #fff; border: 1px solid #d9d3c5; color: #8a8d93 }
+  .text em { font-style: normal; color: #1d1f23; background: #fde3c8 }
+  .note { margin-top: 14px; font-size: 14px; color: #5b5f66 }
+</style>
+<main>
+  <section>
+    <h2><b>1</b>Your server</h2>
+    <p class="how">#general</p>
+    <div class="box discord">
+      <div class="m"><div class="a" style="background:#3f8f6b">S</div><div><div class="n">sam<i>09:02</i></div>donald, what do you do for a living?</div></div>
+      <div class="m"><div class="a" style="background:#c2410c">D</div><div><div class="n">Donald Duck<i>09:02</i></div>What DON'T I do! I been a night watchman, a window washer, a riveter, a piano mover...</div></div>
+      <div class="m"><div class="a" style="background:#3f8f6b">S</div><div><div class="n">sam<i>09:02</i></div>what happened to the piano job</div></div>
+      <div class="m"><div class="a" style="background:#c2410c">D</div><div><div class="n">Donald Duck<i>09:02</i></div>We don't talk about the piano.</div></div>
+    </div>
+  </section>
+  <section>
+    <h2><b>2</b>Exported</h2>
+    <p class="how">llm-discord import discord-export/*.json</p>
+    <div class="box file"><pre>{
+  "type": "Default",
+  "timestamp": "2026-01-11T09:02:26+00:00",
+  "content": <em>"We don't talk about the piano."</em>,
+  "author": {
+    "id": "000000000000001002",
+    "name": "donald",
+    "nickname": <em>"Donald Duck"</em>,
+    "isBot": false
+  },
+  ...
+}</pre></div>
+  </section>
+  <section>
+    <h2><b>3</b>What the model reads</h2>
+    <p class="how">llm-discord train --person "Donald Duck"</p>
+    <div class="box text"><pre>#general
+&lt;sam&gt; donald, what do you do for a living?
+&lt;Donald Duck&gt;<em> What DON'T I do! I been a night watchman, a window washer, a riveter, a piano mover...</em>
+&lt;sam&gt; what happened to the piano job
+&lt;Donald Duck&gt;<em> We don't talk about the piano.</em></pre>
+    <p class="note">Only the highlighted text is learned. The rest is there so that he knows what he is answering.</p></div>
+  </section>
+  <section>
+    <h2><b>4</b>Somebody new says something</h2>
+    <p class="how">llm-discord bot runs/donald</p>
+    <div class="box discord" id="reply"><div class="m"><div class="a" style="background:#7c5cbf">A</div><div><div class="n">alex<i>20:14</i></div>can you explain how a black hole works?</div></div>
+      <div class="m"><div class="a" style="background:#c2410c">D</div><div><div class="n">Donald Duck (bot)<span class="tag">APP</span><i>20:14</i></div>Sure. It's a lot like a bathtub. Throw a marble in there, it's gone forever.</div></div>
+      <div class="m"><div class="a" style="background:#7c5cbf">A</div><div><div class="n">alex<i>20:15</i></div>i think ducks are overrated</div></div>
+      <div class="m"><div class="a" style="background:#c2410c">D</div><div><div class="n">Donald Duck (bot)<span class="tag">APP</span><i>20:15</i></div>I'm a duck! I'm not overrated!</div></div></div>
+  </section>
+</main>
