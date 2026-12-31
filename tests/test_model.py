@@ -113,8 +113,9 @@ def test_learning_one_person(tmp_path, monkeypatch, base, capsys):
     info = json.loads((tmp_path / "run" / "group.json").read_text())
     assert info["voices"] == ["Donald Duck"]
 
+    assert (tmp_path / "run").stat().st_mode & 0o077 == 0
     output = run("eval", "run", "--replies", 10)
-    assert "Donald Duck" in output and "Leo" not in output and "next speaker" not in output
+    assert "words in capitals" in output and "recognised" not in output and "next speaker" not in output
     group = Group.load(tmp_path / "run")
     assert list(group.people) == ["Donald Duck"]
     assert group.backend.temperature == 0.7

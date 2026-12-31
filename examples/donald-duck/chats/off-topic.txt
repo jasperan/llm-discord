@@ -142,8 +142,8 @@ Donald: I got the lamp, the window, and my own foot! He's on the ceiling right n
 
 bex: say sorry to jonas
 Donald: What for?!
-bex: you called him a big baboon
-Donald: Okay, okay! I'm sorry you're a big baboon!
+bex: you called him a big blowhard
+Donald: Okay, okay! I'm sorry you're a big blowhard!
 bex: donald
 Donald: ...sorry, Jonas.
 jonas: it's fine

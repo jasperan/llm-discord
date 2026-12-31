@@ -135,11 +135,13 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     voices = info.get("voices")
     known = {n for n, count in in_training.items() if count >= MIN_MESSAGES}
     people = {n for n in voices or known if in_held_out[n] >= POOL}
-    # Whom the classifier can choose from. A single voice has to be told apart from the others in the chat.
-    suspects = known if voices else people
-    if len(suspects) < 2 or not people:
+    # One person cannot be told apart from anybody. Against the people they talk to, who write less, the
+    # classifier takes any longer message for theirs, whoever wrote it.
+    alone = len(voices or []) == 1
+    if not people or (len(people) < 2 and not alone):
+        who = "a person" if alone else "two people"
         raise UserError(
-            f"Evaluation needs two people with at least {POOL} held-out messages each. Import more messages."
+            f"Evaluation needs {who} with at least {POOL} held-out messages. Import more messages."
         )
     contexts = [
         (w.channel, w.turns[max(0, i - CONTEXT) : i], turn)
@@ -156,6 +158,8 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
             if history[-1].name != turn.name
         ]
         contexts = [c for c in contexts if c[1]]
+    if not alone and limit < POOL * len(people) * 2:
+        raise UserError(f"--replies must be at least {POOL * len(people) * 2} for {len(people)} people.")
     rng = random.Random(0)
     rng.shuffle(contexts)
     contexts = contexts[:limit]
@@ -207,7 +211,7 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     with local.model.disable_adapter():
         base, base_next = generate("base model"), next_speaker()
 
-    classifier = StyleClassifier(t for t in train_turns if t.name in suspects)
+    classifier = StyleClassifier(t for t in train_turns if t.name in people)
     corpus = "\n".join(words(t.text) for t in train_turns)
 
     def recognised(texts: list[str], names: list[str]) -> dict[str, float]:
@@ -222,9 +226,9 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
 
     def measure(texts: list[str], names: list[str]) -> dict:
         plain = [words(t) for t in texts]
-        by_person = recognised(texts, names)
+        by_person = {} if alone else recognised(texts, names)
         return {
-            "recognised": sum(by_person.values()) / len(by_person),
+            "recognised": sum(by_person.values()) / len(by_person) if by_person else None,
             "by_person": by_person,
             "copied": sum(len(p.split()) >= COPY_WORDS and p in corpus for p in plain) / len(texts),
             "median_words": median_low(len(p.split()) for p in plain),
@@ -263,8 +267,9 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
     def row(label: str, key: str, form: str, **options) -> None:
         table.add_row(label, *(form.format(column[key]) for column in columns.values()), **options)
 
-    row(f"author recognised from {POOL} messages", "recognised", "{:.0%}")
-    for name in sorted(people, key=in_training.get, reverse=True):
+    if not alone:
+        row(f"author recognised from {POOL} messages", "recognised", "{:.0%}")
+    for name in [] if alone else sorted(people, key=in_training.get, reverse=True):
         cells = (f"{column['by_person'][name]:.0%}" for column in columns.values())
         table.add_row(f"  {escape(name)}", *cells, style="dim")
     row("copied from the training data", "copied", "{:.0%}")
@@ -274,11 +279,12 @@ def evaluate(run: Path, console: Console, limit: int = 300) -> dict:
         table.add_row("next speaker predicted", f"{base_next:.0%}", f"{tuned_next:.0%}", "")
     table.add_row("loss per token", f"{loss['base']:.2f}", f"{loss['tuned']:.2f}", "")
     console.print(table)
-    guess = f"Chance: {1 / len(suspects):.0%} for the author"
+    guess = "" if alone else f" Chance: {1 / len(people):.0%} for the author"
     if not voices:
         guess += f"; {speaker['back_and_forth']:.0%} for the next speaker, by always naming the previous one"
+    guess += "." if guess else ""
     console.print(
-        f"{len(contexts)} replies to {moments} held-out moments. {guess}.\n"
+        f"{len(contexts)} replies to {moments} held-out moments.{guess}\n"
         f"Read the replies side by side: [bold]{escape(str(run / 'samples.md'))}[/]"
     )
     return result

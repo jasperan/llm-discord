@@ -137,3 +137,11 @@ def test_style_classifier_tells_voices_apart():
     classifier = StyleClassifier(turns)
     assert classifier.guess("omggg yess!!") == "Ana"
     assert classifier.guess("That would not be quite right.") == "Leo"
+
+
+def test_a_lone_person_does_not_answer_themselves():
+    script = Script(" hiya", " me again")
+    turns = list(
+        Group({"Donald Duck": 50, "sam": 40}, "g", script, voices=["Donald Duck"]).reply(ME, chime_in=1)
+    )
+    assert turns == [Turn("Donald Duck", "hiya")]

@@ -121,6 +121,8 @@ def cmd_stats(args: argparse.Namespace) -> None:
     for w in chat.windows:
         channels[w.channel] += len(w.turns)
     listed = ", ".join(f"#{escape(c)} {n:,}" for c, n in channels.most_common(8))
+    if len(channels) > 8:
+        listed += f" and {len(channels) - 8} more"
     console.print(f"{len(turns):,} usable messages in {len(chat.windows):,} conversations: {listed}")
 
 
@@ -240,6 +242,13 @@ def cmd_export(args: argparse.Namespace) -> None:
     console.print(f"Merged model in [bold]{args.out}[/]")
 
 
+def rate(value: str) -> float:
+    number = float(value)
+    if not 0 < number < 1:
+        raise argparse.ArgumentTypeError("must be between 0 and 1")
+    return number
+
+
 def positive(value: str) -> int:
     number = int(value)
     if number < 1:
@@ -293,7 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--4bit", dest="four_bit", action="store_true", help="QLoRA: about half the memory, NVIDIA only"
     )
     p.add_argument("--epochs", type=positive, help="default: 3 to 6, more for small chats")
-    p.add_argument("--learning-rate", type=float, default=2e-4)
+    p.add_argument("--learning-rate", type=rate, default=2e-4)
     p.add_argument("--rank", type=positive, default=16, help="LoRA rank")
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(run_command=cmd_train)

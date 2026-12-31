@@ -237,7 +237,7 @@ def train(
     if device == "cpu":
         console.print("[yellow]No GPU found.[/] This works on a CPU but takes hours, even for a small model.")
     console.print(f"  before     held-out loss {base_loss:.3f}")
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(mode=0o700, parents=True, exist_ok=True)  # it holds the chat
     # Evaluation must use this very split: a new one would call trained text "held out".
     (out / CONVERSATIONS).write_text(
         json.dumps({"train": train_windows, "held_out": held_out}, ensure_ascii=False), encoding="utf-8"

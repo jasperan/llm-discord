@@ -253,7 +253,9 @@ class Group:
                 if not people:
                     return
                 others = [n for n in people if n != speaker] if i else people
-                speaker = self.pick(history, others or people, channel)
+                if not others:
+                    return
+                speaker = self.pick(history, others, channel)
             turn = self.say(history, speaker, channel)
             if turn is None:
                 return

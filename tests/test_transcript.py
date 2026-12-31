@@ -162,3 +162,10 @@ def test_prompt_keeps_the_newest_messages():
     assert "<Ana> 99 " in text and "<Ana> 0 " not in text
     assert text.endswith("\n<Bob>")
     assert len(text.encode()) <= WINDOW_BYTES + 30
+
+
+def test_links_without_a_scheme_go_and_ordinary_words_stay():
+    assert clean("join discord.gg/abc123 now") == "join now"
+    assert clean("see www.example.com/secret") == "see"
+    assert clean("i love skateboardingcompetitions") == "i love skateboardingcompetitions"
+    assert clean("discord is down") == "discord is down"
