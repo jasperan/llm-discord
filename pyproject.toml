@@ -17,6 +17,7 @@ dependencies = [
 # Needed to train, evaluate, export, and to run the model in-process.
 # A bot that talks to an inference server (--endpoint) does not need it.
 gpu = [
+    "bitsandbytes>=0.45",
     "peft>=0.18",
     "torch>=2.6",
     "transformers>=4.56",

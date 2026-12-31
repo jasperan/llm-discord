@@ -14,7 +14,7 @@ one transcript, and a single model learns both who speaks next and how they soun
 """
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping
 from typing import NamedTuple
 
 from .store import Message
@@ -191,6 +191,22 @@ def render_turn(turn: Turn) -> str:
 
 def render(channel: str, turns: Iterable[Turn]) -> str:
     return f"#{channel.lstrip('#')}\n" + "".join(map(render_turn, turns))
+
+
+def spans(window: Window, names: Collection[str]) -> list[tuple[int, int]]:
+    """Where these people's messages are in `render(*window)`, as character ranges.
+
+    A range starts after "<name>" and ends after the "<" of the next message, which is what
+    tells the model to stop.
+    """
+    result = []
+    position = len(render(window.channel, []))
+    for turn in window.turns:
+        end = position + len(render_turn(turn))
+        if turn.name in names:
+            result.append((position + len(turn.name) + 2, end + 1))
+        position = end
+    return result
 
 
 def prompt(channel: str, history: list[Turn], speaker: str | None = None) -> str:

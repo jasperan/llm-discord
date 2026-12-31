@@ -17,6 +17,7 @@ from .transcript import Turn, parse, prompt
 STOP = "\n<"
 MAX_NEW_TOKENS = 200
 TEMPERATURE = 0.9
+ONE_PERSON_TEMPERATURE = 0.7  # a character who has to carry the whole chat should make more sense
 TOP_P = 0.95
 CHIME_IN = 0.35  # chance that somebody else reacts too
 MIN_MESSAGES = 20  # rarer names appear in the history but never get a voice
@@ -29,10 +30,16 @@ class Backend(Protocol):
         """Log-probability of each continuation, or None when the backend cannot tell."""
 
 
+def usual_temperature(info: dict) -> float:
+    return ONE_PERSON_TEMPERATURE if len(info.get("voices") or []) == 1 else TEMPERATURE
+
+
 class Local:
     """Base model plus adapter, in this process."""
 
-    def __init__(self, run: Path, base: str):
+    temperature = TEMPERATURE
+
+    def __init__(self, run: Path, base: str, four_bit: bool = False, trainable: bool = False):
         try:
             import torch
             from peft import PeftModel
@@ -45,9 +52,9 @@ class Local:
                 "Or point --endpoint at an inference server."
             ) from error
         self.torch = torch
-        model, self.tokenizer = load_base(base)
+        model, self.tokenizer = load_base(base, four_bit)
         self.tokenizer.padding_side = "left"
-        self.model = PeftModel.from_pretrained(model, run).eval()
+        self.model = PeftModel.from_pretrained(model, run, is_trainable=trainable).eval()
         self.stop = StopStringCriteria(self.tokenizer, [STOP])
         self.stopping_criteria = StoppingCriteriaList([self.stop])
 
@@ -57,7 +64,7 @@ class Local:
             output = self.model.generate(
                 **inputs,
                 do_sample=True,
-                temperature=TEMPERATURE,
+                temperature=self.temperature,
                 top_p=TOP_P,
                 top_k=0,
                 max_new_tokens=MAX_NEW_TOKENS,
@@ -104,6 +111,8 @@ class Local:
 class Endpoint:
     """An OpenAI-compatible /v1/completions server, such as llama-server, vLLM or Ollama."""
 
+    temperature = TEMPERATURE
+
     def __init__(self, url: str, model: str = "default"):
         self.url = url.rstrip("/") + "/completions"
         self.model = model
@@ -119,7 +128,7 @@ class Endpoint:
             "model": self.model,
             "prompt": text,
             "max_tokens": MAX_NEW_TOKENS,
-            "temperature": TEMPERATURE,
+            "temperature": self.temperature,
             "top_p": TOP_P,
             "stop": [STOP],
         }
@@ -152,19 +161,35 @@ class Group:
         channel: str,
         backend: Backend,
         author_ids: dict[str, list[str]] | None = None,
+        voices: Collection[str] | None = None,
     ):
-        """`people` maps names to how many messages they have in the training data."""
+        """`people` maps names to how many messages they have in the training data.
+
+        `voices` are the ones the model was trained to speak as, when that is not everybody.
+        """
         self.author_ids = author_ids or {}
-        self.people = {n: c for n, c in people.items() if c >= MIN_MESSAGES} or people
+        self.people = {
+            n: c for n, c in people.items() if (n in voices if voices else c >= MIN_MESSAGES)
+        } or people
         self.script_line = re.compile(rf"(?:^|\s)(?:{'|'.join(map(re.escape, people))}): ")
         self.channel = channel
         self.backend = backend
 
     @classmethod
-    def load(cls, run: Path, endpoint: str | None = None, model: str = "default") -> "Group":
+    def load(
+        cls,
+        run: Path,
+        endpoint: str | None = None,
+        model: str = "default",
+        temperature: float | None = None,
+    ) -> "Group":
         info = load_run(run)
-        backend = Endpoint(endpoint, model) if endpoint else Local(run, info["base"])
-        return cls(info["people"], next(iter(info["channels"])), backend, info["author_ids"])
+        backend = (
+            Endpoint(endpoint, model) if endpoint else Local(run, info["base"], info.get("four_bit", False))
+        )
+        backend.temperature = temperature or usual_temperature(info)
+        channel = next(iter(info["channels"]))
+        return cls(info["people"], channel, backend, info["author_ids"], info.get("voices"))
 
     def addressed(self, text: str, people: Iterable[str]) -> str | None:
         """The person a message starts with: "liza, you up?" or "@Mrs Pearce tea please".
