@@ -213,7 +213,9 @@ Pass `--endpoint` for another URL and `--endpoint-model` for another model name.
 llm-discord chat runs/friends --muse-glimmer
 ```
 
-Muse-Glimmer needs its own server: ExLlamaV3 through TabbyAPI, with about 8.7 GB of free GPU memory. It is not an Ollama
+Muse-Glimmer needs its own server: ExLlamaV3 through TabbyAPI, with about 8.7 GB of free GPU memory. Add
+`--served-model-name muse-glimmer --port 8020 --disable-auth true --max-seq-len 32768` to the model page's TabbyAPI start
+command, and keep it on `127.0.0.1`, because it has no login. It is not an Ollama
 or llama.cpp model, and it is text-only. The server applies its own recommended sampling, so `--temperature` does not
 apply to this option.
 
