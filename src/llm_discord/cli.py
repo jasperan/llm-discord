@@ -15,7 +15,7 @@ from rich.markup import escape
 from rich.table import Table
 
 from . import UserError
-from .group import MIN_MESSAGES
+from .group import MIN_MESSAGES, MUSE_URL
 from .importers import SUPPORTED
 from .importers import read as read_export
 from .store import Message, Store
@@ -189,7 +189,7 @@ def cmd_chat(args: argparse.Namespace) -> None:
     from .group import Group
 
     with console.status("Loading the model"):
-        group = Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature)
+        group = Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature, args.muse_glimmer)
     colors = {name: COLORS[i % len(COLORS)] for i, name in enumerate(group.people)}
     console.print(f"[bold]#{escape(group.channel)}[/] with {escape(', '.join(group.people))}")
     console.print("[dim]Start with a name to ask one person. Enter lets them talk. Ctrl-D leaves.[/]")
@@ -229,7 +229,11 @@ def cmd_bot(args: argparse.Namespace) -> None:
 
     if not args.run and not args.log:
         raise UserError("Nothing to do. Pass a training run to talk, --log to save messages, or both.")
-    group = Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature) if args.run else None
+    group = (
+        Group.load(args.run, args.endpoint, args.endpoint_model, args.temperature, args.muse_glimmer)
+        if args.run
+        else None
+    )
     run(config.token, Store(args.db), group, config.names, args.log)
 
 
@@ -314,7 +318,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     def add_model_options(p: argparse.ArgumentParser) -> None:
         p.add_argument(
-            "--endpoint", metavar="URL", help="use an OpenAI-compatible server, e.g. http://host/v1"
+            "--endpoint",
+            metavar="URL",
+            help="use an OpenAI-compatible server, e.g. http://host/v1 (or the URL for --muse-glimmer)",
         )
         p.add_argument(
             "--temperature",
@@ -323,6 +329,11 @@ def build_parser() -> argparse.ArgumentParser:
         )
         p.add_argument(
             "--endpoint-model", default="default", metavar="NAME", help="model name on that server"
+        )
+        p.add_argument(
+            "--muse-glimmer",
+            action="store_true",
+            help=f"use a local Muse-Glimmer server through its chat route (default: {MUSE_URL})",
         )
 
     p = commands.add_parser("chat", help="talk to the group in the terminal")

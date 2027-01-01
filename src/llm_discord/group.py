@@ -21,6 +21,15 @@ ONE_PERSON_TEMPERATURE = 0.7  # a character who has to carry the whole chat shou
 TOP_P = 0.95
 CHIME_IN = 0.35  # chance that somebody else reacts too
 MIN_MESSAGES = 20  # rarer names appear in the history but never get a voice
+MUSE_URL = "http://127.0.0.1:8020/v1"
+MUSE_MODEL = "muse-glimmer"
+MUSE_MAX_TOKENS = 4096
+MUSE_TIMEOUT = 600  # seconds: a hard question took 152 s on a busy GPU
+MUSE_SYSTEM = (
+    "You are continuing an IRC-style group chat log. The log ends with the name of the person "
+    "who speaks next, in angle brackets. Write only their next message: no name, no angle "
+    "brackets and no commentary, in the style of the chat."
+)
 
 
 class Backend(Protocol):
@@ -154,6 +163,80 @@ class Endpoint:
             raise UserError(f"{self.url} did not answer like a completions API.") from error
 
 
+class ChatEndpoint:
+    """An OpenAI-compatible /v1/chat/completions server, for Muse-Glimmer and other thinking models."""
+
+    def __init__(self, url: str = MUSE_URL, model: str = MUSE_MODEL):
+        self.url = url.rstrip("/") + "/chat/completions"
+        self.model = model
+
+    def complete(self, prompts: list[str]) -> list[str]:
+        return [self._one(p) for p in prompts]
+
+    def score(self, text: str, continuations: list[str]) -> None:
+        return None  # the chat API has no portable way to ask
+
+    def _one(self, text: str) -> str:
+        speaker = re.search(r"<([^<>\n]+)>$", text)
+        for max_tokens in (MUSE_MAX_TOKENS, MUSE_MAX_TOKENS * 2):
+            choice = self._choice(self._ask(text, max_tokens))
+            answer = ((choice.get("message") or {}).get("content") or "").strip()
+            if answer:
+                return self._without_name(answer, speaker[1] if speaker else None)
+            if choice.get("finish_reason") != "length":
+                break
+        if choice.get("finish_reason") == "length":
+            raise UserError(
+                f"{self.url} used all {max_tokens} tokens thinking and wrote no answer. "
+                "Try again, or use a shorter prompt."
+            )
+        raise UserError(f"{self.url} answered with no message.")
+
+    def _ask(self, text: str, max_tokens: int) -> dict:
+        body = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": MUSE_SYSTEM},
+                {"role": "user", "content": text},
+            ],
+            "max_tokens": max_tokens,
+            "reasoning_effort": "low",
+        }
+        request = urllib.request.Request(
+            self.url, json.dumps(body).encode(), {"Content-Type": "application/json"}
+        )
+
+        def send() -> dict:
+            with urllib.request.urlopen(request, timeout=MUSE_TIMEOUT) as response:
+                return json.load(response)
+
+        try:
+            try:
+                return send()
+            except (ConnectionError, http.client.IncompleteRead):
+                return send()
+        except urllib.error.HTTPError as error:
+            detail = error.read(300).decode(errors="replace").strip()
+            raise UserError(f"{self.url} answered {error.code}: {detail or error.reason}") from error
+        except (OSError, http.client.HTTPException) as error:
+            raise UserError(f"{self.url} cannot be reached: {error}") from error
+        except (ValueError, LookupError, TypeError) as error:
+            raise UserError(f"{self.url} did not answer like a chat API.") from error
+
+    def _choice(self, reply: dict) -> dict:
+        try:
+            return reply["choices"][0]
+        except (LookupError, TypeError) as error:
+            raise UserError(f"{self.url} did not answer like a chat API.") from error
+
+    @staticmethod
+    def _without_name(answer: str, speaker: str | None) -> str:
+        if not speaker:
+            return answer
+        name = re.escape(speaker)
+        return re.sub(rf"^(?:<{name}>|{name}\s*:)\s*", "", answer, flags=re.IGNORECASE).strip()
+
+
 class Group:
     def __init__(
         self,
@@ -182,11 +265,15 @@ class Group:
         endpoint: str | None = None,
         model: str = "default",
         temperature: float | None = None,
+        muse_glimmer: bool = False,
     ) -> "Group":
         info = load_run(run)
-        backend = (
-            Endpoint(endpoint, model) if endpoint else Local(run, info["base"], info.get("four_bit", False))
-        )
+        if muse_glimmer:
+            backend = ChatEndpoint(endpoint or MUSE_URL, model if model != "default" else MUSE_MODEL)
+        elif endpoint:
+            backend = Endpoint(endpoint, model)
+        else:
+            backend = Local(run, info["base"], info.get("four_bit", False))
         backend.temperature = temperature or usual_temperature(info)
         channel = next(iter(info["channels"]))
         return cls(info["people"], channel, backend, info["author_ids"], info.get("voices"))
