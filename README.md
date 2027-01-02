@@ -201,6 +201,24 @@ llm-discord bot runs/friends --endpoint http://localhost:8080/v1
 `chat` takes `--endpoint` too. Any server with an OpenAI-style `/v1/completions` route will do. That API cannot score
 names, so here the friends answer in proportion to how much they write.
 
+### Muse-Glimmer
+
+`chat` and `bot` also accept `--muse-glimmer`, a preconfigured option for a local
+[Muse-Glimmer 1.5 30B](https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR) server. It uses the
+OpenAI-compatible `/v1/chat/completions` route at `http://127.0.0.1:8020/v1` as model `muse-glimmer`, which keeps the
+model's thinking out of the reply. It is not the default, and it continues the transcript without your fine-tuned adapter.
+Pass `--endpoint` for another URL and `--endpoint-model` for another model name.
+
+```bash
+llm-discord chat runs/friends --muse-glimmer
+```
+
+Muse-Glimmer needs its own server: ExLlamaV3 through TabbyAPI, with about 8.7 GB of free GPU memory. Add
+`--served-model-name muse-glimmer --port 8020 --disable-auth true --max-seq-len 32768` to the model page's TabbyAPI start
+command, and keep it on `127.0.0.1`, because it has no login. It is not an Ollama
+or llama.cpp model, and it is text-only. The server applies its own recommended sampling, so `--temperature` does not
+apply to this option.
+
 ## How it works
 
 The chat is cut into conversations at every silence of four hours, and written as an IRC-style log. Base models have

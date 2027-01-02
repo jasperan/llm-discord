@@ -5,8 +5,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pytest
 
 from llm_discord import UserError
+from llm_discord.cli import build_parser
 from llm_discord.evaluate import StyleClassifier
-from llm_discord.group import Endpoint, Group
+from llm_discord.group import MUSE_MODEL, MUSE_URL, ChatEndpoint, Endpoint, Group
 from llm_discord.transcript import Turn
 
 
@@ -129,6 +130,107 @@ def test_endpoint_problems_are_explained(status, body, problem):
         Endpoint(f"http://127.0.0.1:{server.server_port}/v1").complete(["x"])
     server.shutdown()
     server.server_close()
+
+
+def chat_server(*replies):
+    """Answers each request with the next reply (repeating the last), and records the bodies."""
+    seen = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(json.dumps(replies[min(len(seen), len(replies)) - 1]).encode())
+
+        def log_message(self, *_):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, seen
+
+
+def chat_answer(content, finish="stop"):
+    return {
+        "choices": [
+            {"message": {"content": content, "reasoning_content": "thinking"}, "finish_reason": finish}
+        ]
+    }
+
+
+def test_chat_endpoint_speaks_the_chat_api():
+    server, seen = chat_server(chat_answer("<Liza> hi"))
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    assert ChatEndpoint(url).complete(["#g\n<Liza>"]) == ["hi"]
+    server.shutdown()
+    server.server_close()
+    [body] = seen
+    assert body["model"] == MUSE_MODEL
+    assert body["max_tokens"] == 4096
+    assert body["reasoning_effort"] == "low"
+    assert "temperature" not in body and "top_p" not in body
+    assert body["messages"][0]["role"] == "system"
+    assert body["messages"][1] == {"role": "user", "content": "#g\n<Liza>"}
+    with pytest.raises(UserError, match="cannot be reached"):
+        ChatEndpoint(url).complete(["x"])
+
+
+def test_group_replies_through_chat_endpoint():
+    server, _ = chat_server(chat_answer("<Liza> hi there"))
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    group = Group({"Liza": 50}, "g", ChatEndpoint(url))
+    assert list(group.reply([Turn("you", "liza?")], chime_in=0)) == [Turn("Liza", "hi there")]
+    server.shutdown()
+    server.server_close()
+
+
+def test_chat_endpoint_retries_when_thinking_uses_all_tokens():
+    server, seen = chat_server(chat_answer(None, "length"), chat_answer("hi"))
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    assert ChatEndpoint(url).complete(["#g\n<Liza>"]) == ["hi"]
+    server.shutdown()
+    server.server_close()
+    assert [body["max_tokens"] for body in seen] == [4096, 8192]
+
+
+def test_chat_endpoint_explains_when_no_answer_arrives():
+    server, seen = chat_server(chat_answer(None, "length"))
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    with pytest.raises(UserError, match="used all 8192 tokens thinking"):
+        ChatEndpoint(url).complete(["#g\n<Liza>"])
+    server.shutdown()
+    server.server_close()
+    assert len(seen) == 2
+
+    server, _ = chat_server(chat_answer(None))
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    with pytest.raises(UserError, match="answered with no message"):
+        ChatEndpoint(url).complete(["#g\n<Liza>"])
+    server.shutdown()
+    server.server_close()
+
+
+def test_group_load_picks_the_muse_glimmer_chat_route(tmp_path):
+    run = tmp_path / "run"
+    run.mkdir()
+    info = {"base": "unused", "people": {"Liza": 50, "Higgins": 60}, "channels": ["g"], "author_ids": {}}
+    (run / "group.json").write_text(json.dumps(info), encoding="utf-8")
+    group = Group.load(run, muse_glimmer=True)
+    assert isinstance(group.backend, ChatEndpoint)
+    assert group.backend.url == f"{MUSE_URL}/chat/completions"
+    assert group.backend.model == MUSE_MODEL
+    custom = Group.load(run, endpoint="http://host:9000/v1", model="other", muse_glimmer=True)
+    assert custom.backend.url == "http://host:9000/v1/chat/completions"
+    assert custom.backend.model == "other"
+    assert isinstance(Group.load(run, endpoint="http://host:9000/v1").backend, Endpoint)
+
+
+def test_cli_offers_muse_glimmer_for_chat_and_bot():
+    for command in ("chat", "bot"):
+        args = build_parser().parse_args([command, "run", "--muse-glimmer"])
+        assert args.muse_glimmer and args.endpoint is None
+        assert not build_parser().parse_args([command, "run"]).muse_glimmer
 
 
 def test_style_classifier_tells_voices_apart():
